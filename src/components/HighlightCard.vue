@@ -1,8 +1,11 @@
 <template>
   <!-- Card de destaque da semana (notícia principal) -->
-  <article
+  <a
+    :href="artigo.url"
+    target="_blank"
+    rel="noopener noreferrer"
     class="relative rounded-2xl overflow-hidden border border-surface3
-           bg-surface2 group cursor-pointer"
+           bg-surface2 group cursor-pointer block"
   >
     <div class="relative h-64 md:h-80 overflow-hidden">
       <img
@@ -32,19 +35,19 @@
         {{ artigo.resumo }}
       </p>
 
-      <button
+      <span
         class="inline-flex items-center gap-2 border border-primary text-primary
                font-heading font-semibold text-sm uppercase tracking-wider
-               px-5 py-2.5 rounded-xl hover:bg-primary hover:text-dark
-               transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary"
+               px-5 py-2.5 rounded-xl group-hover:bg-primary group-hover:text-dark
+               transition-all duration-200"
       >
         Ler mais
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
-      </button>
+      </span>
     </div>
-  </article>
+  </a>
 </template>
 
 <script setup>
