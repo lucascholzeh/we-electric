@@ -28,7 +28,8 @@ export const getNoticiaPorId = (id) => api.get(`/noticias/${id}`)
 export const calcularEconomia = (parametros) => api.post('/calculadora', parametros)
 
 // Área do Condutor
-export const getPerfilCondutor = (userId) => api.get(`/condutor/${userId}`)
-export const atualizarPerfilCondutor = (userId, dados) => api.put(`/condutor/${userId}`, dados)
+export const getPerfilCondutor = (userId) => api.get(`/condutores/${userId}`)
+export const atualizarPerfilCondutor = (userId, dados) => api.put(`/condutores/${userId}`, dados)
+export const atualizarCampoCondutor = (userId, dados) => api.patch(`/condutores/${userId}`, dados)
 
 export default api
