@@ -20,12 +20,12 @@
       />
     </div>
 
-    <!-- Seta esquerda -->
+    <!-- Seta esquerda — desktop: lateral centralizada, mobile: escondida -->
     <button
-      class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-20
-             w-12 h-12 md:w-14 md:h-14 rounded-full
+      class="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-20
+             w-14 h-14 rounded-full
              bg-black/50 hover:bg-primary border border-white/20 hover:border-primary
-             flex items-center justify-center
+             items-center justify-center
              transition-all duration-200 backdrop-blur-sm
              focus:outline-none focus:ring-2 focus:ring-primary"
       aria-label="Slide anterior"
@@ -36,12 +36,12 @@
       </svg>
     </button>
 
-    <!-- Seta direita -->
+    <!-- Seta direita — desktop: lateral centralizada, mobile: escondida -->
     <button
-      class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-20
-             w-12 h-12 md:w-14 md:h-14 rounded-full
+      class="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-20
+             w-14 h-14 rounded-full
              bg-black/50 hover:bg-primary border border-white/20 hover:border-primary
-             flex items-center justify-center
+             items-center justify-center
              transition-all duration-200 backdrop-blur-sm
              focus:outline-none focus:ring-2 focus:ring-primary"
       aria-label="Próximo slide"
@@ -52,15 +52,67 @@
       </svg>
     </button>
 
-    <!-- Bolinhas de navegação (o ativo vira uma pílula pra se destacar) -->
+    <!-- Mobile: setas + bolinhas agrupados na parte inferior -->
+    <div class="md:hidden absolute bottom-6 left-0 right-0 z-20 flex items-center justify-center gap-4 px-4">
+      <button
+        class="w-10 h-10 rounded-full shrink-0
+               bg-black/50 hover:bg-primary border border-white/20 hover:border-primary
+               flex items-center justify-center
+               transition-all duration-200 backdrop-blur-sm
+               focus:outline-none focus:ring-2 focus:ring-primary"
+        aria-label="Slide anterior"
+        @click="slideAnterior"
+      >
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <div
+        class="flex items-center gap-3"
+        role="tablist"
+        aria-label="Navegação do carrossel"
+      >
+        <button
+          v-for="(_, index) in slides"
+          :key="'mobile-dot-' + index"
+          role="tab"
+          :aria-selected="currentIndex === index"
+          :aria-label="`Ir para slide ${index + 1}`"
+          :class="[
+            'rounded-full transition-all duration-300 focus:outline-none',
+            currentIndex === index
+              ? 'w-8 h-2.5 bg-primary'
+              : 'w-2.5 h-2.5 bg-white/40 hover:bg-white/70',
+          ]"
+          @click="irParaSlide(index)"
+        />
+      </div>
+
+      <button
+        class="w-10 h-10 rounded-full shrink-0
+               bg-black/50 hover:bg-primary border border-white/20 hover:border-primary
+               flex items-center justify-center
+               transition-all duration-200 backdrop-blur-sm
+               focus:outline-none focus:ring-2 focus:ring-primary"
+        aria-label="Próximo slide"
+        @click="proximoSlide"
+      >
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Desktop: bolinhas de navegação centralizadas embaixo -->
     <div
-      class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3"
+      class="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 z-20 items-center gap-3"
       role="tablist"
       aria-label="Navegação do carrossel"
     >
       <button
         v-for="(_, index) in slides"
-        :key="index"
+        :key="'desktop-dot-' + index"
         role="tab"
         :aria-selected="currentIndex === index"
         :aria-label="`Ir para slide ${index + 1}`"

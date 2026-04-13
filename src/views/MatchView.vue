@@ -15,7 +15,7 @@
 
       <div class="w-16 h-1 bg-primary rounded-full mb-6" />
 
-      <h1 class="font-heading font-extrabold text-5xl md:text-7xl text-off-white mb-4 leading-tight">
+      <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-7xl text-off-white mb-4 leading-tight">
         Match
       </h1>
       <p class="font-body text-gray-400 text-lg max-w-md mb-8 leading-relaxed">
