@@ -1,6 +1,3 @@
-// Placeholder pra integração futura com o backend
-// Quando estiver pronto, trocar a BASE_URL e as funções já vão funcionar
-
 import axios from 'axios'
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api'
@@ -12,6 +9,25 @@ const api = axios.create({
     'Content-Type': 'application/json',
   },
 })
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('we_electric_token')
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
+})
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('we_electric_token')
+      localStorage.removeItem('we_electric_user')
+    }
+    return Promise.reject(error)
+  }
+)
 
 // Veículos
 export const getVeiculos = () => api.get('/veiculos')
