@@ -26,7 +26,7 @@
         </span>
 
         <h2
-          class="font-heading font-extrabold text-4xl md:text-5xl lg:text-6xl
+          class="font-heading font-extrabold text-2xl sm:text-3xl md:text-5xl lg:text-6xl
                  text-off-white leading-tight mb-5"
         >
           {{ slide.title }}

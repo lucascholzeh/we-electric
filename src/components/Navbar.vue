@@ -71,7 +71,7 @@
         v-if="menuAberto"
         class="md:hidden absolute top-20 left-0 w-full
                bg-dark border-b border-surface3
-               flex flex-col py-4 font-body text-base font-medium z-40"
+               flex flex-col py-4 font-body text-base font-medium z-50"
       >
         <li v-for="link in linksNavegacao" :key="link.to">
           <router-link
