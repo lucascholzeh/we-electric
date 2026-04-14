@@ -46,9 +46,10 @@
 
 <script setup>
 import { ref } from 'vue'
-import { login } from '@/services/authService.js'
+import { useAuthStore } from '@/stores/authStore.js'
 
 const emit = defineEmits(['login-sucesso'])
+const authStore = useAuthStore()
 
 const email = ref('')
 const senha = ref('')
@@ -66,7 +67,7 @@ async function handleSubmit() {
   carregando.value = true
 
   try {
-    const resposta = await login({ email: email.value, senha: senha.value })
+    const resposta = await authStore.login({ email: email.value, senha: senha.value })
     if (resposta.success) {
       emit('login-sucesso')
     }

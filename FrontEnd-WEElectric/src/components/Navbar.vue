@@ -28,7 +28,6 @@
           :class="rota === link.to ? 'text-primary' : 'text-gray-300'"
         >
           {{ link.label }}
-          <!-- Sublinhado no link ativo -->
           <span
             v-if="rota === link.to"
             class="absolute -bottom-0.5 left-0 w-full h-0.5 bg-primary rounded-full"
@@ -37,7 +36,20 @@
       </li>
     </ul>
 
-    <!-- Hambúrguer (mobile) — 3 barras que viram X -->
+    <!-- Auth area (desktop) -->
+    <div class="hidden md:flex items-center gap-3 shrink-0">
+      <MenuUsuario v-if="authStore.estaAutenticado" />
+      <router-link
+        v-else
+        to="/login"
+        class="px-4 py-2 rounded-lg bg-primary text-dark font-heading font-bold text-sm
+               hover:bg-primary-dark transition-colors duration-200"
+      >
+        Entrar
+      </router-link>
+    </div>
+
+    <!-- Hambúrguer (mobile) -->
     <button
       class="md:hidden flex flex-col justify-center gap-[5px] p-2 rounded
              focus:outline-none focus:ring-2 focus:ring-primary"
@@ -88,6 +100,36 @@
             {{ link.label }}
           </router-link>
         </li>
+
+        <li class="border-t border-surface3 mt-2 pt-2">
+          <template v-if="authStore.estaAutenticado">
+            <div class="px-6 py-2">
+              <p class="font-body text-xs text-gray-400">Logado como</p>
+              <p class="font-body text-sm text-off-white truncate">{{ authStore.usuario?.nome_completo }}</p>
+            </div>
+            <router-link
+              to="/perfil"
+              class="block px-6 py-3 text-gray-300 hover:text-primary hover:bg-surface2 transition-colors"
+              @click="fecharMenu"
+            >
+              Meu perfil
+            </router-link>
+            <button
+              @click="handleLogoutMobile"
+              class="w-full text-left px-6 py-3 text-gray-300 hover:text-red-400 hover:bg-surface2 transition-colors"
+            >
+              Sair
+            </button>
+          </template>
+          <router-link
+            v-else
+            to="/login"
+            class="block px-6 py-3 text-primary font-bold hover:bg-surface2 transition-colors"
+            @click="fecharMenu"
+          >
+            Entrar
+          </router-link>
+        </li>
       </ul>
     </Transition>
   </nav>
@@ -95,9 +137,13 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import MenuUsuario from '@/components/MenuUsuario.vue'
+import { useAuthStore } from '@/stores/authStore.js'
 
 const route = useRoute()
+const router = useRouter()
+const authStore = useAuthStore()
 const rota = computed(() => route.path)
 
 const linksNavegacao = [
@@ -111,6 +157,12 @@ const linksNavegacao = [
 const menuAberto = ref(false)
 const alternarMenu = () => { menuAberto.value = !menuAberto.value }
 const fecharMenu = () => { menuAberto.value = false }
+
+function handleLogoutMobile() {
+  fecharMenu()
+  authStore.logout()
+  router.push('/')
+}
 </script>
 
 <style scoped>
