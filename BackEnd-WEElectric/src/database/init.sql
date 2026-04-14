@@ -24,3 +24,25 @@ CREATE TABLE IF NOT EXISTS usuario_tipos_veiculo (
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_usuario_tipo_unico
   ON usuario_tipos_veiculo(usuario_id, tipo);
+
+CREATE TABLE IF NOT EXISTS perfis_condutor (
+  usuario_id                UUID PRIMARY KEY REFERENCES usuarios(id) ON DELETE CASCADE,
+  possui_carro              VARCHAR(10) NOT NULL CHECK (possui_carro IN ('sim','nao')),
+  perfil_deslocamento       VARCHAR(20) NOT NULL
+    CHECK (perfil_deslocamento IN ('cidade_curta','cidade_longa','estrada_curta','estrada_longa')),
+  km_mensal_medio           INTEGER     NOT NULL CHECK (km_mensal_medio >= 0),
+  frequencia_viagens_longas VARCHAR(20) NOT NULL
+    CHECK (frequencia_viagens_longas IN ('nunca','ate_3_mes','ate_10_mes','mais_10_mes')),
+  faixa_investimento        VARCHAR(20) NOT NULL
+    CHECK (faixa_investimento IN ('nao_definido','ate_80k','80k_150k','150k_250k','250k_mais')),
+  passageiros_frequentes    SMALLINT    NOT NULL CHECK (passageiros_frequentes BETWEEN 1 AND 7),
+  prioridade                VARCHAR(20) NOT NULL
+    CHECK (prioridade IN ('economia','conforto','performance','sustentabilidade')),
+  uso_principal             VARCHAR(20) NOT NULL
+    CHECK (uso_principal IN ('trabalho','lazer','familia','misto')),
+  criado_em                 TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  atualizado_em             TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_perfis_condutor_atualizado
+  ON perfis_condutor(atualizado_em);

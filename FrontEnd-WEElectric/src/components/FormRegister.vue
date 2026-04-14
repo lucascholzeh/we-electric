@@ -248,9 +248,10 @@
 
 <script setup>
 import { ref, reactive } from 'vue'
-import { registrar } from '@/services/authService.js'
+import { useAuthStore } from '@/stores/authStore.js'
 
 const emit = defineEmits(['registro-sucesso'])
+const authStore = useAuthStore()
 
 const form = reactive({
   nome_completo: '',
@@ -379,7 +380,7 @@ async function handleSubmit() {
       tipos_veiculo: [...form.tipos_veiculo],
     }
 
-    const resposta = await registrar(payload)
+    const resposta = await authStore.registrar(payload)
     if (resposta.success) {
       emit('registro-sucesso')
     }

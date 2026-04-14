@@ -92,3 +92,28 @@ export async function getUserProfile(userId) {
 
   return { ...user, tipos_veiculo }
 }
+
+export async function updateUserProfile(userId, data) {
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+
+    const updated = await userRepo.updateBasicData(userId, data, client)
+    if (!updated) {
+      const error = new Error('Usuário não encontrado')
+      error.status = 404
+      throw error
+    }
+
+    await userRepo.replaceVehicleTypes(userId, data.tipos_veiculo, client)
+
+    await client.query('COMMIT')
+
+    return { ...updated, tipos_veiculo: data.tipos_veiculo }
+  } catch (err) {
+    await client.query('ROLLBACK')
+    throw err
+  } finally {
+    client.release()
+  }
+}

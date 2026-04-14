@@ -26,6 +26,14 @@ export async function obterPerfil() {
   return data
 }
 
+export async function atualizarPerfilBasico(dados) {
+  const { data } = await api.put('/v1/auth/me', dados)
+  if (data.success) {
+    localStorage.setItem(USER_KEY, JSON.stringify(data.data))
+  }
+  return data
+}
+
 export function logout() {
   localStorage.removeItem(TOKEN_KEY)
   localStorage.removeItem(USER_KEY)

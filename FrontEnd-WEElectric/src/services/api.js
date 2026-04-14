@@ -43,9 +43,9 @@ export const getNoticiaPorId = (id) => api.get(`/noticias/${id}`)
 // Calculadora
 export const calcularEconomia = (parametros) => api.post('/calculadora', parametros)
 
-// Área do Condutor
-export const getPerfilCondutor = (userId) => api.get(`/condutores/${userId}`)
-export const atualizarPerfilCondutor = (userId, dados) => api.put(`/condutores/${userId}`, dados)
-export const atualizarCampoCondutor = (userId, dados) => api.patch(`/condutores/${userId}`, dados)
+// Área do Condutor (perfil avançado — sempre opera sobre o usuário autenticado)
+export const getPerfilCondutor = () => api.get('/v1/condutores/me')
+export const salvarPerfilCondutor = (dados) => api.put('/v1/condutores/me', dados)
+export const atualizarCampoCondutor = (dados) => api.patch('/v1/condutores/me', dados)
 
 export default api
