@@ -46,3 +46,39 @@ CREATE TABLE IF NOT EXISTS perfis_condutor (
 
 CREATE INDEX IF NOT EXISTS idx_perfis_condutor_atualizado
   ON perfis_condutor(atualizado_em);
+
+CREATE TABLE IF NOT EXISTS brands (
+  id    SERIAL PRIMARY KEY,
+  nome  VARCHAR(100) NOT NULL UNIQUE,
+  slug  VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS cars (
+  id             SERIAL PRIMARY KEY,
+  brand_id       INTEGER NOT NULL REFERENCES brands(id) ON DELETE CASCADE,
+  modelo         VARCHAR(150) NOT NULL,
+  ano            SMALLINT NOT NULL,
+  combustivel    VARCHAR(20) NOT NULL
+    CHECK (combustivel IN ('eletrico','combustao','hibrido')),
+  imagem_url     TEXT,
+  descricao      TEXT,
+  criado_em      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (brand_id, modelo, ano)
+);
+
+CREATE TABLE IF NOT EXISTS car_specs (
+  car_id                 INTEGER PRIMARY KEY REFERENCES cars(id) ON DELETE CASCADE,
+  consumo_cidade         NUMERIC(5,2),
+  consumo_estrada        NUMERIC(5,2),
+  consumo_eletrico       NUMERIC(5,2),
+  autonomia_km           INTEGER,
+  potencia_cv            INTEGER,
+  porta_malas_l          INTEGER,
+  preco_base             NUMERIC(12,2),
+  capacidade_tanque_l    NUMERIC(5,1),
+  capacidade_bateria_kwh NUMERIC(5,1),
+  tempo_0_100            NUMERIC(4,1)
+);
+
+CREATE INDEX IF NOT EXISTS idx_cars_brand ON cars(brand_id);
+CREATE INDEX IF NOT EXISTS idx_cars_combustivel ON cars(combustivel);

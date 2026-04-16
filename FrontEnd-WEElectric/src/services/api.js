@@ -33,6 +33,11 @@ api.interceptors.response.use(
 export const getVeiculos = () => api.get('/veiculos')
 export const getVeiculoPorId = (id) => api.get(`/veiculos/${id}`)
 
+// Modelos / Marcas (Compare Modelos)
+export const getMarcas = () => api.get('/v1/marcas')
+export const getModelos = (params) => api.get('/v1/modelos', { params })
+export const getModeloPorId = (id) => api.get(`/v1/modelos/${id}`)
+
 // Match
 export const matchVeiculos = (criterios) => api.post('/match', criterios)
 

@@ -1,36 +1,137 @@
 <template>
   <DefaultLayout>
     <section
-      class="min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)] bg-dark flex flex-col items-center justify-center px-4 text-center"
+      class="min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)]
+             bg-dark px-4 md:px-10 py-8 md:py-12"
     >
-      <div class="mb-8">
-        <div class="w-24 h-24 rounded-full bg-surface2 border border-surface3 flex items-center justify-center">
-          <svg class="w-12 h-12 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-          </svg>
-        </div>
-      </div>
+      <header class="max-w-6xl mx-auto text-center mb-8">
+        <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-6xl text-off-white mb-3 leading-tight">
+          Compare Modelos
+        </h1>
+        <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
+          Compare veículos lado a lado e escolha o que combina com você.
+        </p>
+      </header>
 
-      <div class="w-16 h-1 bg-primary rounded-full mb-6" />
-
-      <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-7xl text-off-white mb-4 leading-tight">
-        Compare Modelos
-      </h1>
-      <p class="font-body text-gray-400 text-lg max-w-md mb-8 leading-relaxed">
-        Compare veículos elétricos e híbridos lado a lado com dados reais e atualizados.
+      <p
+        v-if="store.erroGeral"
+        class="max-w-2xl mx-auto mb-4 font-body text-sm text-red-400 text-center"
+      >
+        {{ store.erroGeral }}
       </p>
 
-      <span
-        class="border border-primary/40 text-primary/80 font-body text-sm
-               px-5 py-2 rounded-full uppercase tracking-widest"
-      >
-        Em desenvolvimento
-      </span>
+      <div class="max-w-6xl mx-auto">
+        <div
+          class="grid grid-cols-2 gap-3
+                 md:flex md:gap-6 md:items-stretch"
+        >
+          <ColunaComparacao
+            v-for="(coluna, idx) in colunasVisiveis"
+            :key="idx"
+            :indice="idx"
+            :coluna="coluna"
+            :marcas="store.marcas"
+            :modelo-detalhe="store.detalheSelecionado(idx)"
+            :pode-remover="idx >= 2"
+            :mostrar-detalhes="store.comparacaoAtiva"
+            class="md:flex-1 md:min-w-0"
+            :class="{ 'hidden md:flex': idx >= 2 && !isDesktop }"
+            @atualizar-filtro="(p) => store.atualizarFiltro(idx, p)"
+            @selecionar-modelo="(id) => store.selecionarModelo(idx, id)"
+            @remover="store.removerColuna(idx)"
+          />
+
+        </div>
+
+        <ComparacaoCustos
+          v-if="store.comparacaoAtiva && modelosComparados.length === store.colunas.length"
+          :modelos="modelosComparados"
+        />
+
+        <div class="flex justify-center gap-4 mt-6">
+          <button
+            v-if="!store.comparacaoAtiva && store.colunas.length < 3"
+            type="button"
+            class="hidden md:inline-flex min-h-[44px] items-center gap-2 px-6 rounded-lg
+                   border-2 border-dashed border-surface3 bg-surface2/30
+                   text-primary font-heading font-bold text-sm md:text-base
+                   hover:border-primary hover:bg-surface2/60 transition-colors
+                   focus:outline-none focus:ring-2 focus:ring-primary"
+            @click="store.adicionarColuna"
+          >
+            <span class="text-lg leading-none">+</span>
+            Comparar mais um modelo
+          </button>
+
+          <button
+            v-if="!store.comparacaoAtiva"
+            type="button"
+            :disabled="!store.todasColunasSelecionadas"
+            class="min-h-[44px] px-8 rounded-lg
+                   bg-primary text-dark font-heading font-bold text-sm md:text-base
+                   hover:bg-primary-dark transition-colors
+                   focus:outline-none focus:ring-2 focus:ring-primary
+                   disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-primary"
+            @click="store.ativarComparacao"
+          >
+            Comparar
+          </button>
+
+          <button
+            v-if="store.comparacaoAtiva"
+            type="button"
+            class="min-h-[44px] px-8 rounded-lg
+                   border-2 border-primary text-primary font-heading font-bold text-sm md:text-base
+                   hover:bg-primary hover:text-dark transition-colors
+                   focus:outline-none focus:ring-2 focus:ring-primary"
+            @click="store.recomecar"
+          >
+            Recomeçar
+          </button>
+        </div>
+
+        <p
+          v-if="!store.comparacaoAtiva && !store.todasColunasSelecionadas"
+          class="text-center font-body text-xs text-gray-500 mt-2"
+        >
+          Selecione um modelo em cada coluna para comparar.
+        </p>
+      </div>
     </section>
   </DefaultLayout>
 </template>
 
 <script setup>
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import ColunaComparacao from '@/components/compare/ColunaComparacao.vue'
+import ComparacaoCustos from '@/components/compare/ComparacaoCustos.vue'
+import { useModelosStore } from '@/stores/modelosStore.js'
+
+const store = useModelosStore()
+
+const colunasVisiveis = computed(() => store.colunas)
+
+const modelosComparados = computed(() =>
+  store.colunas
+    .map((_, idx) => store.detalheSelecionado(idx))
+    .filter((m) => m != null)
+)
+
+const isDesktop = ref(false)
+let mediaQuery = null
+function aoMudar(e) { isDesktop.value = e.matches }
+
+onMounted(async () => {
+  mediaQuery = window.matchMedia('(min-width: 768px)')
+  isDesktop.value = mediaQuery.matches
+  mediaQuery.addEventListener('change', aoMudar)
+
+  await store.carregarMarcas()
+  store.colunas.forEach((_, idx) => store.carregarModelosColuna(idx))
+})
+
+onBeforeUnmount(() => {
+  mediaQuery?.removeEventListener('change', aoMudar)
+})
 </script>
