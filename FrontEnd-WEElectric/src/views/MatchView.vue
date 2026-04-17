@@ -1,37 +1,282 @@
 <template>
   <DefaultLayout>
     <section
-      class="min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)] bg-dark flex flex-col items-center justify-center px-4 text-center"
+      class="min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)]
+             bg-dark px-4 md:px-10 py-8 md:py-12"
     >
-      <div class="mb-8 relative">
-        <div class="w-24 h-24 rounded-full bg-surface2 border border-surface3 flex items-center justify-center">
-          <svg class="w-12 h-12 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-          </svg>
+      <!-- Header -->
+      <header class="max-w-5xl mx-auto text-center mb-8">
+        <div class="flex justify-center mb-4">
+          <div class="w-16 h-16 rounded-full bg-surface2 border border-surface3 flex items-center justify-center">
+            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+              />
+            </svg>
+          </div>
         </div>
-        <div class="absolute inset-0 rounded-full border border-primary/30 animate-ping" style="animation-duration: 2s;" />
+        <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-6xl text-off-white mb-3 leading-tight">
+          Seu Match Ideal
+        </h1>
+        <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
+          Responda algumas perguntas sobre seu perfil e descubra quais veículos elétricos e híbridos combinam com você.
+        </p>
+      </header>
+
+      <div class="max-w-4xl mx-auto">
+        <!-- Formulário -->
+        <form @submit.prevent="calcularMatch" class="space-y-6 mb-8">
+
+          <!-- Uso -->
+          <fieldset class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6 space-y-4">
+            <legend class="font-heading font-bold text-base text-off-white mb-2">Sobre seu uso</legend>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="relative overflow-hidden">
+                <label for="m-uso" class="block font-body text-sm text-gray-300 mb-1.5">Uso principal do veículo</label>
+                <select id="m-uso" v-model="form.uso_principal" :class="selectCls(erros.uso_principal)">
+                  <option value="" disabled>Selecione</option>
+                  <option value="trabalho">Trabalho</option>
+                  <option value="lazer">Lazer</option>
+                  <option value="familia">Família</option>
+                  <option value="misto">Misto</option>
+                </select>
+                <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
+                <p v-if="erros.uso_principal" class="text-red-400 text-xs mt-1 font-body">{{ erros.uso_principal }}</p>
+              </div>
+
+              <div class="relative overflow-hidden">
+                <label for="m-possui" class="block font-body text-sm text-gray-300 mb-1.5">Possui carro hoje?</label>
+                <select id="m-possui" v-model="form.possui_carro" :class="selectCls()">
+                  <option value="" disabled>Selecione</option>
+                  <option value="sim">Sim</option>
+                  <option value="nao">Não</option>
+                </select>
+                <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Deslocamento -->
+          <fieldset class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6 space-y-4">
+            <legend class="font-heading font-bold text-base text-off-white mb-2">Deslocamento</legend>
+
+            <div class="relative overflow-hidden">
+              <label for="m-desloc" class="block font-body text-sm text-gray-300 mb-1.5">Como é seu deslocamento diário?</label>
+              <select id="m-desloc" v-model="form.perfil_deslocamento" :class="selectCls(erros.perfil_deslocamento)">
+                <option value="" disabled>Selecione</option>
+                <option value="cidade_curta">Cidade — curtas distâncias (~20km)</option>
+                <option value="cidade_longa">Cidade — longas distâncias (~70km)</option>
+                <option value="estrada_curta">Estrada — cidades próximas (~60km)</option>
+                <option value="estrada_longa">Estrada — longas distâncias (100km+)</option>
+              </select>
+              <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
+              <p v-if="erros.perfil_deslocamento" class="text-red-400 text-xs mt-1 font-body">{{ erros.perfil_deslocamento }}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="m-km" class="block font-body text-sm text-gray-300 mb-1.5">Km rodados por mês</label>
+                <input
+                  id="m-km"
+                  v-model.number="form.km_mensal_medio"
+                  type="number"
+                  min="0"
+                  placeholder="Ex: 1500"
+                  :class="inputCls(erros.km_mensal_medio)"
+                />
+                <p v-if="erros.km_mensal_medio" class="text-red-400 text-xs mt-1 font-body">{{ erros.km_mensal_medio }}</p>
+              </div>
+
+              <div class="relative overflow-hidden">
+                <label for="m-freq" class="block font-body text-sm text-gray-300 mb-1.5">Viagens longas (300km+)</label>
+                <select id="m-freq" v-model="form.frequencia_viagens_longas" :class="selectCls(erros.frequencia_viagens_longas)">
+                  <option value="" disabled>Selecione</option>
+                  <option value="nunca">Não faço</option>
+                  <option value="ate_3_mes">1 a 3 por mês</option>
+                  <option value="ate_10_mes">3 a 10 por mês</option>
+                  <option value="mais_10_mes">Mais de 10 por mês</option>
+                </select>
+                <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
+                <p v-if="erros.frequencia_viagens_longas" class="text-red-400 text-xs mt-1 font-body">{{ erros.frequencia_viagens_longas }}</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Preferências -->
+          <fieldset class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6 space-y-4">
+            <legend class="font-heading font-bold text-base text-off-white mb-2">Preferências</legend>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="m-pass" class="block font-body text-sm text-gray-300 mb-1.5">Passageiros frequentes (incluindo você)</label>
+                <input
+                  id="m-pass"
+                  v-model.number="form.passageiros_frequentes"
+                  type="number"
+                  min="1"
+                  max="7"
+                  placeholder="Ex: 2"
+                  :class="inputCls(erros.passageiros_frequentes)"
+                />
+                <p v-if="erros.passageiros_frequentes" class="text-red-400 text-xs mt-1 font-body">{{ erros.passageiros_frequentes }}</p>
+              </div>
+
+              <div class="relative overflow-hidden">
+                <label for="m-prio" class="block font-body text-sm text-gray-300 mb-1.5">Prioridade no veículo</label>
+                <select id="m-prio" v-model="form.prioridade" :class="selectCls(erros.prioridade)">
+                  <option value="" disabled>Selecione</option>
+                  <option value="economia">Economia</option>
+                  <option value="conforto">Conforto</option>
+                  <option value="performance">Performance</option>
+                  <option value="sustentabilidade">Sustentabilidade</option>
+                </select>
+                <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
+                <p v-if="erros.prioridade" class="text-red-400 text-xs mt-1 font-body">{{ erros.prioridade }}</p>
+              </div>
+            </div>
+
+            <div class="relative overflow-hidden">
+              <label for="m-inv" class="block font-body text-sm text-gray-300 mb-1.5">Orçamento disponível</label>
+              <select id="m-inv" v-model="form.faixa_investimento" :class="selectCls(erros.faixa_investimento)">
+                <option value="" disabled>Selecione</option>
+                <option value="nao_definido">Não definido</option>
+                <option value="ate_80k">Até R$ 80 mil</option>
+                <option value="80k_150k">R$ 80 mil – R$ 150 mil</option>
+                <option value="150k_250k">R$ 150 mil – R$ 250 mil</option>
+                <option value="250k_mais">Acima de R$ 250 mil</option>
+              </select>
+              <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
+              <p v-if="erros.faixa_investimento" class="text-red-400 text-xs mt-1 font-body">{{ erros.faixa_investimento }}</p>
+            </div>
+          </fieldset>
+
+          <!-- CTA -->
+          <div class="text-center">
+            <button
+              type="submit"
+              :disabled="carregando"
+              class="inline-flex items-center justify-center gap-2
+                     bg-primary text-dark font-heading font-bold
+                     text-sm md:text-base px-8 py-3.5 rounded-xl
+                     min-h-[44px] transition-colors duration-200
+                     hover:bg-primary-dark
+                     disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <svg
+                v-if="carregando"
+                class="w-5 h-5 animate-spin"
+                fill="none" viewBox="0 0 24 24"
+              >
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+              </svg>
+              <svg v-else class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                />
+              </svg>
+              {{ resultados ? 'Recalcular Match' : 'Encontrar meu Match' }}
+            </button>
+          </div>
+        </form>
+
+        <!-- Error -->
+        <div
+          v-if="erro"
+          class="bg-red-500/10 border border-red-500/30 rounded-xl p-4 mb-6 text-center"
+        >
+          <p class="font-body text-sm text-red-400">{{ erro }}</p>
+        </div>
+
+        <!-- Results -->
+        <Transition name="fade-up">
+          <div v-if="resultados && resultados.length" class="space-y-6">
+            <div class="w-12 h-0.5 bg-surface3 mx-auto" />
+
+            <h2 class="font-heading font-bold text-xl md:text-2xl text-off-white text-center">
+              Top 3 veículos para você
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+              <MatchVeiculoCard
+                v-for="(item, i) in resultados"
+                :key="item.veiculo.id"
+                :veiculo="item.veiculo"
+                :score="item.score"
+                :ranking="i + 1"
+              />
+            </div>
+
+            <!-- Disclaimer -->
+            <p class="font-body text-xs text-gray-600 text-center max-w-2xl mx-auto mt-6">
+              Os resultados são baseados nas suas respostas e dados estimados dos veículos.
+              Valores de consumo, autonomia e preço podem variar conforme condições reais de uso.
+            </p>
+          </div>
+        </Transition>
       </div>
-
-      <div class="w-16 h-1 bg-primary rounded-full mb-6" />
-
-      <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-7xl text-off-white mb-4 leading-tight">
-        Match
-      </h1>
-      <p class="font-body text-gray-400 text-lg max-w-md mb-8 leading-relaxed">
-        Encontre o veículo elétrico ideal para o seu perfil de vida e necessidades diárias.
-      </p>
-
-      <span
-        class="border border-primary/40 text-primary/80 font-body text-sm
-               px-5 py-2 rounded-full uppercase tracking-widest"
-      >
-        Em desenvolvimento
-      </span>
     </section>
   </DefaultLayout>
 </template>
 
 <script setup>
+import { onMounted } from 'vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import { useMatch } from '@/composables/useMatch.js'
+import MatchVeiculoCard from '@/components/match/MatchVeiculoCard.vue'
+
+const {
+  form,
+  erros,
+  resultados,
+  carregando,
+  erro,
+  calcularMatch,
+  tentarCarregarPerfil,
+} = useMatch()
+
+// Se logado e tem perfil, preenche o form automaticamente
+onMounted(() => {
+  tentarCarregarPerfil()
+})
+
+function selectCls(hasError) {
+  return [
+    'w-full px-4 py-3 pr-10 rounded-lg bg-surface2 border text-off-white',
+    'font-body text-sm focus:outline-none focus:border-primary',
+    'focus:ring-1 focus:ring-primary/30 transition-colors duration-200',
+    'appearance-none box-border min-h-[44px] cursor-pointer',
+    hasError ? 'border-red-500/60' : 'border-surface3',
+  ].join(' ')
+}
+
+function inputCls(hasError) {
+  return [
+    'w-full px-4 py-3 rounded-lg bg-surface2 border text-off-white',
+    'font-body text-sm placeholder-gray-500 focus:outline-none focus:border-primary',
+    'focus:ring-1 focus:ring-primary/30 transition-colors duration-200',
+    'appearance-none box-border min-h-[44px]',
+    hasError ? 'border-red-500/60' : 'border-surface3',
+  ].join(' ')
+}
 </script>
+
+<style scoped>
+.fade-up-enter-active {
+  transition: all 0.5s ease-out;
+}
+.fade-up-leave-active {
+  transition: all 0.3s ease-in;
+}
+.fade-up-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.fade-up-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+</style>
