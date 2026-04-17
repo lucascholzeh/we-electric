@@ -16,7 +16,7 @@ export default {
         'off-white': '#F5F5F5',
       },
       fontFamily: {
-        heading: ['Syne', 'sans-serif'],
+        heading: ['Montserrat', 'sans-serif'],
         body: ['DM Sans', 'sans-serif'],
       },
       animation: {

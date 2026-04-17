@@ -150,7 +150,7 @@ const linksNavegacao = [
   { to: '/', label: 'Home' },
   { to: '/match', label: 'Match' },
   { to: '/compare-modelos', label: 'Compare Modelos' },
-  { to: '/calculadora', label: 'Calculadora' },
+  { to: '/calculadora', label: 'Calculadora de Economia' },
   { to: '/area-condutor', label: 'Área do Condutor' },
 ]
 
