@@ -91,6 +91,43 @@ export const useModelosStore = defineStore('modelos', () => {
     }
   }
 
+  // Seleciona um veículo a combustão retornado pelo endpoint on-demand AutoData.
+  // Normaliza os dados para o shape esperado por EspecificacoesLista.
+  function selecionarCombustaoColuna(idx, veiculo) {
+    const col = colunas.value[idx]
+    if (!col) return
+    comparacaoAtiva.value = false
+
+    const cacheKey = `combustion_${veiculo.id}`
+    col.modeloId = cacheKey
+
+    if (!detalhesCache.has(cacheKey)) {
+      const modeloNome = veiculo.nome.startsWith(veiculo.marca + ' ')
+        ? veiculo.nome.slice(veiculo.marca.length + 1)
+        : veiculo.nome
+
+      detalhesCache.set(cacheKey, {
+        id: veiculo.id,
+        modelo: modeloNome,
+        marca: veiculo.marca,
+        ano: veiculo.ano ?? null,
+        combustivel: 'combustao',
+        imagem_url: null,
+        descricao: null,
+        specs: {
+          consumo_cidade: veiculo.consumo_cidade ?? null,
+          consumo_estrada: veiculo.consumo_estrada ?? null,
+          consumo_eletrico: null,
+          autonomia_km: null,
+          potencia_cv: null,
+          porta_malas_l: null,
+          preco_base: null,
+          tempo_0_100: null,
+        },
+      })
+    }
+  }
+
   function detalheSelecionado(idx) {
     const col = colunas.value[idx]
     if (!col || col.modeloId == null) return null
@@ -103,7 +140,10 @@ export const useModelosStore = defineStore('modelos', () => {
     Object.assign(col.filtros, filtrosParciais)
     col.modeloId = null
     comparacaoAtiva.value = false
-    carregarModelosColuna(idx)
+    // Combustão é buscada on-demand via AutoData — não há lista para pré-carregar
+    if (col.filtros.combustivel !== 'combustao') {
+      carregarModelosColuna(idx)
+    }
   }
 
   function adicionarColuna() {
@@ -141,6 +181,7 @@ export const useModelosStore = defineStore('modelos', () => {
     carregarMarcas,
     carregarModelosColuna,
     selecionarModelo,
+    selecionarCombustaoColuna,
     detalheSelecionado,
     atualizarFiltro,
     adicionarColuna,

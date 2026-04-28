@@ -32,7 +32,22 @@
       @update:filtro="aoAtualizarFiltro"
     />
 
+    <!-- Combustão: autocomplete on-demand via AutoData -->
+    <AutocompleteVeiculo
+      v-if="coluna.filtros.combustivel === 'combustao'"
+      :input-id="`autocomplete-combustao-${indice}`"
+      placeholder="Ex: Fiat Uno, Toyota Corolla..."
+      :model-value="combustaoSelecionado"
+      :sugestoes="combustaoSugestoes"
+      :carregando="carregandoBuscaCombustao"
+      @buscar="buscarCombustaoDebounced"
+      @update:model-value="aoSelecionarCombustao"
+      @limpar="aoLimparCombustao"
+    />
+
+    <!-- Elétrico / Híbrido: autocomplete com lista pré-carregada -->
     <AutocompleteModelo
+      v-else
       :modelos="coluna.modelos"
       :model-value="coluna.modeloId"
       @update:modelValue="aoSelecionarModelo"
@@ -63,15 +78,26 @@
         <span v-else class="font-body text-xs text-gray-500">Sem imagem</span>
       </div>
 
+      <!-- Aviso para combustão: dados limitados -->
+      <p
+        v-if="modeloDetalhe.combustivel === 'combustao'"
+        class="font-body text-xs text-gray-500 bg-surface2/50 rounded-lg px-3 py-2"
+      >
+        Dados de consumo via AutoData. Especificações completas não disponíveis para veículos a combustão.
+      </p>
+
       <EspecificacoesLista :modelo="modeloDetalhe" />
     </template>
   </article>
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import FiltrosModelo from './FiltrosModelo.vue'
 import AutocompleteModelo from './AutocompleteModelo.vue'
+import AutocompleteVeiculo from '@/components/AutocompleteVeiculo.vue'
 import EspecificacoesLista from './EspecificacoesLista.vue'
+import { buscarCombustao } from '@/services/veiculosService.js'
 
 defineProps({
   indice: { type: Number, required: true },
@@ -82,11 +108,53 @@ defineProps({
   mostrarDetalhes: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['atualizar-filtro', 'selecionar-modelo', 'remover'])
+const emit = defineEmits(['atualizar-filtro', 'selecionar-modelo', 'selecionar-combustao', 'remover'])
+
+// Estado local para busca on-demand de combustão
+const combustaoSelecionado = ref(null)
+const combustaoSugestoes = ref([])
+const carregandoBuscaCombustao = ref(false)
+
+let debounceTimer = null
+async function buscarCombustaoDebounced(q) {
+  clearTimeout(debounceTimer)
+  if (!q || q.length < 2) {
+    combustaoSugestoes.value = []
+    return
+  }
+  debounceTimer = setTimeout(async () => {
+    carregandoBuscaCombustao.value = true
+    try {
+      combustaoSugestoes.value = await buscarCombustao(q)
+    } catch {
+      combustaoSugestoes.value = []
+    } finally {
+      carregandoBuscaCombustao.value = false
+    }
+  }, 400)
+}
+
+function aoSelecionarCombustao(veiculo) {
+  combustaoSelecionado.value = veiculo
+  combustaoSugestoes.value = []
+  emit('selecionar-combustao', veiculo)
+}
+
+function aoLimparCombustao() {
+  combustaoSelecionado.value = null
+  combustaoSugestoes.value = []
+  emit('selecionar-modelo', null)
+}
 
 function aoAtualizarFiltro(parciais) {
+  // Resetar seleção de combustão ao mudar filtro
+  if ('combustivel' in parciais) {
+    combustaoSelecionado.value = null
+    combustaoSugestoes.value = []
+  }
   emit('atualizar-filtro', parciais)
 }
+
 function aoSelecionarModelo(id) {
   emit('selecionar-modelo', id)
 }

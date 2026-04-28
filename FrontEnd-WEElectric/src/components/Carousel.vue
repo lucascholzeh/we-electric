@@ -7,7 +7,7 @@
     @mouseleave="retormarAutoPlay"
   >
 
-    <!-- Trilha de slides (flex row, cada um ocupa 100% da largura) -->
+    <!-- Trilha de slides (flex row) -->
     <div
       class="flex h-full transition-transform duration-[600ms] ease-in-out will-change-transform"
       :style="{ transform: `translateX(-${currentIndex * 100}%)` }"
@@ -171,7 +171,7 @@ const slides = [
 
 const currentIndex = ref(0)
 const intervaloAutoPlay = ref(null)
-const INTERVALO_AUTO_PLAY = 5000 // 5 segundos entre slides
+const INTERVALO_AUTO_PLAY = 3000 // 3 segundos entre slides
 
 // Navegação — módulo (%) faz o loop infinito (último -> primeiro e vice-versa)
 const proximoSlide = () => {

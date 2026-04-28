@@ -1,4 +1,4 @@
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import {
   PRECO_GASOLINA_LITRO,
   PRECO_ENERGIA_RESIDENCIAL,
@@ -6,7 +6,7 @@ import {
   KM_MENSAL_PADRAO,
   formatarMoeda,
 } from '@/utils/custos.js'
-import { veiculosCombustao, veiculosEletricos, veiculosHibridos } from '@/data/veiculosMock.js'
+import { listarVeiculosCalculadora, buscarCombustao } from '@/services/veiculosService.js'
 
 function parseNumero(valor) {
   if (valor === null || valor === undefined || valor === '') return null
@@ -15,17 +15,76 @@ function parseNumero(valor) {
   return Number.isFinite(n) && n > 0 ? n : null
 }
 
+function debounce(fn, ms) {
+  let timer
+  return (...args) => {
+    clearTimeout(timer)
+    timer = setTimeout(() => fn(...args), ms)
+  }
+}
+
 export function useCalculadora() {
   // --- Mode ---
   const modoVeiculo = ref('eletrico')
 
-  // --- Combustion (current vehicle) ---
-  const combustaoModeloId = ref('')
-  const combustaoPrecoCombustivel = ref(String(PRECO_GASOLINA_LITRO).replace('.', ','))
+  // --- Listas remotas de elétricos/híbridos (pré-carregadas) ---
+  const veiculosEletricos = ref([])
+  const veiculosHibridos = ref([])
+  const carregandoVeiculos = ref(false)
+  const erroVeiculos = ref(null)
 
-  const combustaoModelo = computed(() =>
-    veiculosCombustao.find((v) => v.id === combustaoModeloId.value) || null
-  )
+  onMounted(async () => {
+    carregandoVeiculos.value = true
+    erroVeiculos.value = null
+    try {
+      const todos = await listarVeiculosCalculadora()
+      veiculosEletricos.value = todos.filter((v) => v.combustivel === 'eletrico')
+      veiculosHibridos.value = todos.filter((v) => v.combustivel === 'hibrido')
+    } catch (e) {
+      erroVeiculos.value = 'Não foi possível carregar a lista de veículos.'
+      console.error('Erro ao carregar veículos:', e)
+    } finally {
+      carregandoVeiculos.value = false
+    }
+  })
+
+  // --- Combustion: autocomplete on-demand via AutoData ---
+  const combustaoModelo = ref(null)
+  const combustaoBusca = ref('')
+  const combustaoSugestoes = ref([])
+  const carregandoBusca = ref(false)
+
+  const _executarBusca = debounce(async (q) => {
+    if (!q || q.length < 2) {
+      combustaoSugestoes.value = []
+      return
+    }
+    carregandoBusca.value = true
+    try {
+      combustaoSugestoes.value = await buscarCombustao(q)
+    } catch {
+      combustaoSugestoes.value = []
+    } finally {
+      carregandoBusca.value = false
+    }
+  }, 400)
+
+  function buscarCombustaoHandler(q) {
+    combustaoBusca.value = q
+    _executarBusca(q)
+  }
+
+  function selecionarCombustao(veiculo) {
+    combustaoModelo.value = veiculo
+    combustaoSugestoes.value = []
+  }
+
+  function limparCombustao() {
+    combustaoModelo.value = null
+    combustaoSugestoes.value = []
+  }
+
+  const combustaoPrecoCombustivel = ref(String(PRECO_GASOLINA_LITRO).replace('.', ','))
 
   // --- New vehicle (electric / hybrid) ---
   const novoModeloId = ref('')
@@ -35,21 +94,19 @@ export function useCalculadora() {
   const percentualEletrico = ref(70)
 
   const modelosNovo = computed(() =>
-    modoVeiculo.value === 'hibrido' ? veiculosHibridos : veiculosEletricos
+    modoVeiculo.value === 'hibrido' ? veiculosHibridos.value : veiculosEletricos.value,
   )
 
   const novoModelo = computed(() =>
-    modelosNovo.value.find((v) => v.id === novoModeloId.value) || null
+    modelosNovo.value.find((v) => v.id === novoModeloId.value) || null,
   )
 
-  // Auto-set energy price when toggle changes
   watch(tipoEnergia, (tipo) => {
     novoPrecoEnergia.value = tipo === 'posto'
       ? String(PRECO_ENERGIA_POSTO).replace('.', ',')
       : String(PRECO_ENERGIA_RESIDENCIAL).replace('.', ',')
   })
 
-  // Reset new vehicle selection when mode changes
   watch(modoVeiculo, () => {
     novoModeloId.value = ''
     resultados.value = null
@@ -154,11 +211,15 @@ export function useCalculadora() {
 
   return {
     modoVeiculo,
-    // Combustion
-    combustaoModeloId,
+    // Combustion (autocomplete on-demand)
     combustaoModelo,
+    combustaoBusca,
+    combustaoSugestoes,
+    carregandoBusca,
+    buscarCombustaoHandler,
+    selecionarCombustao,
+    limparCombustao,
     combustaoPrecoCombustivel,
-    veiculosCombustao,
     // New vehicle
     novoModeloId,
     novoModelo,
@@ -173,5 +234,8 @@ export function useCalculadora() {
     resultados,
     calcular,
     limparResultados,
+    // Loading state
+    carregandoVeiculos,
+    erroVeiculos,
   }
 }

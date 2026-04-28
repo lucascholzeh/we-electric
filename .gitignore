@@ -13,3 +13,19 @@ Thumbs.db
 *.swo
 .claude/
 CLAUDE.md
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Scraper (Node + Firecrawl)
+we-electric-data/.env
+we-electric-data/node_modules/
+we-electric-data/inmetro/*.xlsx
+we-electric-data/inmetro/*.xls
+!we-electric-data/inmetro/.gitkeep

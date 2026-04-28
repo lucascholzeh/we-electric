@@ -1,7 +1,7 @@
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useCondutorStore } from '@/stores/condutorStore.js'
 import { useAuthStore } from '@/stores/authStore.js'
-import { veiculosMatch } from '@/data/veiculosMatchMock.js'
+import { listarVeiculosMatch } from '@/services/veiculosService.js'
 import { rankearVeiculos } from '@/utils/matchScoring.js'
 
 const CAMPOS_MATCH = [
@@ -35,13 +35,28 @@ export function useMatch() {
   const carregando = ref(false)
   const erro = ref(null)
 
+  // Lista de veículos disponíveis — carregada da API
+  const veiculosDisponiveis = ref([])
+  const carregandoVeiculos = ref(false)
+
+  onMounted(async () => {
+    carregandoVeiculos.value = true
+    try {
+      veiculosDisponiveis.value = await listarVeiculosMatch()
+    } catch (e) {
+      console.error('Erro ao carregar veículos para o match:', e)
+      veiculosDisponiveis.value = []
+    } finally {
+      carregandoVeiculos.value = false
+    }
+  })
+
   const formularioCompleto = computed(() =>
     CAMPOS_MATCH.every((campo) =>
       form[campo] !== null && form[campo] !== undefined && form[campo] !== '',
     ),
   )
 
-  /** Preenche o form local com dados do perfil salvo, se existir */
   function preencherDoPerfil() {
     const perfil = condutorStore.perfil
     if (!perfil) return false
@@ -53,7 +68,6 @@ export function useMatch() {
     return true
   }
 
-  /** Tenta carregar perfil do backend e preencher */
   async function tentarCarregarPerfil() {
     if (!authStore.estaAutenticado) return
     if (condutorStore.temPerfil) {
@@ -64,7 +78,7 @@ export function useMatch() {
       await condutorStore.buscarMeuPerfil()
       preencherDoPerfil()
     } catch {
-      // sem perfil — form fica vazio, o usuário preenche manualmente
+      // sem perfil — form fica vazio
     }
   }
 
@@ -90,11 +104,16 @@ export function useMatch() {
   function calcularMatch() {
     if (!validar()) return
 
+    if (veiculosDisponiveis.value.length === 0) {
+      erro.value = 'Nenhum veículo disponível para o match no momento.'
+      return
+    }
+
     carregando.value = true
     erro.value = null
 
     try {
-      const ranking = rankearVeiculos(form, veiculosMatch)
+      const ranking = rankearVeiculos(form, veiculosDisponiveis.value)
       resultados.value = ranking
     } catch (e) {
       erro.value = 'Erro ao calcular match. Tente novamente.'
@@ -119,5 +138,8 @@ export function useMatch() {
     tentarCarregarPerfil,
     calcularMatch,
     limpar,
+    // Loading state dos veículos
+    carregandoVeiculos,
+    veiculosDisponiveis,
   }
 }

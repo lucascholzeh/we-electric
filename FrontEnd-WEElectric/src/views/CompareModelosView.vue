@@ -38,6 +38,7 @@
             :class="{ 'hidden md:flex': idx >= 2 && !isDesktop }"
             @atualizar-filtro="(p) => store.atualizarFiltro(idx, p)"
             @selecionar-modelo="(id) => store.selecionarModelo(idx, id)"
+            @selecionar-combustao="(v) => store.selecionarCombustaoColuna(idx, v)"
             @remover="store.removerColuna(idx)"
           />
 

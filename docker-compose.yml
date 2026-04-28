@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-we_electric}
+      POSTGRES_USER: ${POSTGRES_USER:-we_lucas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Executados em ordem alfabética no primeiro boot (inicialização do volume)
+      - ./BackEnd-WEElectric/src/database/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - ./BackEnd-WEElectric/src/database/migrate.sql:/docker-entrypoint-initdb.d/02_migrate.sql:ro
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-we_lucas} -d ${POSTGRES_DB:-we_electric}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build:
+      context: ./BackEnd-WEElectric
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-we_lucas}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-we_electric}
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      PORT: "3000"
+      NODE_ENV: production
+      # Opcionais: só são usadas pelas rotas de combustão (AutoData).
+      # Sem elas, o backend sobe normalmente; chamadas a /combustion é que falharão.
+      AUTODATA_PUBLIC_KEY: ${AUTODATA_PUBLIC_KEY:-}
+      AUTODATA_SECRET_KEY: ${AUTODATA_SECRET_KEY:-}
+    ports:
+      - "${API_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  scraper:
+    build:
+      context: ./we-electric-data
+      dockerfile: Dockerfile
+    # `profiles` impede que o scraper suba com `docker compose up`.
+    # Ele roda apenas sob demanda com `--profile scrape run --rm scraper`.
+    profiles: ["scrape"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-we_lucas}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-we_electric}
+      FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY:?defina FIRECRAWL_API_KEY no .env}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      # A planilha do InMetro fica fora da imagem para você poder trocá-la sem rebuild.
+      - ./we-electric-data/inmetro:/app/inmetro:ro
+
+volumes:
+  postgres_data:

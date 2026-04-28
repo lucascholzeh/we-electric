@@ -15,6 +15,16 @@ export async function listarModelos(filtros = {}) {
   return modeloRepo.listarModelos(normalizados)
 }
 
+// Modelos elétricos e híbridos com specs aninhadas — usado pelo Match
+export async function listarModelosComSpecs(filtros = {}) {
+  return modeloRepo.listarModelosComSpecs(filtros)
+}
+
+// Todos os veículos no formato flat — usado pela Calculadora
+export async function listarVeiculosCalculadora() {
+  return modeloRepo.listarVeiculosCalculadora()
+}
+
 export async function obterModeloPorId(id) {
   const modelo = await modeloRepo.obterModeloPorId(id)
   if (!modelo) {
@@ -23,4 +33,8 @@ export async function obterModeloPorId(id) {
     throw error
   }
   return modelo
+}
+
+export async function obterHistoricoPrecos(carId) {
+  return modeloRepo.obterHistoricoPrecos(carId)
 }

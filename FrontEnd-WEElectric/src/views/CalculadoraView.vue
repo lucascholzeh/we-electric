@@ -37,49 +37,34 @@
 
           <!-- ========== COMBUSTION CARD ========== -->
           <BlocoVeiculo titulo="Seu carro atual" icone="fuel">
-            <!-- Model select -->
-            <div>
-              <label for="comb-modelo" class="block font-body text-sm text-gray-300 mb-1.5">
-                Selecione o veículo
-              </label>
-              <div class="relative">
-                <select
-                  id="comb-modelo"
-                  v-model="combustaoModeloId"
-                  class="w-full px-4 py-3 pr-10 rounded-lg bg-surface2 border text-off-white
-                         font-body text-sm focus:outline-none focus:border-primary
-                         focus:ring-1 focus:ring-primary/30 transition-colors duration-200
-                         appearance-none box-border min-h-[44px] cursor-pointer"
-                  :class="erros.combustaoModelo ? 'border-red-500/60' : 'border-surface3'"
-                >
-                  <option value="" disabled>Escolha um modelo</option>
-                  <option
-                    v-for="v in veiculosCombustao"
-                    :key="v.id"
-                    :value="v.id"
-                  >
-                    {{ v.marca }} — {{ v.nome }}
-                  </option>
-                </select>
-                <div class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </div>
-              </div>
-              <p v-if="erros.combustaoModelo" class="text-red-400 text-xs mt-1 font-body">{{ erros.combustaoModelo }}</p>
-            </div>
+            <!-- Autocomplete on-demand via AutoData -->
+            <AutocompleteVeiculo
+              input-id="comb-modelo"
+              label="Buscar veículo"
+              placeholder="Ex: Toyota Corolla, Fiat Uno..."
+              :model-value="combustaoModelo"
+              :sugestoes="combustaoSugestoes"
+              :carregando="carregandoBusca"
+              :erro="erros.combustaoModelo"
+              @buscar="buscarCombustaoHandler"
+              @update:model-value="selecionarCombustao"
+              @limpar="limparCombustao"
+            />
 
             <!-- Specs (read-only) -->
             <Transition name="fade">
               <div v-if="combustaoModelo" class="bg-surface2/50 rounded-lg p-3 flex flex-col gap-2">
-                <div class="flex justify-between items-center">
-                  <span class="font-body text-xs text-gray-500">Modelo</span>
-                  <span class="font-body text-sm text-off-white font-medium">{{ combustaoModelo.nome }}</span>
+                <div v-if="combustaoModelo.consumo_cidade" class="flex justify-between items-center">
+                  <span class="font-body text-xs text-gray-500">Consumo cidade</span>
+                  <span class="font-body text-sm text-primary font-medium">{{ combustaoModelo.consumo_cidade }} km/L</span>
+                </div>
+                <div v-if="combustaoModelo.consumo_estrada" class="flex justify-between items-center">
+                  <span class="font-body text-xs text-gray-500">Consumo estrada</span>
+                  <span class="font-body text-sm text-primary font-medium">{{ combustaoModelo.consumo_estrada }} km/L</span>
                 </div>
                 <div class="flex justify-between items-center">
                   <span class="font-body text-xs text-gray-500">Consumo médio</span>
-                  <span class="font-body text-sm text-primary font-medium">{{ combustaoModelo.consumo }} km/L</span>
+                  <span class="font-body text-sm text-orange-400 font-medium">{{ combustaoModelo.consumo }} km/L</span>
                 </div>
               </div>
             </Transition>
@@ -300,14 +285,18 @@ import SeletorModo from '@/components/calculadora/SeletorModo.vue'
 import BlocoVeiculo from '@/components/calculadora/BlocoVeiculo.vue'
 import CampoEntrada from '@/components/calculadora/CampoEntrada.vue'
 import PainelResultados from '@/components/calculadora/PainelResultados.vue'
+import AutocompleteVeiculo from '@/components/AutocompleteVeiculo.vue'
 import { useCalculadora } from '@/composables/useCalculadora.js'
 
 const {
   modoVeiculo,
-  combustaoModeloId,
   combustaoModelo,
+  combustaoSugestoes,
+  carregandoBusca,
+  buscarCombustaoHandler,
+  selecionarCombustao,
+  limparCombustao,
   combustaoPrecoCombustivel,
-  veiculosCombustao,
   novoModeloId,
   novoModelo,
   modelosNovo,
@@ -373,8 +362,4 @@ input[type="range"]::-moz-range-thumb {
   border: 2px solid #0a0a0a;
 }
 
-select option {
-  background: #1a1a1a;
-  color: #F5F5F5;
-}
 </style>

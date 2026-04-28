@@ -24,6 +24,26 @@ export async function listarModelos(req, res, next) {
   }
 }
 
+// Modelos elétricos/híbridos com specs — endpoint consumido pelo Match
+export async function listarModelosComSpecs(req, res, next) {
+  try {
+    const modelos = await modeloService.listarModelosComSpecs()
+    res.status(200).json({ success: true, data: modelos })
+  } catch (err) {
+    next(err)
+  }
+}
+
+// Todos os veículos no formato flat — endpoint consumido pela Calculadora
+export async function listarVeiculos(req, res, next) {
+  try {
+    const veiculos = await modeloService.listarVeiculosCalculadora()
+    res.status(200).json({ success: true, data: veiculos })
+  } catch (err) {
+    next(err)
+  }
+}
+
 export async function obterModelo(req, res, next) {
   try {
     const id = Number(req.params.id)
@@ -36,6 +56,19 @@ export async function obterModelo(req, res, next) {
     if (err.status) {
       return res.status(err.status).json({ success: false, error: err.message })
     }
+    next(err)
+  }
+}
+
+export async function obterHistoricoPrecos(req, res, next) {
+  try {
+    const id = Number(req.params.id)
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ success: false, error: 'ID inválido' })
+    }
+    const historico = await modeloService.obterHistoricoPrecos(id)
+    res.status(200).json({ success: true, data: historico })
+  } catch (err) {
     next(err)
   }
 }

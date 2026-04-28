@@ -77,8 +77,48 @@ CREATE TABLE IF NOT EXISTS car_specs (
   preco_base             NUMERIC(12,2),
   capacidade_tanque_l    NUMERIC(5,1),
   capacidade_bateria_kwh NUMERIC(5,1),
-  tempo_0_100            NUMERIC(4,1)
+  tempo_0_100            NUMERIC(4,1),
+  velocidade_maxima_kmh  INTEGER,
+  numero_lugares         SMALLINT DEFAULT 5,
+  classificacao_inmetro  VARCHAR(10),
+  fonte_dados            VARCHAR(50),
+  confiabilidade         SMALLINT CHECK (confiabilidade BETWEEN 0 AND 100)
 );
 
 CREATE INDEX IF NOT EXISTS idx_cars_brand ON cars(brand_id);
 CREATE INDEX IF NOT EXISTS idx_cars_combustivel ON cars(combustivel);
+
+CREATE TABLE IF NOT EXISTS price_history (
+  id            SERIAL PRIMARY KEY,
+  car_id        INTEGER NOT NULL REFERENCES cars(id) ON DELETE CASCADE,
+  preco         NUMERIC(12,2) NOT NULL,
+  registrado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_price_history_car  ON price_history(car_id);
+CREATE INDEX IF NOT EXISTS idx_price_history_data ON price_history(registrado_em DESC);
+
+CREATE TABLE IF NOT EXISTS scraping_metadata (
+  id         SERIAL PRIMARY KEY,
+  car_id     INTEGER NOT NULL REFERENCES cars(id) ON DELETE CASCADE,
+  fonte      VARCHAR(50) NOT NULL,
+  url        TEXT,
+  scraped_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  status     VARCHAR(20) NOT NULL DEFAULT 'ok'
+    CHECK (status IN ('ok', 'error', 'partial', 'stale')),
+  UNIQUE (car_id, fonte)
+);
+CREATE INDEX IF NOT EXISTS idx_scraping_meta_car   ON scraping_metadata(car_id);
+CREATE INDEX IF NOT EXISTS idx_scraping_meta_fonte ON scraping_metadata(fonte);
+CREATE INDEX IF NOT EXISTS idx_price_history_car_data
+  ON price_history(car_id, registrado_em DESC);
+
+CREATE TABLE IF NOT EXISTS combustion_vehicles (
+  id            SERIAL PRIMARY KEY,
+  nome          VARCHAR(150) NOT NULL,
+  marca         VARCHAR(100) NOT NULL,
+  consumo       NUMERIC(5,2) NOT NULL,
+  ano           SMALLINT,
+  atualizado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (marca, nome, ano)
+);
+CREATE INDEX IF NOT EXISTS idx_combustion_marca ON combustion_vehicles(marca);
