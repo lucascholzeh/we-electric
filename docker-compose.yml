@@ -51,6 +51,7 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-we_lucas}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-we_electric}
       FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY:?defina FIRECRAWL_API_KEY no .env}
+      BRAND_URL: "${BRAND_URL:-}"
       LOG_LEVEL: ${LOG_LEVEL:-info}
     depends_on:
       postgres:

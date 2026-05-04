@@ -99,7 +99,17 @@ const linhas = computed(() => {
     { label: 'Consumo cidade', valor: fmtConsumo(m, 'cidade') },
     { label: 'Consumo estrada', valor: fmtConsumo(m, 'estrada') },
     { label: 'Autonomia', valor: mostrar(m.specs?.autonomia_km, 'km') },
-    { label: 'Potência', valor: mostrar(m.specs?.potencia_cv, 'cv') },
+    ...[
+      m.specs?.potencia_eletrica_cv != null
+        ? { label: 'Potência elétrica', valor: mostrar(m.specs.potencia_eletrica_cv, 'cv') }
+        : null,
+      m.specs?.potencia_combustao_cv != null
+        ? { label: 'Potência combustão', valor: mostrar(m.specs.potencia_combustao_cv, 'cv') }
+        : null,
+      m.specs?.potencia_combinada_cv != null
+        ? { label: 'Potência combinada', valor: mostrar(m.specs.potencia_combinada_cv, 'cv') }
+        : null,
+    ].filter(Boolean),
     { label: '0 a 100 km/h', valor: mostrar(m.specs?.tempo_0_100, 's') },
     { label: 'Porta-malas', valor: mostrar(m.specs?.porta_malas_l, 'L') },
     { label: 'Preço base', valor: moedaInteira(m.specs?.preco_base) },

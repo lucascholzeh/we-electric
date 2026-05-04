@@ -127,10 +127,13 @@ function scorePrioridade(perfil, veiculo) {
     }
 
     case 'performance': {
-      // Potência e tempo 0-100
-      const potencia = specs.potencia_cv || 0
+      // Potência combinada tem prioridade; se nula, usa elétrica; se nula, pula score de potência
+      const potencia =
+        specs.potencia_combinada_cv ??
+        specs.potencia_eletrica_cv ??
+        null
       const tempo = specs.tempo_0_100 || 15
-      const scorePot = lerp(potencia, 60, 400)
+      const scorePot = potencia != null ? lerp(potencia, 60, 400) : 50
       // Tempo menor = melhor → inverter escala
       const scoreTempo = lerp(15 - tempo, 0, 10)
       return clamp(scorePot * 0.5 + scoreTempo * 0.5)
@@ -280,9 +283,16 @@ function gerarJustificativa(perfil, veiculo, dimensoes) {
     prioridade: {
       economia: `Excelente economia operacional — um dos menores custos por km da categoria.`,
       conforto: `Combinação de espaço interno e autonomia proporcionam conforto no dia a dia.`,
-      performance: specs.tempo_0_100
-        ? `Performance de destaque: 0-100 km/h em ${specs.tempo_0_100}s com ${specs.potencia_cv}cv.`
-        : `Motor de ${specs.potencia_cv}cv entrega performance acima da média.`,
+      performance: (() => {
+        const pot = specs.potencia_combinada_cv ?? specs.potencia_eletrica_cv ?? null
+        if (specs.tempo_0_100 && pot != null)
+          return `Performance de destaque: 0-100 km/h em ${specs.tempo_0_100}s com ${pot}cv.`
+        if (pot != null)
+          return `Motor de ${pot}cv entrega performance acima da média.`
+        if (specs.tempo_0_100)
+          return `Performance de destaque: 0-100 km/h em ${specs.tempo_0_100}s.`
+        return `Veículo com bom desempenho para seu perfil.`
+      })(),
       sustentabilidade: veiculo.combustivel === 'eletrico'
         ? `100% elétrico — zero emissões diretas, máxima sustentabilidade.`
         : `Modo elétrico reduz significativamente as emissões no uso urbano.`,

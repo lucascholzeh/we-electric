@@ -6,9 +6,13 @@ export const EVRecord = z.object({
   ano: z.number().int().min(2015).max(2030),
   combustivel: z.enum(['eletrico', 'hibrido']),
 
-  // Campos da ficha técnica (BYD via Firecrawl)
   autonomia_km: z.number().int().positive().nullable().optional(),
-  potencia_cv: z.number().int().positive().nullable().optional(),
+
+  // Potências separadas por tipo de motor
+  potencia_eletrica_cv: z.number().int().positive().nullable().optional(),
+  potencia_combustao_cv: z.number().int().positive().nullable().optional(),
+  potencia_combinada_cv: z.number().int().positive().nullable().optional(),
+
   capacidade_bateria_kwh: z.number().positive().nullable().optional(),
   capacidade_tanque_l: z.number().positive().nullable().optional(),
   tempo_0_100: z.number().positive().nullable().optional(),
@@ -25,9 +29,9 @@ export const EVRecord = z.object({
   consumo_eletrico: z.number().positive().nullable().optional(),
   classificacao_inmetro: z.string().max(10).nullable().optional(),
 
-  fonte_dados: z.string().default('byd-firecrawl'),
-  confiabilidade: z.number().int().min(0).max(100).default(80),
+  fonte_dados: z.string().default('fichacompleta'),
+  confiabilidade: z.number().int().min(0).max(100).default(85),
 
-  // Origem do PDF (para metadata)
-  pdf_url: z.string().url().nullable().optional(),
+  // URL da versão no fichacompleta (para metadata)
+  version_url: z.string().url().nullable().optional(),
 });

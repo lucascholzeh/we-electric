@@ -1,7 +1,7 @@
 import { logger } from './logger.js';
 
 /**
- * Aplica dados do InMetro sobre os registros vindos da BYD.
+ * Aplica dados do InMetro sobre os registros vindos do fichacompleta.
  *
  * - O nome do modelo (chave em aliases.json) é o que aparece no app.
  * - O alias é `{ modelo, versao }` — usado só para localizar a linha exata na planilha

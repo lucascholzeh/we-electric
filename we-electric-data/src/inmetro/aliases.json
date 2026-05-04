@@ -1,23 +1,49 @@
 {
   "_doc": "Mapeia o nome da variante (como o pdfParser extrai do PDF da BYD) para a linha exata no InMetro via { modelo, versao }. A chave é o nome que aparece no app; o valor localiza a linha na planilha (campos 'Modelo' e 'Versão' do PBEV). Adicione/ajuste conforme aparecerem no log de 'unmatched'.",
+
   "Dolphin Mini GL":   { "modelo": "DOLPHIN MINI", "versao": "GL5EV" },
   "Dolphin Mini GS":   { "modelo": "DOLPHIN MINI", "versao": "GS EV" },
+  "Dolphin Mini EV":   { "modelo": "DOLPHIN MINI", "versao": "GS EV" },
+
   "Dolphin":           { "modelo": "DOLPHIN",      "versao": "GS 180EV" },
+  "Dolphin EV":        { "modelo": "DOLPHIN",      "versao": "GS 180EV" },
+  "Dolphin GS":        { "modelo": "DOLPHIN",      "versao": "GS 180EV" },
   "Dolphin Plus":      { "modelo": "DOLPHIN",      "versao": "PLUS 310EV" },
   "Dolphin SE":        { "modelo": "DOLPHIN",      "versao": "GS 180EV" },
+
   "Yuan Pro":          { "modelo": "YUAN PRO",     "versao": "GS 290EV" },
+  "Yuan Pro EV":       { "modelo": "YUAN PRO",     "versao": "GS 290EV" },
+  "Yuan Pro GS":       { "modelo": "YUAN PRO",     "versao": "GS 290EV" },
+
   "Yuan Plus":         { "modelo": "YUAN PLUS",    "versao": "GS310 EV" },
+  "Yuan Plus EV":      { "modelo": "YUAN PLUS",    "versao": "GS310 EV" },
+  "Yuan Plus GL":      { "modelo": "YUAN PLUS",    "versao": "GL310 EV" },
+
+  "Et3 BEV":           { "modelo": "ET3",          "versao": "---" },
+
   "Atto 8":            { "modelo": "ATTO 8",       "versao": "GS DM" },
+
   "Han":               { "modelo": "HAN",          "versao": "AWD GS 680EV" },
+  "Han EV":            { "modelo": "HAN",          "versao": "AWD GS 680EV" },
+
   "Seal":              { "modelo": "SEAL",         "versao": "AWD GS 590EV" },
+  "Seal EV":           { "modelo": "SEAL",         "versao": "AWD GS 590EV" },
+
   "Tan":               { "modelo": "TAN",          "versao": "AWD GS 700EV" },
+  "Tan EV":            { "modelo": "TAN",          "versao": "AWD GS 700EV" },
+
   "Song Plus":         { "modelo": "SONG PLUS",    "versao": "GS DM" },
   "Song Plus Premium": { "modelo": "SONG PLUS",    "versao": "PREM DM" },
   "Song Premium":      { "modelo": "SONG PLUS",    "versao": "PREM DM" },
+
+  "Song Pro":          { "modelo": "SONG PRO",     "versao": "GS DM" },
   "Song Pro GL":       { "modelo": "SONG PRO",     "versao": "GL DM" },
   "Song Pro GS":       { "modelo": "SONG PRO",     "versao": "GS DM" },
+
+  "King":              { "modelo": "KING",         "versao": "GL DM" },
   "King GL":           { "modelo": "KING",         "versao": "GL DM" },
   "King GS":           { "modelo": "KING",         "versao": "GS DM" },
+
   "Shark":             { "modelo": "SHARK",        "versao": "GS DM" },
   "Shark GL":          { "modelo": "SHARK",        "versao": "GL DM" },
   "Shark GS":          { "modelo": "SHARK",        "versao": "GS DM" }

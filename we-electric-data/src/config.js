@@ -4,6 +4,7 @@ import { z } from 'zod';
 const schema = z.object({
   FIRECRAWL_API_KEY: z.string().min(1, 'FIRECRAWL_API_KEY ausente'),
   DATABASE_URL: z.string().url('DATABASE_URL inválida'),
+  BRAND_URL: z.string().url('BRAND_URL inválida — ex.: https://www.fichacompleta.com.br/carros/byd/'),
   LOG_LEVEL: z
     .string()
     .default('info')

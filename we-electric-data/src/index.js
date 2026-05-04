@@ -1,9 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { logger } from './logger.js';
-import { listModelUrls } from './byd/catalog.js';
-import { extractFichaTecnicaLinks } from './byd/modelPage.js';
-import { parseFichaTecnicaPdf } from './byd/pdfParser.js';
+import { config } from './config.js';
+import { listModelUrls } from './fichacompleta/brandPage.js';
+import { listVersionUrls } from './fichacompleta/modelPage.js';
+import { parseVersion } from './fichacompleta/versionParser.js';
 import { loadInmetroData } from './inmetro/xlsxLoader.js';
 import { mergeWithInmetro } from './merge.js';
 import { seedRecords } from './db/seed.js';
@@ -16,40 +17,77 @@ async function loadAliases() {
   const obj = JSON.parse(raw);
   const filtered = {};
   for (const [k, v] of Object.entries(obj)) {
-    if (k.startsWith('_')) continue; // chaves de documentação
+    if (k.startsWith('_')) continue;
     filtered[k] = v;
   }
   return filtered;
 }
 
-async function sleep(ms) {
+function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+// Extrai o nome da marca a partir da URL (ex.: ".../carros/byd/" → "BYD")
+function brandNameFromUrl(url) {
+  const m = url.match(/\/carros\/([^/]+)\/?$/);
+  if (!m) return 'Desconhecida';
+  return m[1].toUpperCase();
+}
+
+// Extrai o nome do modelo a partir da URL do modelo (ex.: ".../carros/byd/dolphin-mini/" → "Dolphin Mini")
+function modelNameFromUrl(url) {
+  const m = url.match(/\/carros\/[^/]+\/([^/]+)\/?$/);
+  if (!m) return '';
+  return m[1]
+    .replace(/-/g, ' ')
+    .split(' ')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
 async function main() {
-  logger.info('Pipeline BYD + InMetro iniciando');
+  const brandUrl = config.BRAND_URL;
+  const brandName = brandNameFromUrl(brandUrl);
+
+  logger.info({ brandUrl, brandName }, 'Pipeline fichacompleta iniciando');
 
   const [aliases, inmetroByName] = await Promise.all([loadAliases(), loadInmetroData()]);
   logger.info({ aliasCount: Object.keys(aliases).length, inmetroCount: inmetroByName.size }, 'InMetro carregado');
 
-  const modelUrls = await listModelUrls();
-  if (modelUrls.length === 0) {
-    logger.error('Nenhum modelo encontrado no catálogo da BYD — abortando');
+  const models = await listModelUrls(brandUrl);
+  if (models.length === 0) {
+    logger.error('Nenhum modelo encontrado — abortando');
     process.exit(2);
   }
 
   const records = [];
-  for (const modelUrl of modelUrls) {
+
+  for (const model of models) {
+    const modelName = modelNameFromUrl(model.url) || model.name;
+    logger.info({ modelName, url: model.url }, 'Processando modelo');
+
+    let versions;
     try {
-      const links = await extractFichaTecnicaLinks(modelUrl);
-      for (const { variantLabel, pdfUrl } of links) {
-        const record = await parseFichaTecnicaPdf(pdfUrl, variantLabel);
-        if (record) records.push(record);
-        await sleep(500); // gentileza com a API
-      }
+      versions = await listVersionUrls(model.url);
     } catch (err) {
-      logger.error({ modelUrl, err: err.message }, 'Falha processando modelo — seguindo para o próximo');
+      logger.error({ modelUrl: model.url, err: err.message }, 'Falha ao listar versões — seguindo');
+      await sleep(500);
+      continue;
     }
+
+    for (const version of versions) {
+      try {
+        // Se o label traz uma grade (ex.: "GS", "GL"), compõe o nome do modelo
+        // como "Dolphin Mini GS" para bater na chave correta do aliases.json
+        const versionModelName = version.grade ? `${modelName} ${version.grade}` : modelName;
+        const record = await parseVersion(version.url, versionModelName, brandName);
+        if (record) records.push(record);
+      } catch (err) {
+        logger.error({ versionUrl: version.url, err: err.message }, 'Falha ao parsear versão — seguindo');
+      }
+      await sleep(500);
+    }
+
     await sleep(500);
   }
 
@@ -60,14 +98,16 @@ async function main() {
 
   const { merged, matched, unmatched } = mergeWithInmetro(records, aliases, inmetroByName);
 
-  const inserted = await seedRecords(merged);
+  const inserted = await seedRecords(merged, brandName);
 
   logger.info(
     {
       inserted,
       matchedComInmetro: matched,
       semInmetro: unmatched.length,
-      faltandoAlias: unmatched.filter((u) => u.motivo === 'sem alias em aliases.json').map((u) => u.modelo),
+      faltandoAlias: unmatched
+        .filter((u) => u.motivo === 'sem alias em aliases.json')
+        .map((u) => u.modelo),
     },
     'Pipeline concluído',
   );

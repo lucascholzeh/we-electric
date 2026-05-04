@@ -93,7 +93,9 @@ export async function listarModelosComSpecs() {
                 'consumo_estrada',        s.consumo_estrada,
                 'consumo_eletrico',       s.consumo_eletrico,
                 'autonomia_km',           s.autonomia_km,
-                'potencia_cv',            s.potencia_cv,
+                'potencia_eletrica_cv',   s.potencia_eletrica_cv,
+                'potencia_combustao_cv',  s.potencia_combustao_cv,
+                'potencia_combinada_cv',  s.potencia_combinada_cv,
                 'porta_malas_l',          s.porta_malas_l,
                 'preco_base',             s.preco_base,
                 'capacidade_tanque_l',    s.capacidade_tanque_l,
@@ -193,7 +195,9 @@ export async function obterModeloPorId(id) {
       `SELECT c.id, c.modelo, c.ano, c.combustivel, c.imagem_url, c.descricao,
               b.id AS brand_id, b.nome AS marca,
               s.consumo_cidade, s.consumo_estrada, s.consumo_eletrico,
-              s.autonomia_km, s.potencia_cv, s.porta_malas_l, s.preco_base,
+              s.autonomia_km,
+              s.potencia_eletrica_cv, s.potencia_combustao_cv, s.potencia_combinada_cv,
+              s.porta_malas_l, s.preco_base,
               s.capacidade_tanque_l, s.capacidade_bateria_kwh, s.tempo_0_100,
               s.velocidade_maxima_kmh, s.numero_lugares, s.classificacao_inmetro,
               s.fonte_dados, s.confiabilidade
@@ -207,7 +211,9 @@ export async function obterModeloPorId(id) {
     if (!row) return null
     const {
       consumo_cidade, consumo_estrada, consumo_eletrico,
-      autonomia_km, potencia_cv, porta_malas_l, preco_base,
+      autonomia_km,
+      potencia_eletrica_cv, potencia_combustao_cv, potencia_combinada_cv,
+      porta_malas_l, preco_base,
       capacidade_tanque_l, capacidade_bateria_kwh, tempo_0_100,
       velocidade_maxima_kmh, numero_lugares, classificacao_inmetro,
       fonte_dados, confiabilidade,
@@ -217,7 +223,9 @@ export async function obterModeloPorId(id) {
       ...base,
       specs: {
         consumo_cidade, consumo_estrada, consumo_eletrico,
-        autonomia_km, potencia_cv, porta_malas_l, preco_base,
+        autonomia_km,
+        potencia_eletrica_cv, potencia_combustao_cv, potencia_combinada_cv,
+        porta_malas_l, preco_base,
         capacidade_tanque_l, capacidade_bateria_kwh, tempo_0_100,
         velocidade_maxima_kmh, numero_lugares, classificacao_inmetro,
         fonte_dados, confiabilidade,

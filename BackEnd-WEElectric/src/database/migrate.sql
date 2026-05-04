@@ -11,6 +11,24 @@ ALTER TABLE car_specs
   ADD COLUMN IF NOT EXISTS confiabilidade          SMALLINT
     CHECK (confiabilidade BETWEEN 0 AND 100);
 
+-- Substituição de potencia_cv por 3 colunas separadas por tipo de motor
+ALTER TABLE car_specs
+  ADD COLUMN IF NOT EXISTS potencia_eletrica_cv   INTEGER,
+  ADD COLUMN IF NOT EXISTS potencia_combustao_cv  INTEGER,
+  ADD COLUMN IF NOT EXISTS potencia_combinada_cv  INTEGER;
+
+-- Remove coluna genérica (após migração dos dados se necessário)
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_name = 'car_specs' AND column_name = 'potencia_cv'
+  ) THEN
+    ALTER TABLE car_specs DROP COLUMN potencia_cv;
+  END IF;
+END
+$$;
+
 -- 2. Histórico de preços (para rastrear variação ao longo do tempo)
 CREATE TABLE IF NOT EXISTS price_history (
   id            SERIAL PRIMARY KEY,
