@@ -54,10 +54,21 @@ async function main() {
   const [aliases, inmetroByName] = await Promise.all([loadAliases(), loadInmetroData()]);
   logger.info({ aliasCount: Object.keys(aliases).length, inmetroCount: inmetroByName.size }, 'InMetro carregado');
 
-  const models = await listModelUrls(brandUrl);
+  let models = await listModelUrls(brandUrl);
   if (models.length === 0) {
     logger.error('Nenhum modelo encontrado — abortando');
     process.exit(2);
+  }
+
+  if (config.MODEL_FILTER.length > 0) {
+    models = models.filter((m) =>
+      config.MODEL_FILTER.some((f) => m.name.toLowerCase().includes(f) || m.url.toLowerCase().includes(f)),
+    );
+    logger.info({ filter: config.MODEL_FILTER, count: models.length }, 'Filtro de modelos aplicado');
+    if (models.length === 0) {
+      logger.error('Nenhum modelo corresponde ao MODEL_FILTER — abortando');
+      process.exit(2);
+    }
   }
 
   const records = [];

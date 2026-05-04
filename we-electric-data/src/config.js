@@ -10,6 +10,10 @@ const schema = z.object({
     .default('info')
     .transform((v) => v.toLowerCase())
     .pipe(z.enum(['debug', 'info', 'warn', 'error'])),
+  MODEL_FILTER: z
+    .string()
+    .optional()
+    .transform((v) => (v ? v.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean) : [])),
 });
 
 const parsed = schema.safeParse(process.env);
