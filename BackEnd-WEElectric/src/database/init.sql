@@ -67,11 +67,12 @@ CREATE TABLE IF NOT EXISTS cars (
 );
 
 CREATE TABLE IF NOT EXISTS car_specs (
-  car_id                 INTEGER PRIMARY KEY REFERENCES cars(id) ON DELETE CASCADE,
-  consumo_cidade         NUMERIC(5,2),
-  consumo_estrada        NUMERIC(5,2),
-  consumo_eletrico       NUMERIC(5,2),
-  autonomia_km           INTEGER,
+  car_id                   INTEGER PRIMARY KEY REFERENCES cars(id) ON DELETE CASCADE,
+  consumo_cidade           NUMERIC(5,2),
+  consumo_estrada          NUMERIC(5,2),
+  consumo_cidade_eletrico  NUMERIC(5,2),
+  consumo_estrada_eletrico NUMERIC(5,2),
+  autonomia_km             INTEGER,
   potencia_eletrica_cv   INTEGER,
   potencia_combustao_cv  INTEGER,
   potencia_combinada_cv  INTEGER,
