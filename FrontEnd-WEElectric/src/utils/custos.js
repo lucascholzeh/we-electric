@@ -141,3 +141,110 @@ export function formatarNumero(valor, casas = 2) {
     maximumFractionDigits: casas,
   }).format(valor)
 }
+
+/**
+ * Retorna as linhas de consumo descritivas para exibição, variando por
+ * tipo de combustível:
+ *  - elétrico: 2 linhas elétricas (cidade + estrada)
+ *  - híbrido: 4 linhas (combustão cidade/estrada + elétrico cidade/estrada)
+ *  - combustão: 2 linhas a combustão
+ *
+ * Cada linha: { chave, label, valor (string), unidade, fonte }
+ * - fonte: 'eletrico' | 'combustao' (para colorização/ícones)
+ */
+export function linhasConsumo(modelo) {
+  const cat = combustivelExibido(modelo)
+  const linhas = []
+
+  const cidEle = consumoCidadeEletrico(modelo)
+  const estEle = consumoEstradaEletrico(modelo)
+  const cidGas = consumoCidade(modelo)
+  const estGas = consumoEstrada(modelo)
+
+  function fmt(v, un) {
+    return v != null ? `${formatarNumero(v, 1)} ${un}` : '—'
+  }
+
+  if (cat === 'eletrico') {
+    linhas.push({
+      chave: 'cidade_eletrico',
+      label: 'Consumo cidade (elétrico)',
+      labelCurto: 'Cidade',
+      valor: fmt(cidEle, 'km/kWh'),
+      bruto: cidEle,
+      unidade: 'km/kWh',
+      fonte: 'eletrico',
+    })
+    linhas.push({
+      chave: 'estrada_eletrico',
+      label: 'Consumo estrada (elétrico)',
+      labelCurto: 'Estrada',
+      valor: fmt(estEle, 'km/kWh'),
+      bruto: estEle,
+      unidade: 'km/kWh',
+      fonte: 'eletrico',
+    })
+    return linhas
+  }
+
+  if (cat === 'hibrido') {
+    linhas.push({
+      chave: 'cidade_combustao',
+      label: 'Consumo cidade (combustão)',
+      labelCurto: 'Cidade combustão',
+      valor: fmt(cidGas, 'km/L'),
+      bruto: cidGas,
+      unidade: 'km/L',
+      fonte: 'combustao',
+    })
+    linhas.push({
+      chave: 'estrada_combustao',
+      label: 'Consumo estrada (combustão)',
+      labelCurto: 'Estrada combustão',
+      valor: fmt(estGas, 'km/L'),
+      bruto: estGas,
+      unidade: 'km/L',
+      fonte: 'combustao',
+    })
+    linhas.push({
+      chave: 'cidade_eletrico',
+      label: 'Consumo cidade (elétrico)',
+      labelCurto: 'Cidade elétrico',
+      valor: fmt(cidEle, 'km/kWh'),
+      bruto: cidEle,
+      unidade: 'km/kWh',
+      fonte: 'eletrico',
+    })
+    linhas.push({
+      chave: 'estrada_eletrico',
+      label: 'Consumo estrada (elétrico)',
+      labelCurto: 'Estrada elétrico',
+      valor: fmt(estEle, 'km/kWh'),
+      bruto: estEle,
+      unidade: 'km/kWh',
+      fonte: 'eletrico',
+    })
+    return linhas
+  }
+
+  // combustão pura
+  linhas.push({
+    chave: 'cidade_combustao',
+    label: 'Consumo cidade (combustão)',
+    labelCurto: 'Cidade',
+    valor: fmt(cidGas, 'km/L'),
+    bruto: cidGas,
+    unidade: 'km/L',
+    fonte: 'combustao',
+  })
+  linhas.push({
+    chave: 'estrada_combustao',
+    label: 'Consumo estrada (combustão)',
+    labelCurto: 'Estrada',
+    valor: fmt(estGas, 'km/L'),
+    bruto: estGas,
+    unidade: 'km/L',
+    fonte: 'combustao',
+  })
+  return linhas
+}

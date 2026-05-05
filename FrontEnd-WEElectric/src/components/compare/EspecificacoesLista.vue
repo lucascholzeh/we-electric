@@ -1,25 +1,100 @@
 <template>
-  <dl class="flex flex-col gap-3 mt-4">
-    <div
-      v-for="linha in linhas"
-      :key="linha.label"
-      class="flex flex-col gap-0.5 pb-2 border-b border-surface3/60"
-    >
-      <dt class="font-body text-xs uppercase tracking-wide text-gray-400">
-        {{ linha.label }}
-      </dt>
-      <dd
-        class="font-body text-sm text-off-white break-words"
-        :class="{ 'line-clamp-3': linha.clamp }"
+  <div class="flex flex-col gap-4 mt-4">
+    <!-- Identidade rápida (chips) -->
+    <div class="flex flex-wrap gap-1.5">
+      <span
+        v-for="chip in chips"
+        :key="chip.label"
+        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full
+               bg-surface2 border border-surface3
+               font-body text-[11px] text-gray-300"
       >
-        {{ linha.valor }}
-      </dd>
+        <span class="text-gray-500">{{ chip.label }}:</span>
+        <span class="text-off-white font-medium">{{ chip.valor }}</span>
+      </span>
     </div>
-  </dl>
+
+    <!-- Bloco de Consumo (sempre destacado e agrupado) -->
+    <section
+      class="rounded-xl border border-primary/30 bg-primary/5 p-3"
+      aria-labelledby="sec-consumo"
+    >
+      <div class="flex items-center gap-2 mb-2 pl-2 border-l-2 border-primary">
+        <h3
+          id="sec-consumo"
+          class="font-heading font-bold text-xs uppercase tracking-wider text-primary"
+        >
+          Consumo
+        </h3>
+      </div>
+
+      <ul class="space-y-1.5">
+        <li
+          v-for="linha in linhasDeConsumo"
+          :key="linha.chave"
+          class="flex items-center justify-between gap-2"
+        >
+          <div class="flex items-center gap-2 min-w-0">
+            <span
+              class="inline-block w-1.5 h-1.5 rounded-full shrink-0"
+              :class="linha.fonte === 'eletrico' ? 'bg-primary' : 'bg-amber-400'"
+              :title="linha.fonte === 'eletrico' ? 'Elétrico' : 'Combustão'"
+            />
+            <span class="font-body text-[11px] text-gray-400 truncate">
+              {{ linha.label }}
+            </span>
+          </div>
+          <span class="font-heading font-bold text-sm text-off-white whitespace-nowrap">
+            {{ linha.valor }}
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Performance -->
+    <SecaoEspec titulo="Performance">
+      <ItemEspec
+        v-for="item in linhasPerformance"
+        :key="item.label"
+        :label="item.label"
+        :valor="item.valor"
+      />
+    </SecaoEspec>
+
+    <!-- Espaço & Autonomia -->
+    <SecaoEspec titulo="Espaço & Autonomia">
+      <ItemEspec label="Autonomia" :valor="mostrar(modelo.specs?.autonomia_km, 'km')" />
+      <ItemEspec label="Porta-malas" :valor="mostrar(modelo.specs?.porta_malas_l, 'L')" />
+    </SecaoEspec>
+
+    <!-- Custos -->
+    <SecaoEspec titulo="Custos">
+      <ItemEspec label="Preço base" :valor="moedaInteira(modelo.specs?.preco_base)" destaque />
+      <ItemEspec label="Custo cidade / 100 km" :valor="custoResumo(modelo, 'cidade')" multilinha />
+      <ItemEspec label="Custo estrada / 100 km" :valor="custoResumo(modelo, 'estrada')" multilinha />
+      <ItemEspec
+        :label="`Custo mensal cidade (${kmMensalLabel})`"
+        :valor="custoMensalResumo(modelo, 'cidade')"
+        multilinha
+      />
+      <ItemEspec
+        :label="`Custo mensal estrada (${kmMensalLabel})`"
+        :valor="custoMensalResumo(modelo, 'estrada')"
+        multilinha
+      />
+    </SecaoEspec>
+
+    <!-- Sobre -->
+    <SecaoEspec v-if="modelo.descricao" titulo="Sobre">
+      <p class="font-body text-xs text-gray-300 leading-relaxed line-clamp-4">
+        {{ modelo.descricao }}
+      </p>
+    </SecaoEspec>
+  </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, h } from 'vue'
 import {
   custoPor100Km,
   custoMensal,
@@ -27,12 +102,76 @@ import {
   formatarNumero,
   KM_MENSAL_PADRAO,
   combustivelLabel,
-  combustivelExibido,
+  linhasConsumo,
 } from '@/utils/custos.js'
 
 const props = defineProps({
   modelo: { type: Object, required: true },
 })
+
+// SecaoEspec — wrapper visual leve, definido inline para evitar mais arquivos.
+const SecaoEspec = (sectionProps, { slots }) =>
+  h(
+    'section',
+    {
+      class: 'rounded-xl border border-surface3 bg-surface2/40 p-3',
+    },
+    [
+      h(
+        'h3',
+        {
+          class:
+            'font-heading font-bold text-xs uppercase tracking-wider text-gray-400 mb-2 pl-2 border-l-2 border-surface3',
+        },
+        sectionProps.titulo,
+      ),
+      h('ul', { class: 'space-y-1.5' }, slots.default?.()),
+    ],
+  )
+SecaoEspec.props = ['titulo']
+
+const ItemEspec = (itemProps) => {
+  const valorClass = itemProps.destaque
+    ? 'font-heading font-bold text-base text-off-white'
+    : 'font-heading font-bold text-sm text-off-white'
+
+  if (itemProps.multilinha) {
+    return h(
+      'li',
+      { class: 'flex flex-col gap-0.5' },
+      [
+        h(
+          'span',
+          { class: 'font-body text-[11px] text-gray-400' },
+          itemProps.label,
+        ),
+        h(
+          'span',
+          { class: 'font-body text-xs text-off-white break-words' },
+          itemProps.valor,
+        ),
+      ],
+    )
+  }
+
+  return h(
+    'li',
+    { class: 'flex items-center justify-between gap-2' },
+    [
+      h(
+        'span',
+        { class: 'font-body text-[11px] text-gray-400 truncate' },
+        itemProps.label,
+      ),
+      h(
+        'span',
+        { class: `${valorClass} whitespace-nowrap` },
+        itemProps.valor,
+      ),
+    ],
+  )
+}
+ItemEspec.props = ['label', 'valor', 'destaque', 'multilinha']
 
 function mostrar(valor, sufixo = '') {
   if (valor === null || valor === undefined || valor === '') return '—'
@@ -46,26 +185,6 @@ function moedaInteira(valor) {
     currency: 'BRL',
     maximumFractionDigits: 0,
   }).format(Number(valor))
-}
-
-function fmtConsumo(m, tipo) {
-  const s = m.specs || {}
-  const gas = tipo === 'cidade' ? s.consumo_cidade : s.consumo_estrada
-  const ele = tipo === 'cidade' ? s.consumo_cidade_eletrico : s.consumo_estrada_eletrico
-  const cat = combustivelExibido(m)
-
-  if (cat === 'hibrido') {
-    const partes = []
-    if (gas != null) partes.push(`${formatarNumero(Number(gas), 1)} km/L`)
-    if (ele != null) partes.push(`${formatarNumero(Number(ele), 1)} km/kWh`)
-    return partes.length ? partes.join(' · ') : '—'
-  }
-  if (cat === 'eletrico') {
-    if (ele == null) return '—'
-    return `${formatarNumero(Number(ele), 1)} km/kWh`
-  }
-  if (gas == null) return '—'
-  return `${formatarNumero(Number(gas), 1)} km/L`
 }
 
 function custoResumo(m, cenario) {
@@ -90,36 +209,32 @@ function custoMensalResumo(m, cenario) {
   return partes.length ? partes.join(' · ') : '—'
 }
 
-const linhas = computed(() => {
-  const m = props.modelo
+const kmMensalLabel = computed(() =>
+  `${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km`,
+)
 
-  return [
-    { label: 'Modelo', valor: m.modelo || '—' },
-    { label: 'Marca', valor: m.marca || '—' },
-    { label: 'Ano', valor: mostrar(m.ano) },
-    { label: 'Combustível', valor: combustivelLabel(m) },
-    { label: 'Consumo cidade', valor: fmtConsumo(m, 'cidade') },
-    { label: 'Consumo estrada', valor: fmtConsumo(m, 'estrada') },
-    { label: 'Autonomia', valor: mostrar(m.specs?.autonomia_km, 'km') },
-    ...[
-      m.specs?.potencia_eletrica_cv != null
-        ? { label: 'Potência elétrica', valor: mostrar(m.specs.potencia_eletrica_cv, 'cv') }
-        : null,
-      m.specs?.potencia_combustao_cv != null
-        ? { label: 'Potência combustão', valor: mostrar(m.specs.potencia_combustao_cv, 'cv') }
-        : null,
-      m.specs?.potencia_combinada_cv != null
-        ? { label: 'Potência combinada', valor: mostrar(m.specs.potencia_combinada_cv, 'cv') }
-        : null,
-    ].filter(Boolean),
-    { label: '0 a 100 km/h', valor: mostrar(m.specs?.tempo_0_100, 's') },
-    { label: 'Porta-malas', valor: mostrar(m.specs?.porta_malas_l, 'L') },
-    { label: 'Preço base', valor: moedaInteira(m.specs?.preco_base) },
-    { label: 'Custo cidade / 100 km', valor: custoResumo(m, 'cidade') },
-    { label: 'Custo estrada / 100 km', valor: custoResumo(m, 'estrada') },
-    { label: `Custo mensal cidade (${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km)`, valor: custoMensalResumo(m, 'cidade') },
-    { label: `Custo mensal estrada (${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km)`, valor: custoMensalResumo(m, 'estrada') },
-    { label: 'Descrição', valor: m.descricao || '—', clamp: true },
-  ]
+const chips = computed(() => {
+  const m = props.modelo
+  const lista = []
+  if (m.ano) lista.push({ label: 'Ano', valor: m.ano })
+  lista.push({ label: 'Tipo', valor: combustivelLabel(m) })
+  return lista
+})
+
+const linhasDeConsumo = computed(() => linhasConsumo(props.modelo))
+
+const linhasPerformance = computed(() => {
+  const s = props.modelo.specs || {}
+  const lista = []
+  if (s.potencia_eletrica_cv != null)
+    lista.push({ label: 'Potência elétrica', valor: mostrar(s.potencia_eletrica_cv, 'cv') })
+  if (s.potencia_combustao_cv != null)
+    lista.push({ label: 'Potência combustão', valor: mostrar(s.potencia_combustao_cv, 'cv') })
+  if (s.potencia_combinada_cv != null)
+    lista.push({ label: 'Potência combinada', valor: mostrar(s.potencia_combinada_cv, 'cv') })
+  if (s.tempo_0_100 != null)
+    lista.push({ label: '0 a 100 km/h', valor: mostrar(s.tempo_0_100, 's') })
+  if (!lista.length) lista.push({ label: 'Dados de performance', valor: '—' })
+  return lista
 })
 </script>

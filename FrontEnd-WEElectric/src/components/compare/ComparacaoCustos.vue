@@ -1,181 +1,239 @@
 <template>
   <section
-    class="mt-8 bg-surface rounded-2xl border border-surface3 p-4 md:p-6"
+    class="mt-8 space-y-5"
     aria-labelledby="titulo-custos"
   >
-    <header class="mb-4">
-      <h2 id="titulo-custos" class="font-heading font-bold text-lg md:text-2xl text-off-white">
-        Comparação de custos
-      </h2>
-      <p class="font-body text-xs md:text-sm text-gray-400 mt-1">
-        Estimativas baseadas em gasolina R$ {{ formatarNumero(PRECO_GASOLINA_LITRO) }}/L,
-        energia residencial R$ {{ formatarNumero(PRECO_ENERGIA_RESIDENCIAL) }}/kWh,
-        posto de recarga R$ {{ formatarNumero(PRECO_ENERGIA_POSTO) }}/kWh
-        e rodagem de {{ KM_MENSAL_PADRAO.toLocaleString('pt-BR') }} km/mês.
-      </p>
+    <!-- Header -->
+    <header
+      class="bg-surface rounded-2xl border border-surface3 p-4 md:p-6
+             flex flex-col gap-3"
+    >
+      <div>
+        <h2
+          id="titulo-custos"
+          class="font-heading font-extrabold text-xl md:text-3xl text-off-white"
+        >
+          Comparação detalhada
+        </h2>
+        <p class="font-body text-xs md:text-sm text-gray-400 mt-1 max-w-3xl">
+          Estimativas baseadas em gasolina
+          <strong class="text-off-white">R$ {{ formatarNumero(PRECO_GASOLINA_LITRO) }}/L</strong>,
+          energia residencial
+          <strong class="text-off-white">R$ {{ formatarNumero(PRECO_ENERGIA_RESIDENCIAL) }}/kWh</strong>,
+          posto de recarga
+          <strong class="text-off-white">R$ {{ formatarNumero(PRECO_ENERGIA_POSTO) }}/kWh</strong>
+          e rodagem de
+          <strong class="text-off-white">{{ KM_MENSAL_PADRAO.toLocaleString('pt-BR') }} km/mês</strong>.
+        </p>
+      </div>
+
+      <div
+        v-if="modeloMaisEconomico"
+        class="inline-flex self-start items-center gap-2 px-3 py-2 rounded-lg
+               bg-primary/10 border border-primary/30"
+      >
+        <span class="font-body text-[10px] uppercase tracking-wider text-primary font-bold">
+          Mais econômico
+        </span>
+        <span class="font-body text-xs md:text-sm text-gray-300">
+          <strong class="text-off-white">
+            {{ modeloMaisEconomico.marca }} {{ modeloMaisEconomico.modelo }}
+          </strong>
+          —
+          <span class="text-off-white">{{ formatarMoeda(modeloMaisEconomico._custo) }}</span>
+          a cada 100 km
+        </span>
+      </div>
     </header>
 
-    <div class="overflow-x-auto">
-      <table class="w-full border-collapse">
-        <thead>
-          <tr class="border-b border-surface3">
-            <th class="text-left font-body text-xs uppercase tracking-wide text-gray-400 py-2 pr-2">
-              Métrica
-            </th>
-            <th
-              v-for="m in modelos"
-              :key="m.id"
-              class="text-left font-body text-xs uppercase tracking-wide text-primary py-2 px-2"
-            >
-              {{ m.marca }} {{ m.modelo }}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="linha in linhas"
-            :key="linha.label"
-            class="border-b border-surface3/60"
-          >
-            <th
-              scope="row"
-              class="text-left font-body text-sm text-gray-300 py-3 pr-2 align-top whitespace-nowrap"
-            >
-              {{ linha.label }}
-            </th>
-            <td
-              v-for="(valor, i) in linha.valores"
-              :key="i"
-              class="font-body text-sm text-off-white py-3 px-2 align-top"
-            >
-              {{ valor }}
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p
-      v-if="modeloMaisEconomico"
-      class="mt-4 font-body text-sm text-primary"
+    <!-- BLOCO: CONSUMO -->
+    <BlocoMetrica
+      titulo="Consumo"
+      descricao="Cada modelo mostra suas linhas relevantes — combustão, elétrico ou ambos."
     >
-      💡 Mais econômico:
-      <strong>{{ modeloMaisEconomico.marca }} {{ modeloMaisEconomico.modelo }}</strong>
-    </p>
+      <div
+        class="grid grid-cols-1 gap-3"
+        :class="gridColsClass"
+      >
+        <CardConsumoModelo
+          v-for="m in modelos"
+          :key="m.id"
+          :modelo="m"
+        />
+      </div>
+    </BlocoMetrica>
+
+    <!-- BLOCO: CUSTOS POR 100KM -->
+    <BlocoMetrica
+      titulo="Custo a cada 100 km"
+      descricao="Quanto custa rodar 100 km com cada modelo, por cenário."
+    >
+      <BarrasComparativas
+        :modelos="modelos"
+        :metricas="metricasCusto100"
+        invertido
+      />
+    </BlocoMetrica>
+
+    <!-- BLOCO: CUSTOS MENSAIS -->
+    <BlocoMetrica
+      titulo="Custo mensal estimado"
+      :descricao="`Considerando ${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km por mês.`"
+    >
+      <BarrasComparativas
+        :modelos="modelos"
+        :metricas="metricasCustoMensal"
+        invertido
+      />
+    </BlocoMetrica>
+
+    <!-- BLOCO: PERFORMANCE & AUTONOMIA -->
+    <BlocoMetrica
+      titulo="Performance e autonomia"
+      descricao="Quanto cada modelo entrega de potência e alcance."
+    >
+      <BarrasComparativas
+        :modelos="modelos"
+        :metricas="metricasPerformance"
+      />
+    </BlocoMetrica>
   </section>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, h } from 'vue'
 import {
   PRECO_GASOLINA_LITRO,
   PRECO_ENERGIA_RESIDENCIAL,
   PRECO_ENERGIA_POSTO,
   KM_MENSAL_PADRAO,
-  consumoCidade,
-  consumoEstrada,
   custoPor100Km,
   custoMensal,
   custoMaisBaratoPor100Km,
   formatarMoeda,
   formatarNumero,
-  combustivelExibido,
 } from '@/utils/custos.js'
+import CardConsumoModelo from './CardConsumoModelo.vue'
+import BarrasComparativas from './BarrasComparativas.vue'
 
 const props = defineProps({
   modelos: { type: Array, required: true },
 })
 
-function fmtConsumo(m, tipo) {
-  const s = m.specs || {}
-  const gas = tipo === 'cidade' ? s.consumo_cidade : s.consumo_estrada
-  const ele = tipo === 'cidade' ? s.consumo_cidade_eletrico : s.consumo_estrada_eletrico
-  const cat = combustivelExibido(m)
+// Bloco wrapper genérico para cada seção de métrica
+const BlocoMetrica = (blocoProps, { slots }) =>
+  h(
+    'section',
+    {
+      class: 'bg-surface rounded-2xl border border-surface3 p-4 md:p-6',
+    },
+    [
+      h(
+        'div',
+        { class: 'flex items-start gap-3 mb-4 pl-3 border-l-2 border-primary/60' },
+        [
+          h('div', { class: 'min-w-0' }, [
+            h(
+              'h3',
+              { class: 'font-heading font-bold text-base md:text-lg text-off-white' },
+              blocoProps.titulo,
+            ),
+            blocoProps.descricao
+              ? h(
+                  'p',
+                  { class: 'font-body text-[11px] md:text-xs text-gray-500 mt-0.5' },
+                  blocoProps.descricao,
+                )
+              : null,
+          ]),
+        ],
+      ),
+      slots.default?.(),
+    ],
+  )
+BlocoMetrica.props = ['titulo', 'descricao']
 
-  if (cat === 'hibrido') {
-    const partes = []
-    if (gas != null) partes.push(`${formatarNumero(Number(gas), 1)} km/L`)
-    if (ele != null) partes.push(`${formatarNumero(Number(ele), 1)} km/kWh`)
-    return partes.length ? partes.join(' · ') : '—'
+const gridColsClass = computed(() => {
+  const n = props.modelos.length
+  if (n === 1) return 'md:grid-cols-1'
+  if (n === 2) return 'md:grid-cols-2'
+  return 'md:grid-cols-3'
+})
+
+// ── Métricas de custo (cidade + estrada, agrupadas) ──
+
+function buildCustoMetricas(fn, kmExtra = '') {
+  const metricas = []
+
+  for (const cenario of ['cidade', 'estrada']) {
+    // Por modelo, escolhe a variante mais barata e mostra ela
+    const valores = props.modelos.map((m) => {
+      const variantes = ['gasolina', 'residencial', 'posto']
+      let melhor = null
+      for (const v of variantes) {
+        const val = fn(m, v, cenario)
+        if (val != null && (melhor == null || val < melhor.valor)) {
+          melhor = { valor: val, variante: v }
+        }
+      }
+      return melhor
+    })
+
+    const labelCenario = cenario === 'cidade' ? 'Cidade' : 'Estrada'
+
+    metricas.push({
+      chave: `${cenario}${kmExtra}`,
+      label: kmExtra ? `${labelCenario} ${kmExtra}` : labelCenario,
+      valores: valores.map((v) =>
+        v ? { valor: v.valor, label: formatarMoeda(v.valor), legenda: legendaVariante(v.variante) } : null,
+      ),
+    })
   }
-  if (cat === 'eletrico') {
-    if (ele == null) return '—'
-    return `${formatarNumero(Number(ele), 1)} km/kWh`
-  }
-  if (gas == null) return '—'
-  return `${formatarNumero(Number(gas), 1)} km/L`
+
+  return metricas
 }
 
-function fmtCusto(m, variantes, cenario) {
-  const partes = []
-  for (const v of variantes) {
-    const val = custoPor100Km(m, v.key, cenario)
-    if (val != null) partes.push(`${formatarMoeda(val)} (${v.label})`)
-  }
-  return partes.length ? partes.join(' · ') : '—'
+function legendaVariante(v) {
+  if (v === 'gasolina') return 'gasolina'
+  if (v === 'residencial') return 'energia residencial'
+  if (v === 'posto') return 'posto de recarga'
+  return ''
 }
 
-function fmtCustoMensal(m, variantes, cenario) {
-  const partes = []
-  for (const v of variantes) {
-    const val = custoMensal(m, v.key, KM_MENSAL_PADRAO, cenario)
-    if (val != null) partes.push(`${formatarMoeda(val)} (${v.label})`)
-  }
-  return partes.length ? partes.join(' · ') : '—'
-}
+const metricasCusto100 = computed(() =>
+  buildCustoMetricas((m, v, cenario) => custoPor100Km(m, v, cenario)),
+)
 
-function variantesModelo(m) {
-  const v = []
-  if (m.combustivel === 'combustao' || m.combustivel === 'hibrido') {
-    v.push({ key: 'gasolina', label: 'gas.' })
-  }
-  if (m.combustivel === 'eletrico' || m.combustivel === 'hibrido') {
-    v.push({ key: 'residencial', label: 'resid.' })
-    v.push({ key: 'posto', label: 'posto' })
-  }
-  return v
-}
+const metricasCustoMensal = computed(() =>
+  buildCustoMetricas((m, v, cenario) =>
+    custoMensal(m, v, KM_MENSAL_PADRAO, cenario),
+  ),
+)
 
-const linhas = computed(() => [
-  {
-    label: 'Consumo cidade',
-    valores: props.modelos.map((m) => fmtConsumo(m, 'cidade')),
-  },
-  {
-    label: 'Consumo estrada',
-    valores: props.modelos.map((m) => fmtConsumo(m, 'estrada')),
-  },
-  {
-    label: 'Custo cidade / 100 km',
-    valores: props.modelos.map((m) => fmtCusto(m, variantesModelo(m), 'cidade')),
-  },
-  {
-    label: 'Custo estrada / 100 km',
-    valores: props.modelos.map((m) => fmtCusto(m, variantesModelo(m), 'estrada')),
-  },
-  {
-    label: `Custo mensal cidade (${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km)`,
-    valores: props.modelos.map((m) => fmtCustoMensal(m, variantesModelo(m), 'cidade')),
-  },
-  {
-    label: `Custo mensal estrada (${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km)`,
-    valores: props.modelos.map((m) => fmtCustoMensal(m, variantesModelo(m), 'estrada')),
-  },
-  {
-    label: '0 a 100 km/h',
-    valores: props.modelos.map((m) => {
-      const t = m.specs?.tempo_0_100
-      return t != null ? `${formatarNumero(Number(t), 1)} s` : '—'
-    }),
-  },
-  {
-    label: 'Autonomia',
-    valores: props.modelos.map((m) => {
-      const km = m.specs?.autonomia_km
-      return km ? `${km} km` : '—'
-    }),
-  },
-])
+const metricasPerformance = computed(() => {
+  return [
+    {
+      chave: 'autonomia',
+      label: 'Autonomia',
+      sufixo: ' km',
+      valores: props.modelos.map((m) => {
+        const km = m.specs?.autonomia_km
+        return km != null ? { valor: km, label: `${km} km` } : null
+      }),
+    },
+    {
+      chave: '0_100',
+      label: '0 a 100 km/h',
+      menorMelhor: true,
+      valores: props.modelos.map((m) => {
+        const t = m.specs?.tempo_0_100
+        return t != null
+          ? { valor: t, label: `${formatarNumero(Number(t), 1)} s` }
+          : null
+      }),
+    },
+  ]
+})
 
 const modeloMaisEconomico = computed(() => {
   const candidatos = props.modelos

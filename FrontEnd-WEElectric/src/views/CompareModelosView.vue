@@ -5,11 +5,16 @@
              bg-dark px-4 md:px-10 py-8 md:py-12"
     >
       <header class="max-w-6xl mx-auto text-center mb-8">
+        <span
+          class="inline-block font-body text-[10px] md:text-xs uppercase tracking-[0.25em] text-primary mb-2"
+        >
+          Análise lado a lado
+        </span>
         <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-6xl text-off-white mb-3 leading-tight">
           Compare Modelos
         </h1>
         <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
-          Compare veículos lado a lado e escolha o que combina com você.
+          Veja consumo, custos e performance dos veículos em cards visuais com gráficos comparativos.
         </p>
       </header>
 

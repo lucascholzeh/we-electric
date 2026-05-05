@@ -6,16 +6,11 @@
     >
       <!-- Header -->
       <header class="max-w-5xl mx-auto text-center mb-8">
-        <div class="flex justify-center mb-4">
-          <div class="w-16 h-16 rounded-full bg-surface2 border border-surface3 flex items-center justify-center">
-            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-              />
-            </svg>
-          </div>
-        </div>
+        <span
+          class="inline-block font-body text-[10px] md:text-xs uppercase tracking-[0.25em] text-primary mb-2"
+        >
+          Recomendação personalizada
+        </span>
         <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-6xl text-off-white mb-3 leading-tight">
           Seu Match Ideal
         </h1>
@@ -196,17 +191,26 @@
           <div v-if="resultados && resultados.length" class="space-y-6">
             <div class="w-12 h-0.5 bg-surface3 mx-auto" />
 
-            <h2 class="font-heading font-bold text-xl md:text-2xl text-off-white text-center">
-              Top 3 veículos para você
-            </h2>
+            <header class="text-center space-y-2">
+              <span class="inline-block font-body text-[10px] uppercase tracking-[0.25em] text-primary">
+                Resultado personalizado
+              </span>
+              <h2 class="font-heading font-extrabold text-2xl md:text-3xl text-off-white">
+                Top 3 veículos para você
+              </h2>
+              <p class="font-body text-sm text-gray-400 max-w-xl mx-auto">
+                Ranking por compatibilidade — cada card mostra o match em 5 dimensões e a eficiência do modelo.
+              </p>
+            </header>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            <div class="grid grid-cols-1 gap-6 md:gap-8 max-w-5xl mx-auto">
               <MatchVeiculoCard
                 v-for="(item, i) in resultados"
                 :key="item.veiculo.id"
                 :veiculo="item.veiculo"
                 :score="item.score"
                 :ranking="i + 1"
+                :max-valores="maxValoresEficiencia"
               />
             </div>
 
@@ -223,9 +227,10 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import { useMatch } from '@/composables/useMatch.js'
+import { custoPor100Km } from '@/utils/custos.js'
 import MatchVeiculoCard from '@/components/match/MatchVeiculoCard.vue'
 
 const {
@@ -237,6 +242,42 @@ const {
   calcularMatch,
   tentarCarregarPerfil,
 } = useMatch()
+
+// Normaliza as barras de eficiência entre os 3 cards usando o pior valor + folga.
+const maxValoresEficiencia = computed(() => {
+  const itens = resultados.value || []
+  if (!itens.length) return { custo: 25, autonomia: 700, eficiencia: 10 }
+
+  let maxCusto = 0
+  let maxAutonomia = 0
+  let maxEficiencia = 0
+
+  for (const { veiculo } of itens) {
+    const specs = veiculo.specs || {}
+
+    const custos = [
+      custoPor100Km(veiculo, 'residencial'),
+      custoPor100Km(veiculo, 'gasolina'),
+    ].filter((v) => v != null && Number.isFinite(v))
+    if (custos.length) maxCusto = Math.max(maxCusto, ...custos)
+
+    if (specs.autonomia_km) maxAutonomia = Math.max(maxAutonomia, specs.autonomia_km)
+
+    const efs = [
+      specs.consumo_cidade_eletrico,
+      specs.consumo_estrada_eletrico,
+      specs.consumo_cidade,
+      specs.consumo_estrada,
+    ].filter((v) => v != null && Number.isFinite(v))
+    if (efs.length) maxEficiencia = Math.max(maxEficiencia, ...efs)
+  }
+
+  return {
+    custo: Math.max(maxCusto * 1.15, 10),
+    autonomia: Math.max(maxAutonomia * 1.1, 300),
+    eficiencia: Math.max(maxEficiencia * 1.1, 5),
+  }
+})
 
 // Se logado e tem perfil, preenche o form automaticamente
 onMounted(() => {

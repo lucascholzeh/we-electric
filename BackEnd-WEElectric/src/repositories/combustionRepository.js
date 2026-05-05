@@ -56,39 +56,69 @@ export async function buscarPorTexto(q, limit = 10) {
 
 /**
  * Insere ou atualiza um veículo a combustão.
- * Conflito por autodata_id tem prioridade; fallback para (marca, nome, ano).
+ *
+ * A tabela tem duas constraints únicas: `autodata_id` e `(marca, nome, ano)`.
+ * O Postgres só permite UPSERT em UMA constraint por vez, então:
+ *   1. Tenta UPSERT por autodata_id (caminho normal).
+ *   2. Se a outra constraint dispara (mesma combinação marca/nome/ano com
+ *      outro autodata_id no banco), faz UPDATE direcionado por essa chave
+ *      composta, atualizando o autodata_id também.
  */
+const RETURNING_SQL = `
+  RETURNING
+    id,
+    CONCAT(marca, ' ', nome) AS nome,
+    marca,
+    'combustao'::text AS combustivel,
+    consumo,
+    consumo_cidade,
+    consumo_estrada,
+    classificacao_inmetro,
+    autodata_id,
+    ano
+`
+
 export async function upsertVeiculo(registro) {
   const { autodata_id, marca, nome, ano, consumo, consumo_cidade, consumo_estrada, classificacao_inmetro } = registro
 
   if (autodata_id) {
-    const { rows } = await query(
-      `INSERT INTO combustion_vehicles
-         (autodata_id, marca, nome, ano, consumo, consumo_cidade, consumo_estrada, classificacao_inmetro, atualizado_em)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
-       ON CONFLICT (autodata_id) DO UPDATE SET
-         marca                 = EXCLUDED.marca,
-         nome                  = EXCLUDED.nome,
-         ano                   = EXCLUDED.ano,
-         consumo               = EXCLUDED.consumo,
-         consumo_cidade        = EXCLUDED.consumo_cidade,
-         consumo_estrada       = EXCLUDED.consumo_estrada,
-         classificacao_inmetro = EXCLUDED.classificacao_inmetro,
-         atualizado_em         = NOW()
-       RETURNING
-         id,
-         CONCAT(marca, ' ', nome) AS nome,
-         marca,
-         'combustao'::text AS combustivel,
-         consumo,
-         consumo_cidade,
-         consumo_estrada,
-         classificacao_inmetro,
-         autodata_id,
-         ano`,
-      [autodata_id, marca, nome, ano, consumo, consumo_cidade, consumo_estrada, classificacao_inmetro]
-    )
-    return rows[0]
+    try {
+      const { rows } = await query(
+        `INSERT INTO combustion_vehicles
+           (autodata_id, marca, nome, ano, consumo, consumo_cidade, consumo_estrada, classificacao_inmetro, atualizado_em)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
+         ON CONFLICT (autodata_id) DO UPDATE SET
+           marca                 = EXCLUDED.marca,
+           nome                  = EXCLUDED.nome,
+           ano                   = EXCLUDED.ano,
+           consumo               = EXCLUDED.consumo,
+           consumo_cidade        = EXCLUDED.consumo_cidade,
+           consumo_estrada       = EXCLUDED.consumo_estrada,
+           classificacao_inmetro = EXCLUDED.classificacao_inmetro,
+           atualizado_em         = NOW()
+         ${RETURNING_SQL}`,
+        [autodata_id, marca, nome, ano, consumo, consumo_cidade, consumo_estrada, classificacao_inmetro]
+      )
+      return rows[0]
+    } catch (err) {
+      // 23505 = unique_violation. Ocorre se (marca, nome, ano) já existir
+      // com OUTRO autodata_id (registro legado sem o id ou com id diferente).
+      // Recai para UPDATE pela chave composta.
+      if (err?.code !== '23505') throw err
+      const { rows } = await query(
+        `UPDATE combustion_vehicles SET
+           autodata_id           = $1,
+           consumo               = $5,
+           consumo_cidade        = $6,
+           consumo_estrada       = $7,
+           classificacao_inmetro = $8,
+           atualizado_em         = NOW()
+         WHERE marca = $2 AND nome = $3 AND ano = $4
+         ${RETURNING_SQL}`,
+        [autodata_id, marca, nome, ano, consumo, consumo_cidade, consumo_estrada, classificacao_inmetro]
+      )
+      return rows[0]
+    }
   }
 
   const { rows } = await query(
@@ -101,17 +131,7 @@ export async function upsertVeiculo(registro) {
        consumo_estrada       = EXCLUDED.consumo_estrada,
        classificacao_inmetro = EXCLUDED.classificacao_inmetro,
        atualizado_em         = NOW()
-     RETURNING
-       id,
-       CONCAT(marca, ' ', nome) AS nome,
-       marca,
-       'combustao'::text AS combustivel,
-       consumo,
-       consumo_cidade,
-       consumo_estrada,
-       classificacao_inmetro,
-       autodata_id,
-       ano`,
+     ${RETURNING_SQL}`,
     [marca, nome, ano, consumo, consumo_cidade, consumo_estrada, classificacao_inmetro]
   )
   return rows[0]

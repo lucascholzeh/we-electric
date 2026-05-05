@@ -22,6 +22,10 @@ export async function buscarVeiculo(q) {
   try {
     candidatos = await autodata.buscarNoCatalogo(q)
   } catch (err) {
+    // Repropaga preservando o status (503) quando o service de baixo
+    // já marcou a falha — assim o controller responde 503 e o front
+    // mostra erro real ao invés de "Nenhum veículo encontrado".
+    if (err?.status) throw err
     const error = new Error('Serviço AutoData indisponível. Tente novamente em instantes.')
     error.status = 503
     throw error

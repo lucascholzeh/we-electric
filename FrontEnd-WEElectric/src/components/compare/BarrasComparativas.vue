@@ -1,0 +1,125 @@
+<template>
+  <div class="space-y-5">
+    <div
+      v-for="metrica in metricas"
+      :key="metrica.chave"
+      class="space-y-2"
+    >
+      <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-gray-300">
+        {{ metrica.label }}
+      </h4>
+
+      <ul class="space-y-2">
+        <li
+          v-for="(item, idx) in linhasMetrica(metrica)"
+          :key="idx"
+          class="grid grid-cols-[minmax(80px,30%)_1fr_auto] items-center gap-2 md:gap-3"
+        >
+          <span
+            class="font-body text-[11px] md:text-xs text-gray-300 truncate"
+            :title="item.modeloNome"
+          >
+            {{ item.modeloNome }}
+          </span>
+
+          <div
+            class="relative h-2.5 bg-surface2 rounded-full overflow-hidden border border-surface3/60"
+          >
+            <div
+              v-if="item.percentual != null"
+              class="absolute inset-y-0 left-0 rounded-full transition-all duration-700 ease-out"
+              :style="{
+                width: item.percentual + '%',
+                background: item.melhor
+                  ? 'linear-gradient(90deg, #8CC63F88, #8CC63F)'
+                  : 'linear-gradient(90deg, #ffffff22, #ffffff66)',
+              }"
+            />
+          </div>
+
+          <div class="text-right whitespace-nowrap min-w-[72px]">
+            <span
+              class="font-heading font-bold text-xs md:text-sm"
+              :class="item.melhor ? 'text-primary' : 'text-off-white'"
+            >
+              {{ item.valor != null ? item.label : '—' }}
+            </span>
+            <span
+              v-if="item.legenda"
+              class="block font-body text-[10px] text-gray-500 truncate"
+            >
+              {{ item.legenda }}
+            </span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<script setup>
+const props = defineProps({
+  modelos: { type: Array, required: true },
+  // Cada métrica: { chave, label, valores: [{valor, label, legenda?}], menorMelhor?, sufixo? }
+  metricas: { type: Array, required: true },
+  // Quando true (custos), menor valor = melhor por padrão
+  invertido: { type: Boolean, default: false },
+})
+
+function ehMenorMelhor(metrica) {
+  if (typeof metrica.menorMelhor === 'boolean') return metrica.menorMelhor
+  return props.invertido
+}
+
+function linhasMetrica(metrica) {
+  const valoresValidos = metrica.valores
+    .map((v) => (v && v.valor != null ? v.valor : null))
+    .filter((v) => v != null)
+  if (!valoresValidos.length) {
+    return props.modelos.map((m) => ({
+      modeloNome: `${m.marca} ${m.modelo}`,
+      percentual: null,
+      valor: null,
+      label: null,
+      melhor: false,
+      legenda: null,
+    }))
+  }
+
+  const max = Math.max(...valoresValidos)
+  const min = Math.min(...valoresValidos)
+  const menorMelhor = ehMenorMelhor(metrica)
+  const melhorValor = menorMelhor ? min : max
+
+  return props.modelos.map((m, i) => {
+    const v = metrica.valores[i]
+    if (!v || v.valor == null) {
+      return {
+        modeloNome: `${m.marca} ${m.modelo}`,
+        percentual: null,
+        valor: null,
+        label: null,
+        melhor: false,
+        legenda: null,
+      }
+    }
+
+    let percentual
+    if (menorMelhor) {
+      // Inverte: menor valor → barra mais cheia
+      percentual = max === min ? 100 : (1 - (v.valor - min) / (max - min)) * 90 + 10
+    } else {
+      percentual = max === 0 ? 0 : (v.valor / max) * 100
+    }
+
+    return {
+      modeloNome: `${m.marca} ${m.modelo}`,
+      percentual: Math.max(4, Math.min(100, percentual)),
+      valor: v.valor,
+      label: v.label,
+      melhor: v.valor === melhorValor && valoresValidos.length > 1,
+      legenda: v.legenda || null,
+    }
+  })
+}
+</script>
