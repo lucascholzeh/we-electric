@@ -51,8 +51,11 @@ async function main() {
 
   logger.info({ brandUrl, brandName }, 'Pipeline fichacompleta iniciando');
 
-  const [aliases, inmetroByName] = await Promise.all([loadAliases(), loadInmetroData()]);
-  logger.info({ aliasCount: Object.keys(aliases).length, inmetroCount: inmetroByName.size }, 'InMetro carregado');
+  const [aliases, inmetro] = await Promise.all([loadAliases(), loadInmetroData(brandName)]);
+  logger.info(
+    { aliasCount: Object.keys(aliases).length, inmetroCount: inmetro.byKey.size, inmetroYear: inmetro.year },
+    'InMetro carregado',
+  );
 
   let models = await listModelUrls(brandUrl);
   if (models.length === 0) {
@@ -107,7 +110,7 @@ async function main() {
     process.exit(3);
   }
 
-  const { merged, matched, unmatched } = mergeWithInmetro(records, aliases, inmetroByName);
+  const { merged, matched, unmatched } = mergeWithInmetro(records, aliases, inmetro.byKey, inmetro.year);
 
   const inserted = await seedRecords(merged, brandName);
 

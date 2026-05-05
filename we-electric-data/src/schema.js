@@ -4,7 +4,7 @@ export const EVRecord = z.object({
   marca: z.string().min(1),
   modelo: z.string().min(1),
   ano: z.number().int().min(2015).max(2030),
-  combustivel: z.enum(['eletrico', 'hibrido']),
+  combustivel: z.enum(['eletrico', 'hibrido', 'combustao']),
 
   autonomia_km: z.number().int().positive().nullable().optional(),
 
@@ -26,7 +26,8 @@ export const EVRecord = z.object({
   // Campos do InMetro (preenchidos no merge.js)
   consumo_cidade: z.number().positive().nullable().optional(),
   consumo_estrada: z.number().positive().nullable().optional(),
-  consumo_eletrico: z.number().positive().nullable().optional(),
+  consumo_cidade_eletrico: z.number().positive().nullable().optional(),
+  consumo_estrada_eletrico: z.number().positive().nullable().optional(),
   classificacao_inmetro: z.string().max(10).nullable().optional(),
 
   fonte_dados: z.string().default('fichacompleta'),

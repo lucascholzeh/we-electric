@@ -24,12 +24,22 @@ export async function parseVersion(versionUrl, modelName, brandName) {
     return null;
   }
 
-  const isHibrido =
+  // Heurística pelas seções da página:
+  //   tem "Motor a combustão" / "tanque de combustível" → tem motor a combustão
+  //   tem "Motor elétrico" / "Capacidade da bateria"    → tem motor elétrico
+  // Combinando os dois sinais decidimos eletrico / combustao / hibrido.
+  const temCombustao =
     /###?\s*Motor\s*a\s*combust[ãa]o/i.test(markdown) ||
     /tanque\s*de\s*combust[íi]vel/i.test(markdown) ||
     /capacidade\s*do\s*tanque/i.test(markdown);
+  const temEletrico =
+    /###?\s*Motor\s*el[ée]trico/i.test(markdown) ||
+    /capacidade\s*da\s*bateria/i.test(markdown);
 
-  const combustivel = isHibrido ? 'hibrido' : 'eletrico';
+  let combustivel;
+  if (temCombustao && temEletrico) combustivel = 'hibrido';
+  else if (temCombustao) combustivel = 'combustao';
+  else combustivel = 'eletrico';
 
   // Extrai seções como Map: "informacoes" | "eletrico" | "combustao" | "desempenho" | "dimensoes"
   const sections = parseSections(markdown);
@@ -57,12 +67,6 @@ export async function parseVersion(versionUrl, modelName, brandName) {
   const autonomia = parseIntPtBr(extractField(eletrico, /^Autonomia(\d+)/i));
   const bateria = parseFloatPtBr(extractField(eletrico, /^Capacidade\s*da\s*bateria([\d,.]+)/i));
 
-  const consumoEletricoRaw = parseFloatPtBr(extractField(eletrico, /^Consumo\s*el[ée]trico([\d,.]+)/i));
-  // fichacompleta informa kWh/100km; banco usa km/kWh
-  const consumoEletrico = consumoEletricoRaw != null && consumoEletricoRaw > 0
-    ? parseFloat((100 / consumoEletricoRaw).toFixed(2))
-    : null;
-
   const potenciaEletrica = parseIntPtBr(extractFirstMatch(eletrico, [
     /^Pot[êe]ncia\s*(?:do\s*motor\s*el[ée]trico|el[ée]trica?)\s*([\d,.]+)/i,
     /^Pot[êe]ncia(\d[\d,.]*)\s*cv/i,
@@ -84,15 +88,9 @@ export async function parseVersion(versionUrl, modelName, brandName) {
     /^Tanque([\d,.]+)/i,
   ]));
 
-  // Consumo em modo combustão (híbridos) — km/L
-  const consumoCidade = parseFloatPtBr(extractFirstMatch(combustao, [
-    /^Consumo\s*(?:m[ée]dio\s*)?(?:na\s*)?cidade([\d,.]+)/i,
-    /^Consumo\s*cidade([\d,.]+)/i,
-  ]));
-  const consumoEstrada = parseFloatPtBr(extractFirstMatch(combustao, [
-    /^Consumo\s*(?:m[ée]dio\s*)?(?:na\s*)?estrada([\d,.]+)/i,
-    /^Consumo\s*estrada([\d,.]+)/i,
-  ]));
+  // Consumos (cidade/estrada/elétrico) vêm exclusivamente da planilha InMetro,
+  // aplicada no merge.js. O fichacompleta não é confiável nem padronizado o
+  // bastante para esses campos.
 
   const raw = {
     marca: brandName,
@@ -110,10 +108,6 @@ export async function parseVersion(versionUrl, modelName, brandName) {
     numero_lugares: lugares,
     porta_malas_l: portaMalas,
     preco_base: fipe,
-
-    consumo_cidade: consumoCidade,
-    consumo_estrada: consumoEstrada,
-    consumo_eletrico: consumoEletrico,
 
     version_url: versionUrl,
     fonte_dados: 'fichacompleta',
@@ -234,7 +228,12 @@ function extractFipe(lines) {
 function mapCombustivel(raw) {
   if (!raw) return null;
   const v = raw.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
-  if (v.includes('eletric')) return 'eletrico';
+  const temEletric = v.includes('eletric');
+  const temFossil = v.includes('gasolin') || v.includes('flex') || v.includes('diesel') || v.includes('etanol') || v.includes('alcool');
+  // Combinações como "eletricidade/gasolina" ou "hibrido" → híbrido.
   if (v.includes('hibrid')) return 'hibrido';
+  if (temEletric && temFossil) return 'hibrido';
+  if (temEletric) return 'eletrico';
+  if (temFossil) return 'combustao';
   return null;
 }

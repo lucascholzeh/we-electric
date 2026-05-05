@@ -31,7 +31,8 @@ export async function listVersionUrls(modelUrl) {
       const trimmed = label.trim();
       // Extrai sufixo de grade entre o ano e "Eletricidade"/"Híbrido"/etc.
       // Ex.: "2026GSEletricidade" → "GS" | "2026GLHíbrido" → "GL" | "2026Eletricidade" → null
-      const grade = trimmed.match(/^\d{4}([A-Z]{2,}(?:\s+[A-Z]{2,})*)(?=[A-Z][a-z])/)?.[1]?.trim() ?? null;
+      const gradeRaw = trimmed.match(/^\d{4}(.+?)(?=Eletricidade|Elétrico|H[íi]brido|Gasolina|Flex|Diesel|$)/i)?.[1]?.trim() ?? '';
+      const grade = gradeRaw || null;
       versions.push({ label: trimmed, grade, url });
     }
   }
