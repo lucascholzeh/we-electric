@@ -5,7 +5,21 @@ import { errorHandler } from './middlewares/errorHandler.js'
 
 const app = express()
 
-app.use(cors({ origin: 'http://localhost:5173' }))
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://we-electric.vercel.app',
+]
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true)
+    } else {
+      callback(new Error('CORS não permitido para esta origem'))
+    }
+  },
+  credentials: true,
+}))
 app.use(express.json())
 app.use('/api', routes)
 app.use(errorHandler)

@@ -165,7 +165,7 @@ const slides = [
     description:
       'Salve seus veículos favoritos, acompanhe comparações salvas e personalize toda sua experiência na plataforma.',
     route: '/area-condutor',
-    image: 'https://images.unsplash.com/photo-1571987502951-3b30f7e4dc16?w=1600&q=80',
+    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=80',
   },
 ]
 
