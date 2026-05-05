@@ -79,6 +79,7 @@ import {
   custoMaisBaratoPor100Km,
   formatarMoeda,
   formatarNumero,
+  combustivelExibido,
 } from '@/utils/custos.js'
 
 const props = defineProps({
@@ -86,31 +87,38 @@ const props = defineProps({
 })
 
 function fmtConsumo(m, tipo) {
-  const val = tipo === 'cidade' ? consumoCidade(m) : consumoEstrada(m)
-  if (val == null) return '—'
-  if (m.combustivel === 'hibrido') {
-    const base = `${formatarNumero(val, 1)} km/L`
-    const ele = m.specs?.consumo_eletrico
-    if (ele != null) return `${base} · ${formatarNumero(Number(ele), 1)} km/kWh`
-    return base
+  const s = m.specs || {}
+  const gas = tipo === 'cidade' ? s.consumo_cidade : s.consumo_estrada
+  const ele = tipo === 'cidade' ? s.consumo_cidade_eletrico : s.consumo_estrada_eletrico
+  const cat = combustivelExibido(m)
+
+  if (cat === 'hibrido') {
+    const partes = []
+    if (gas != null) partes.push(`${formatarNumero(Number(gas), 1)} km/L`)
+    if (ele != null) partes.push(`${formatarNumero(Number(ele), 1)} km/kWh`)
+    return partes.length ? partes.join(' · ') : '—'
   }
-  const unidade = m.combustivel === 'eletrico' ? 'km/kWh' : 'km/L'
-  return `${formatarNumero(val, 1)} ${unidade}`
+  if (cat === 'eletrico') {
+    if (ele == null) return '—'
+    return `${formatarNumero(Number(ele), 1)} km/kWh`
+  }
+  if (gas == null) return '—'
+  return `${formatarNumero(Number(gas), 1)} km/L`
 }
 
-function fmtCusto(m, variantes) {
+function fmtCusto(m, variantes, cenario) {
   const partes = []
   for (const v of variantes) {
-    const val = custoPor100Km(m, v.key)
+    const val = custoPor100Km(m, v.key, cenario)
     if (val != null) partes.push(`${formatarMoeda(val)} (${v.label})`)
   }
   return partes.length ? partes.join(' · ') : '—'
 }
 
-function fmtCustoMensal(m, variantes) {
+function fmtCustoMensal(m, variantes, cenario) {
   const partes = []
   for (const v of variantes) {
-    const val = custoMensal(m, v.key)
+    const val = custoMensal(m, v.key, KM_MENSAL_PADRAO, cenario)
     if (val != null) partes.push(`${formatarMoeda(val)} (${v.label})`)
   }
   return partes.length ? partes.join(' · ') : '—'
@@ -138,12 +146,20 @@ const linhas = computed(() => [
     valores: props.modelos.map((m) => fmtConsumo(m, 'estrada')),
   },
   {
-    label: 'Custo por 100 km',
-    valores: props.modelos.map((m) => fmtCusto(m, variantesModelo(m))),
+    label: 'Custo cidade / 100 km',
+    valores: props.modelos.map((m) => fmtCusto(m, variantesModelo(m), 'cidade')),
   },
   {
-    label: `Custo mensal (${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km)`,
-    valores: props.modelos.map((m) => fmtCustoMensal(m, variantesModelo(m))),
+    label: 'Custo estrada / 100 km',
+    valores: props.modelos.map((m) => fmtCusto(m, variantesModelo(m), 'estrada')),
+  },
+  {
+    label: `Custo mensal cidade (${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km)`,
+    valores: props.modelos.map((m) => fmtCustoMensal(m, variantesModelo(m), 'cidade')),
+  },
+  {
+    label: `Custo mensal estrada (${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km)`,
+    valores: props.modelos.map((m) => fmtCustoMensal(m, variantesModelo(m), 'estrada')),
   },
   {
     label: '0 a 100 km/h',

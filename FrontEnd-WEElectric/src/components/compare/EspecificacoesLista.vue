@@ -26,17 +26,13 @@ import {
   formatarMoeda,
   formatarNumero,
   KM_MENSAL_PADRAO,
+  combustivelLabel,
+  combustivelExibido,
 } from '@/utils/custos.js'
 
 const props = defineProps({
   modelo: { type: Object, required: true },
 })
-
-const combustivelLabel = {
-  eletrico: 'Elétrico',
-  combustao: 'Combustão (Gasolina)',
-  hibrido: 'Híbrido (Gasolina + Elétrico)',
-}
 
 function mostrar(valor, sufixo = '') {
   if (valor === null || valor === undefined || valor === '') return '—'
@@ -54,34 +50,40 @@ function moedaInteira(valor) {
 
 function fmtConsumo(m, tipo) {
   const s = m.specs || {}
-  const val = tipo === 'cidade' ? s.consumo_cidade : s.consumo_estrada
-  if (val == null) return '—'
-  if (m.combustivel === 'hibrido') {
-    const base = `${formatarNumero(Number(val), 1)} km/L`
-    const ele = s.consumo_eletrico
-    if (ele != null) return `${base} · ${formatarNumero(Number(ele), 1)} km/kWh`
-    return base
+  const gas = tipo === 'cidade' ? s.consumo_cidade : s.consumo_estrada
+  const ele = tipo === 'cidade' ? s.consumo_cidade_eletrico : s.consumo_estrada_eletrico
+  const cat = combustivelExibido(m)
+
+  if (cat === 'hibrido') {
+    const partes = []
+    if (gas != null) partes.push(`${formatarNumero(Number(gas), 1)} km/L`)
+    if (ele != null) partes.push(`${formatarNumero(Number(ele), 1)} km/kWh`)
+    return partes.length ? partes.join(' · ') : '—'
   }
-  const unidade = m.combustivel === 'eletrico' ? 'km/kWh' : 'km/L'
-  return `${formatarNumero(Number(val), 1)} ${unidade}`
+  if (cat === 'eletrico') {
+    if (ele == null) return '—'
+    return `${formatarNumero(Number(ele), 1)} km/kWh`
+  }
+  if (gas == null) return '—'
+  return `${formatarNumero(Number(gas), 1)} km/L`
 }
 
-function custoResumo(m) {
+function custoResumo(m, cenario) {
   const partes = []
-  const gas = custoPor100Km(m, 'gasolina')
-  const res = custoPor100Km(m, 'residencial')
-  const pos = custoPor100Km(m, 'posto')
+  const gas = custoPor100Km(m, 'gasolina', cenario)
+  const res = custoPor100Km(m, 'residencial', cenario)
+  const pos = custoPor100Km(m, 'posto', cenario)
   if (gas != null) partes.push(`${formatarMoeda(gas)} (gas.)`)
   if (res != null) partes.push(`${formatarMoeda(res)} (resid.)`)
   if (pos != null) partes.push(`${formatarMoeda(pos)} (posto)`)
   return partes.length ? partes.join(' · ') : '—'
 }
 
-function custoMensalResumo(m) {
+function custoMensalResumo(m, cenario) {
   const partes = []
-  const gas = custoMensal(m, 'gasolina')
-  const res = custoMensal(m, 'residencial')
-  const pos = custoMensal(m, 'posto')
+  const gas = custoMensal(m, 'gasolina', KM_MENSAL_PADRAO, cenario)
+  const res = custoMensal(m, 'residencial', KM_MENSAL_PADRAO, cenario)
+  const pos = custoMensal(m, 'posto', KM_MENSAL_PADRAO, cenario)
   if (gas != null) partes.push(`${formatarMoeda(gas)} (gas.)`)
   if (res != null) partes.push(`${formatarMoeda(res)} (resid.)`)
   if (pos != null) partes.push(`${formatarMoeda(pos)} (posto)`)
@@ -95,7 +97,7 @@ const linhas = computed(() => {
     { label: 'Modelo', valor: m.modelo || '—' },
     { label: 'Marca', valor: m.marca || '—' },
     { label: 'Ano', valor: mostrar(m.ano) },
-    { label: 'Combustível', valor: combustivelLabel[m.combustivel] || '—' },
+    { label: 'Combustível', valor: combustivelLabel(m) },
     { label: 'Consumo cidade', valor: fmtConsumo(m, 'cidade') },
     { label: 'Consumo estrada', valor: fmtConsumo(m, 'estrada') },
     { label: 'Autonomia', valor: mostrar(m.specs?.autonomia_km, 'km') },
@@ -113,8 +115,10 @@ const linhas = computed(() => {
     { label: '0 a 100 km/h', valor: mostrar(m.specs?.tempo_0_100, 's') },
     { label: 'Porta-malas', valor: mostrar(m.specs?.porta_malas_l, 'L') },
     { label: 'Preço base', valor: moedaInteira(m.specs?.preco_base) },
-    { label: 'Custo por 100 km', valor: custoResumo(m) },
-    { label: `Custo mensal (${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km)`, valor: custoMensalResumo(m) },
+    { label: 'Custo cidade / 100 km', valor: custoResumo(m, 'cidade') },
+    { label: 'Custo estrada / 100 km', valor: custoResumo(m, 'estrada') },
+    { label: `Custo mensal cidade (${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km)`, valor: custoMensalResumo(m, 'cidade') },
+    { label: `Custo mensal estrada (${KM_MENSAL_PADRAO.toLocaleString('pt-BR')} km)`, valor: custoMensalResumo(m, 'estrada') },
     { label: 'Descrição', valor: m.descricao || '—', clamp: true },
   ]
 })

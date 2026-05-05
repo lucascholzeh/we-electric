@@ -19,11 +19,11 @@
       <span
         class="inline-flex items-center px-3 py-1 rounded-full
                font-body text-xs font-medium"
-        :class="veiculo.combustivel === 'eletrico'
+        :class="combustivelExibidoVeiculo === 'eletrico'
           ? 'bg-primary/10 text-primary'
           : 'bg-amber-500/10 text-amber-400'"
       >
-        {{ veiculo.combustivel === 'eletrico' ? 'Eletrico' : 'Hibrido' }}
+        {{ combustivelLabel(veiculo) }}
       </span>
     </div>
 
@@ -110,7 +110,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { formatarMoeda, formatarNumero } from '@/utils/custos.js'
+import { formatarMoeda, formatarNumero, combustivelLabel, combustivelExibido } from '@/utils/custos.js'
 import MatchScoreRing from './MatchScoreRing.vue'
 
 const props = defineProps({
@@ -127,12 +127,19 @@ const LABELS_DIM = {
   usoPadrao: 'Uso',
 }
 
+const combustivelExibidoVeiculo = computed(() => combustivelExibido(props.veiculo))
+
 const consumoFormatado = computed(() => {
-  const c = props.veiculo.specs.consumo_cidade
-  const e = props.veiculo.specs.consumo_estrada
+  const specs = props.veiculo.specs
+  const ehEletrico = props.veiculo.combustivel === 'eletrico'
+  // EV puro só tem consumo elétrico (km/kWh).
+  // Híbrido/HEV: prioriza modo elétrico se disponível, senão combustão.
+  const c = ehEletrico ? specs.consumo_cidade_eletrico : (specs.consumo_cidade_eletrico ?? specs.consumo_cidade)
+  const e = ehEletrico ? specs.consumo_estrada_eletrico : (specs.consumo_estrada_eletrico ?? specs.consumo_estrada)
   if (c && e) {
     const misto = (c + e) / 2
-    return formatarNumero(misto, 1) + ' km/kWh'
+    const unidade = (ehEletrico || specs.consumo_cidade_eletrico != null) ? 'km/kWh' : 'km/L'
+    return formatarNumero(misto, 1) + ' ' + unidade
   }
   return '—'
 })

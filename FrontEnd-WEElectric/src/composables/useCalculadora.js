@@ -39,7 +39,9 @@ export function useCalculadora() {
     try {
       const todos = await listarVeiculosCalculadora()
       veiculosEletricos.value = todos.filter((v) => v.combustivel === 'eletrico')
-      veiculosHibridos.value = todos.filter((v) => v.combustivel === 'hibrido')
+      // HEV vem do backend como 'combustao' (não recarrega na tomada), mas
+      // o usuário entende como híbrido — aparece na lista de híbridos.
+      veiculosHibridos.value = todos.filter((v) => v.combustivel === 'hibrido' || v.combustivel === 'combustao')
     } catch (e) {
       erroVeiculos.value = 'Não foi possível carregar a lista de veículos.'
       console.error('Erro ao carregar veículos:', e)

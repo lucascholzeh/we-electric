@@ -3,7 +3,14 @@
  * Funções puras — sem dependência de Vue/framework.
  */
 
-import { custoPor100Km } from './custos.js'
+import {
+  custoPor100Km,
+  combustivelExibido,
+  consumoCidade,
+  consumoEstrada,
+  consumoCidadeEletrico,
+  consumoEstradaEletrico,
+} from './custos.js'
 
 // ── Mapeamentos ──
 
@@ -47,6 +54,19 @@ function consumoMisto(specs) {
   return c || e || null
 }
 
+// Consumo cidade/estrada relevante ao "uso" do veículo: para EVs vale o
+// consumo elétrico (km/kWh); para combustão/híbrido vale o consumo a
+// combustível (km/L).
+function consumoCidadeUso(veiculo) {
+  if (veiculo?.combustivel === 'eletrico') return consumoCidadeEletrico(veiculo)
+  return consumoCidade(veiculo)
+}
+
+function consumoEstradaUso(veiculo) {
+  if (veiculo?.combustivel === 'eletrico') return consumoEstradaEletrico(veiculo)
+  return consumoEstrada(veiculo)
+}
+
 function autonomiaEfetiva(veiculo) {
   return veiculo.specs?.autonomia_km || 0
 }
@@ -68,8 +88,8 @@ function scoreAutonomia(perfil, veiculo) {
     score = score * (penalidade / 100)
   }
 
-  // Híbridos têm bônus de autonomia total (combustível + elétrico)
-  if (veiculo.combustivel === 'hibrido' && autonomia >= 800) {
+  // Híbridos (PHEV e HEV) têm bônus de autonomia total (combustível + elétrico)
+  if (combustivelExibido(veiculo) === 'hibrido' && autonomia >= 800) {
     score = Math.min(100, score + 10)
   }
 
@@ -140,13 +160,16 @@ function scorePrioridade(perfil, veiculo) {
     }
 
     case 'sustentabilidade': {
-      // Elétrico puro = máximo, híbrido = parcial
+      // Elétrico puro = máximo, híbrido (PHEV) = parcial, HEV = média entre híbrido e combustão.
       if (veiculo.combustivel === 'eletrico') return 100
       if (veiculo.combustivel === 'hibrido') {
-        // Quanto maior a eficiência elétrica, mais sustentável
-        const eletrico = specs.consumo_eletrico || 0
+        // Quanto maior a eficiência elétrica (cidade), mais sustentável
+        const eletrico = specs.consumo_cidade_eletrico || 0
         return clamp(55 + lerp(eletrico, 3, 6) * 0.15)
       }
+      // HEV: combustão no banco mas tem motor elétrico → média entre híbrido (55) e combustão (20).
+      const ehHev = specs.potencia_eletrica_cv > 0 || specs.capacidade_bateria_kwh > 0
+      if (ehHev) return 37.5
       return 20
     }
 
@@ -188,8 +211,8 @@ function scoreUsoPadrao(perfil, veiculo) {
 
   const deslocamento = perfil.perfil_deslocamento || ''
   const ehCidade = deslocamento.startsWith('cidade')
-  const consumoC = specs.consumo_cidade || 0
-  const consumoE = specs.consumo_estrada || 0
+  const consumoC = consumoCidadeUso(veiculo) || 0
+  const consumoE = consumoEstradaUso(veiculo) || 0
 
   if (ehCidade) {
     // Favorecer consumo cidade (maior km/kWh = melhor)
@@ -203,9 +226,9 @@ function scoreUsoPadrao(perfil, veiculo) {
     // Perfil estrada — favorecer consumo estrada + autonomia
     const scoreConsumo = lerp(consumoE, 4, 10)
     const scoreAut = lerp(autonomiaEfetiva(veiculo), 300, 800)
-    // Híbridos têm vantagem na estrada
+    // Híbridos (PHEV e HEV) têm vantagem na estrada
     let score = scoreConsumo * 0.6 + scoreAut * 0.4
-    if (veiculo.combustivel === 'hibrido') {
+    if (combustivelExibido(veiculo) === 'hibrido') {
       score = Math.min(100, score + 8)
     }
     return clamp(score)
@@ -269,7 +292,7 @@ function gerarJustificativa(perfil, veiculo, dimensoes) {
   const melhor = Object.entries(dimensoes).sort((a, b) => b[1] - a[1])[0]
   const [dim] = melhor
   const specs = veiculo.specs
-  const tipo = veiculo.combustivel === 'eletrico' ? 'elétrico' : 'híbrido'
+  const tipo = combustivelExibido(veiculo) === 'eletrico' ? 'elétrico' : 'híbrido'
 
   const frases = {
     autonomia: specs.autonomia_km >= 500
@@ -293,9 +316,12 @@ function gerarJustificativa(perfil, veiculo, dimensoes) {
           return `Performance de destaque: 0-100 km/h em ${specs.tempo_0_100}s.`
         return `Veículo com bom desempenho para seu perfil.`
       })(),
-      sustentabilidade: veiculo.combustivel === 'eletrico'
-        ? `100% elétrico — zero emissões diretas, máxima sustentabilidade.`
-        : `Modo elétrico reduz significativamente as emissões no uso urbano.`,
+      sustentabilidade: (() => {
+        const cat = combustivelExibido(veiculo)
+        if (cat === 'eletrico') return `100% elétrico — zero emissões diretas, máxima sustentabilidade.`
+        if (veiculo.combustivel === 'hibrido') return `Modo elétrico reduz significativamente as emissões no uso urbano.`
+        return `Tecnologia híbrida reduz o consumo e as emissões em relação a um motor tradicional.`
+      })(),
     },
 
     passageiros: specs.porta_malas_l >= 450

@@ -117,7 +117,8 @@ export const useModelosStore = defineStore('modelos', () => {
         specs: {
           consumo_cidade: veiculo.consumo_cidade ?? null,
           consumo_estrada: veiculo.consumo_estrada ?? null,
-          consumo_eletrico: null,
+          consumo_cidade_eletrico: null,
+          consumo_estrada_eletrico: null,
           autonomia_km: null,
           potencia_eletrica_cv: null,
           potencia_combustao_cv: null,
