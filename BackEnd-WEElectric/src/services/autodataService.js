@@ -66,6 +66,29 @@ async function listarPagina(combustivel, page, extraParams = {}) {
   return { items, totalPages }
 }
 
+// ── Normalização e deduplicação de marcas ────────────────────────────────────
+
+// Aliases: chave = variante que a API retorna, valor = nome canônico
+const MARCA_ALIASES = {
+  'chev':          'Chevrolet',
+  'gm':            'Chevrolet',
+  'vw':            'Volkswagen',
+  'mercedesbenz':  'Mercedes-Benz',
+  'chery':         'CAOA Chery',
+  'caoa chery':    'CAOA Chery',
+  'caoa':          'CAOA Chery',
+}
+
+function canonizarMarca(marca) {
+  const norm = normalizar(marca)
+  if (MARCA_ALIASES[norm]) return MARCA_ALIASES[norm]
+  // Title Case: primeira letra de cada palavra em maiúsculo
+  return marca
+    .toLowerCase()
+    .replace(/(?:^|\s|-)\S/g, (c) => c.toUpperCase())
+    .trim()
+}
+
 // ── Cache de marcas em memória (TTL 1h) ───────────────────────────────────────
 let _marcasCache = null
 let _marcasCacheAt = 0
@@ -78,9 +101,6 @@ async function _carregarTodasMarcas() {
   }
 
   const marcasSet = new Set()
-  // Busca só a primeira página de cada combustível — suficiente para coletar
-  // a maioria das marcas sem paginar todo o catálogo.
-  // Depois itera até 3 páginas para cobrir catálogos maiores.
   for (const combustivel of COMBUSTIVEL_FILTERS) {
     let pagina = 1
     let totalPages = 1
@@ -89,7 +109,7 @@ async function _carregarTodasMarcas() {
         const { items, totalPages: tp } = await listarPagina(combustivel, pagina)
         totalPages = tp
         for (const item of items) {
-          if (item.marca) marcasSet.add(item.marca)
+          if (item.marca) marcasSet.add(canonizarMarca(item.marca))
         }
       } catch {
         break
@@ -113,6 +133,31 @@ export async function listarMarcas(filtro = '') {
   if (!filtro) return todas
   const f = normalizar(filtro)
   return todas.filter((m) => normalizar(m).includes(f))
+}
+
+/**
+ * Varre todo o catálogo sem limite de páginas e retorna todas as marcas únicas.
+ * Usado apenas no seed — pode demorar alguns segundos.
+ */
+export async function listarTodasMarcasCompleto() {
+  const marcasSet = new Set()
+  for (const combustivel of COMBUSTIVEL_FILTERS) {
+    let pagina = 1
+    let totalPages = 1
+    do {
+      try {
+        const { items, totalPages: tp } = await listarPagina(combustivel, pagina)
+        totalPages = tp
+        for (const item of items) {
+          if (item.marca) marcasSet.add(canonizarMarca(item.marca))
+        }
+      } catch {
+        break
+      }
+      pagina++
+    } while (pagina <= totalPages)
+  }
+  return [...marcasSet].sort()
 }
 
 /**

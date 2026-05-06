@@ -37,7 +37,8 @@ export async function listarModelos(filtros = {}) {
   if (await carsPopulado()) {
     const { marca, combustivel, q } = filtros
     const params = []
-    const where = []
+    // TODO: remover filtro temporário quando demais anos tiverem dados de consumo
+    const where = ['c.ano = 2026']
 
     if (marca) {
       params.push(marca)
@@ -52,7 +53,7 @@ export async function listarModelos(filtros = {}) {
       where.push(`(c.modelo ILIKE $${params.length} OR b.nome ILIKE $${params.length})`)
     }
 
-    const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : ''
+    const whereSql = `WHERE ${where.join(' AND ')}`
     const { rows } = await query(
       `SELECT c.id, c.modelo, c.ano, c.combustivel, c.imagem_url,
               b.id AS brand_id, b.nome AS marca
@@ -93,9 +94,13 @@ export async function listarModelosComSpecs() {
        FROM cars c
        JOIN brands b ON b.id = c.brand_id
        LEFT JOIN car_specs s ON s.car_id = c.id
-       WHERE c.combustivel IN ('eletrico', 'hibrido')
-          OR (c.combustivel = 'combustao'
-              AND (s.potencia_eletrica_cv IS NOT NULL OR s.capacidade_bateria_kwh IS NOT NULL))
+       -- TODO: remover filtro temporário quando demais anos tiverem dados de consumo
+       WHERE c.ano = 2026
+         AND (
+           c.combustivel IN ('eletrico', 'hibrido')
+           OR (c.combustivel = 'combustao'
+               AND (s.potencia_eletrica_cv IS NOT NULL OR s.capacidade_bateria_kwh IS NOT NULL))
+         )
        ORDER BY b.nome, c.modelo`
     )
     return rows
@@ -143,9 +148,13 @@ export async function listarVeiculosCalculadora() {
        FROM cars c
        JOIN brands b ON b.id = c.brand_id
        LEFT JOIN car_specs s ON s.car_id = c.id
-       WHERE c.combustivel IN ('eletrico', 'hibrido')
-          OR (c.combustivel = 'combustao'
-              AND (s.potencia_eletrica_cv IS NOT NULL OR s.capacidade_bateria_kwh IS NOT NULL))
+       -- TODO: remover filtro temporário quando demais anos tiverem dados de consumo
+       WHERE c.ano = 2026
+         AND (
+           c.combustivel IN ('eletrico', 'hibrido')
+           OR (c.combustivel = 'combustao'
+               AND (s.potencia_eletrica_cv IS NOT NULL OR s.capacidade_bateria_kwh IS NOT NULL))
+         )
        ORDER BY b.nome, c.modelo`
     )
     resultados.push(...rows)
