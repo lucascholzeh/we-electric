@@ -204,6 +204,10 @@ export function useCalculadora() {
       economiaMensalFmt: formatarMoeda(Math.abs(economiaMensal)),
       economiaAnualFmt: formatarMoeda(Math.abs(economiaAnual)),
       economiaPositiva: economiaMensal >= 0,
+      kmMensal: km,
+      consumoAtual: consumoComb,
+      precoCombFmt: `R$ ${String(combustaoPrecoCombustivel.value).replace('.', ',')}/L`,
+      precoEnergiaFmt: `R$ ${String(novoPrecoEnergia.value).replace('.', ',')}/kWh`,
     }
   }
 
