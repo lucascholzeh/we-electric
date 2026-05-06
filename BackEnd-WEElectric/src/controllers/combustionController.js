@@ -49,6 +49,18 @@ export async function listarModelos(req, res, next) {
   }
 }
 
+export async function seedMarcas(req, res, next) {
+  try {
+    const resultado = await combustionService.seedMarcas()
+    res.status(200).json({ success: true, data: resultado })
+  } catch (err) {
+    if (err.status) {
+      return res.status(err.status).json({ success: false, error: err.message })
+    }
+    next(err)
+  }
+}
+
 export async function selecionarVeiculo(req, res, next) {
   try {
     const autodata_id = String(req.body?.autodata_id || '').trim()

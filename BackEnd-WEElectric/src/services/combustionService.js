@@ -2,19 +2,27 @@ import * as combustionRepo from '../repositories/combustionRepository.js'
 import * as autodata from './autodataService.js'
 
 /**
- * Lista marcas: banco primeiro, complementa com AutoData se resultado escasso.
+ * Lista marcas da tabela combustion_brands (populada via seedMarcas).
+ * Fallback para a tabela combustion_vehicles se o seed ainda não foi executado.
  */
 export async function listarMarcas(filtro = '') {
-  const locais = await combustionRepo.listarMarcas(filtro)
-  if (locais.length >= 5) return locais
-
-  try {
-    const remotas = await autodata.listarMarcas(filtro)
-    const todas = [...new Set([...locais, ...remotas])].sort()
-    return todas
-  } catch {
-    return locais
+  const total = await combustionRepo.contarMarcasBrand()
+  if (total > 0) {
+    return combustionRepo.listarMarcasDaBrand(filtro)
   }
+  // Fallback enquanto o seed não foi rodado
+  return combustionRepo.listarMarcas(filtro)
+}
+
+/**
+ * Varre todo o catálogo AutoData, coleta todas as marcas e salva em combustion_brands.
+ * Deve ser chamado uma única vez (ou para atualizar a lista).
+ * Retorna { total, inseridas }.
+ */
+export async function seedMarcas() {
+  const marcas = await autodata.listarTodasMarcasCompleto()
+  const inseridas = await combustionRepo.salvarMarcasBrand(marcas)
+  return { total: marcas.length, inseridas }
 }
 
 /**

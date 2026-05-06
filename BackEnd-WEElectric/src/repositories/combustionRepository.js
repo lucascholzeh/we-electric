@@ -148,6 +148,33 @@ export async function listarMarcas(filtro = '') {
   return rows.map((r) => r.marca)
 }
 
+export async function listarMarcasDaBrand(filtro = '') {
+  const { rows } = await query(
+    `SELECT nome
+     FROM combustion_brands
+     WHERE ($1 = '' OR lower(nome) LIKE lower('%' || $1 || '%'))
+     ORDER BY nome`,
+    [filtro]
+  )
+  return rows.map((r) => r.nome)
+}
+
+export async function contarMarcasBrand() {
+  const { rows } = await query('SELECT COUNT(*)::int AS total FROM combustion_brands')
+  return rows[0].total
+}
+
+export async function salvarMarcasBrand(marcas) {
+  if (!marcas.length) return 0
+  const valores = marcas.map((_, i) => `($${i + 1})`).join(', ')
+  const { rowCount } = await query(
+    `INSERT INTO combustion_brands (nome) VALUES ${valores}
+     ON CONFLICT (lower(nome)) DO NOTHING`,
+    marcas
+  )
+  return rowCount
+}
+
 export async function listarModelosPorMarca(marca) {
   const { rows } = await query(
     `SELECT

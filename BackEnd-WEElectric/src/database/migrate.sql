@@ -99,3 +99,11 @@ CREATE INDEX IF NOT EXISTS idx_combustion_trgm
   ON combustion_vehicles USING gin(
     (lower(marca || ' ' || nome)) gin_trgm_ops
   );
+
+-- 7. Tabela de marcas a combustão (populada via seed da API AutoData)
+CREATE TABLE IF NOT EXISTS combustion_brands (
+  id         SERIAL PRIMARY KEY,
+  nome       VARCHAR(100) NOT NULL UNIQUE,
+  criado_em  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_combustion_brands_nome ON combustion_brands(lower(nome));
