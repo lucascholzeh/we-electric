@@ -44,7 +44,7 @@
 
     <!-- ── Comparação de custo mensal ── -->
     <div class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
-      <p class="font-body text-xs uppercase tracking-widest text-gray-500 mb-4">
+      <p class="font-body text-xs uppercase tracking-widest text-gray-400 mb-4">
         Custo mensal estimado
       </p>
 
@@ -52,7 +52,7 @@
         <!-- Atual (combustão) -->
         <div>
           <div class="flex justify-between items-center mb-2">
-            <span class="font-body text-sm text-gray-300">Veículo atual</span>
+            <span class="font-body text-sm text-gray-200">Veículo atual</span>
             <span class="font-heading font-bold text-sm text-off-white">{{ resultados.custoAtualFmt }}</span>
           </div>
           <div class="h-3 w-full rounded-full bg-surface2 overflow-hidden">
@@ -66,7 +66,7 @@
         <!-- Novo -->
         <div>
           <div class="flex justify-between items-center mb-2">
-            <span class="font-body text-sm text-gray-300">{{ labelNovo }}</span>
+            <span class="font-body text-sm text-gray-200">{{ labelNovo }}</span>
             <span class="font-heading font-bold text-sm text-primary">{{ resultados.custoNovoFmt }}</span>
           </div>
           <div class="h-3 w-full rounded-full bg-surface2 overflow-hidden">
@@ -79,11 +79,11 @@
       </div>
 
       <div v-if="reducaoPercent !== 0" class="mt-4 pt-3 border-t border-surface3 flex justify-between items-center">
-        <span class="font-body text-xs text-gray-500">
+        <span class="font-body text-xs text-gray-400">
           {{ resultados.economiaPositiva ? 'Redução de custo' : 'Custo extra' }}
         </span>
         <span class="font-heading font-bold text-sm"
-              :class="resultados.economiaPositiva ? 'text-primary' : 'text-gray-400'">
+              :class="resultados.economiaPositiva ? 'text-primary' : 'text-gray-300'">
           {{ Math.abs(reducaoPercent) }}%
           {{ resultados.economiaPositiva ? 'mais barato' : 'mais caro' }}
         </span>
@@ -199,31 +199,59 @@
       </div>
     </div>
 
+    <!-- ── Comparativo anual ── -->
+    <div class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
+      <p class="font-body text-xs uppercase tracking-widest text-gray-400 mb-4">
+        Comparativo anual
+      </p>
+
+      <div class="flex flex-col gap-3">
+        <div class="flex justify-between items-center py-2 border-b border-surface3">
+          <span class="font-body text-sm text-gray-200">Gasto anual — veículo atual</span>
+          <span class="font-heading font-bold text-sm text-off-white">{{ custoAnualAtualFmt }}</span>
+        </div>
+        <div class="flex justify-between items-center py-2 border-b border-surface3">
+          <span class="font-body text-sm text-gray-200">Gasto anual — {{ labelNovo }}</span>
+          <span class="font-heading font-bold text-sm text-primary">{{ custoAnualNovoFmt }}</span>
+        </div>
+        <div class="flex justify-between items-center pt-1">
+          <span class="font-body text-sm font-semibold"
+                :class="resultados.economiaPositiva ? 'text-primary' : 'text-gray-300'">
+            {{ resultados.economiaPositiva ? 'Você economiza por ano' : 'Diferença anual' }}
+          </span>
+          <span class="font-heading font-extrabold text-lg"
+                :class="resultados.economiaPositiva ? 'text-primary' : 'text-gray-300'">
+            {{ resultados.economiaAnualFmt }}
+          </span>
+        </div>
+      </div>
+    </div>
+
     <!-- ── Custo por 100km e parâmetros ── -->
     <div class="grid grid-cols-2 gap-3 md:gap-4">
       <div class="bg-surface rounded-2xl border border-surface3 p-4 flex flex-col gap-2">
-        <p class="font-body text-xs uppercase tracking-widest text-gray-500">Custo / 100km</p>
+        <p class="font-body text-xs uppercase tracking-widest text-gray-400">Custo / 100km</p>
         <div class="flex flex-col gap-1.5 mt-1">
           <div class="flex justify-between items-center">
-            <span class="font-body text-xs text-gray-400">Atual</span>
+            <span class="font-body text-xs text-gray-300">Atual</span>
             <span class="font-heading font-bold text-sm text-off-white">{{ custoPor100AtualFmt }}</span>
           </div>
           <div class="flex justify-between items-center">
-            <span class="font-body text-xs text-gray-400">Elétrico</span>
+            <span class="font-body text-xs text-gray-300">Elétrico</span>
             <span class="font-heading font-bold text-sm text-primary">{{ custoPor100NovoFmt }}</span>
           </div>
         </div>
       </div>
 
       <div class="bg-surface rounded-2xl border border-surface3 p-4 flex flex-col gap-1">
-        <p class="font-body text-xs uppercase tracking-widest text-gray-500">Parâmetros</p>
+        <p class="font-body text-xs uppercase tracking-widest text-gray-400">Parâmetros</p>
         <div class="flex flex-col gap-1.5 mt-1">
           <div class="flex justify-between items-center">
-            <span class="font-body text-xs text-gray-400">km/mês</span>
+            <span class="font-body text-xs text-gray-300">km/mês</span>
             <span class="font-heading font-bold text-sm text-off-white">{{ resultados.kmMensal }}</span>
           </div>
           <div class="flex justify-between items-center">
-            <span class="font-body text-xs text-gray-400">Consumo atual</span>
+            <span class="font-body text-xs text-gray-300">Consumo atual</span>
             <span class="font-heading font-bold text-sm text-off-white">{{ consumoAtualFmt }}</span>
           </div>
         </div>

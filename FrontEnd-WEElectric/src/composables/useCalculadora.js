@@ -31,7 +31,7 @@ export function useCalculadora() {
     try {
       const todos = await listarVeiculosCalculadora()
       veiculosEletricos.value = todos.filter((v) => v.combustivel === 'eletrico')
-      veiculosHibridos.value = todos.filter((v) => v.combustivel === 'hibrido' || v.combustivel === 'combustao')
+      veiculosHibridos.value = todos.filter((v) => v.combustivel === 'hibrido')
     } catch (e) {
       erroVeiculos.value = 'Não foi possível carregar a lista de veículos.'
       console.error('Erro ao carregar veículos:', e)
