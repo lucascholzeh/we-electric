@@ -37,21 +37,15 @@
 
           <!-- ========== COMBUSTION CARD ========== -->
           <BlocoVeiculo titulo="Seu carro atual" icone="fuel">
-            <!-- Autocomplete on-demand via AutoData -->
-            <AutocompleteVeiculo
-              input-id="comb-modelo"
-              label="Buscar veículo"
-              placeholder="Ex: Toyota Corolla, Fiat Uno..."
+            <!-- Seletor marca → modelo -->
+            <SeletorVeiculoCombustao
               :model-value="combustaoModelo"
-              :sugestoes="combustaoSugestoes"
-              :carregando="carregandoBusca"
               :erro="erros.combustaoModelo"
-              @buscar="buscarCombustaoHandler"
               @update:model-value="selecionarCombustao"
               @limpar="limparCombustao"
             />
 
-            <!-- Specs (read-only) -->
+            <!-- Specs (read-only, preenchidas após seleção) -->
             <Transition name="fade">
               <div v-if="combustaoModelo" class="bg-surface2/50 rounded-lg p-3 flex flex-col gap-2">
                 <div v-if="combustaoModelo.consumo_cidade" class="flex justify-between items-center">
@@ -285,15 +279,12 @@ import SeletorModo from '@/components/calculadora/SeletorModo.vue'
 import BlocoVeiculo from '@/components/calculadora/BlocoVeiculo.vue'
 import CampoEntrada from '@/components/calculadora/CampoEntrada.vue'
 import PainelResultados from '@/components/calculadora/PainelResultados.vue'
-import AutocompleteVeiculo from '@/components/AutocompleteVeiculo.vue'
+import SeletorVeiculoCombustao from '@/components/calculadora/SeletorVeiculoCombustao.vue'
 import { useCalculadora } from '@/composables/useCalculadora.js'
 
 const {
   modoVeiculo,
   combustaoModelo,
-  combustaoSugestoes,
-  carregandoBusca,
-  buscarCombustaoHandler,
   selecionarCombustao,
   limparCombustao,
   combustaoPrecoCombustivel,

@@ -137,6 +137,58 @@ export async function upsertVeiculo(registro) {
   return rows[0]
 }
 
+export async function listarMarcas(filtro = '') {
+  const { rows } = await query(
+    `SELECT DISTINCT marca
+     FROM combustion_vehicles
+     WHERE ($1 = '' OR lower(marca) LIKE lower($1 || '%'))
+     ORDER BY marca`,
+    [filtro]
+  )
+  return rows.map((r) => r.marca)
+}
+
+export async function listarModelosPorMarca(marca) {
+  const { rows } = await query(
+    `SELECT
+       id,
+       CONCAT(marca, ' ', nome) AS nome,
+       marca,
+       'combustao'::text AS combustivel,
+       consumo,
+       consumo_cidade,
+       consumo_estrada,
+       classificacao_inmetro,
+       autodata_id,
+       ano
+     FROM combustion_vehicles
+     WHERE lower(marca) = lower($1)
+     ORDER BY nome, ano DESC`,
+    [marca]
+  )
+  return rows
+}
+
+export async function buscarPorAutodataId(autodataId) {
+  const { rows } = await query(
+    `SELECT
+       id,
+       CONCAT(marca, ' ', nome) AS nome,
+       marca,
+       'combustao'::text AS combustivel,
+       consumo,
+       consumo_cidade,
+       consumo_estrada,
+       classificacao_inmetro,
+       autodata_id,
+       ano
+     FROM combustion_vehicles
+     WHERE autodata_id = $1`,
+    [autodataId]
+  )
+  return rows[0] ?? null
+}
+
 export async function buscarPorId(id) {
   const { rows } = await query(
     `SELECT

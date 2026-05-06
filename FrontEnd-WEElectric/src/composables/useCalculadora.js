@@ -6,21 +6,13 @@ import {
   KM_MENSAL_PADRAO,
   formatarMoeda,
 } from '@/utils/custos.js'
-import { listarVeiculosCalculadora, buscarCombustao } from '@/services/veiculosService.js'
+import { listarVeiculosCalculadora } from '@/services/veiculosService.js'
 
 function parseNumero(valor) {
   if (valor === null || valor === undefined || valor === '') return null
   const limpo = String(valor).replace(/\s/g, '').replace(',', '.')
   const n = Number(limpo)
   return Number.isFinite(n) && n > 0 ? n : null
-}
-
-function debounce(fn, ms) {
-  let timer
-  return (...args) => {
-    clearTimeout(timer)
-    timer = setTimeout(() => fn(...args), ms)
-  }
 }
 
 export function useCalculadora() {
@@ -39,8 +31,6 @@ export function useCalculadora() {
     try {
       const todos = await listarVeiculosCalculadora()
       veiculosEletricos.value = todos.filter((v) => v.combustivel === 'eletrico')
-      // HEV vem do backend como 'combustao' (não recarrega na tomada), mas
-      // o usuário entende como híbrido — aparece na lista de híbridos.
       veiculosHibridos.value = todos.filter((v) => v.combustivel === 'hibrido' || v.combustivel === 'combustao')
     } catch (e) {
       erroVeiculos.value = 'Não foi possível carregar a lista de veículos.'
@@ -50,40 +40,15 @@ export function useCalculadora() {
     }
   })
 
-  // --- Combustion: autocomplete on-demand via AutoData ---
+  // --- Combustion: seleção via SeletorVeiculoCombustao ---
   const combustaoModelo = ref(null)
-  const combustaoBusca = ref('')
-  const combustaoSugestoes = ref([])
-  const carregandoBusca = ref(false)
-
-  const _executarBusca = debounce(async (q) => {
-    if (!q || q.length < 2) {
-      combustaoSugestoes.value = []
-      return
-    }
-    carregandoBusca.value = true
-    try {
-      combustaoSugestoes.value = await buscarCombustao(q)
-    } catch {
-      combustaoSugestoes.value = []
-    } finally {
-      carregandoBusca.value = false
-    }
-  }, 400)
-
-  function buscarCombustaoHandler(q) {
-    combustaoBusca.value = q
-    _executarBusca(q)
-  }
 
   function selecionarCombustao(veiculo) {
     combustaoModelo.value = veiculo
-    combustaoSugestoes.value = []
   }
 
   function limparCombustao() {
     combustaoModelo.value = null
-    combustaoSugestoes.value = []
   }
 
   const combustaoPrecoCombustivel = ref(String(PRECO_GASOLINA_LITRO).replace('.', ','))
@@ -217,12 +182,8 @@ export function useCalculadora() {
 
   return {
     modoVeiculo,
-    // Combustion (autocomplete on-demand)
+    // Combustion
     combustaoModelo,
-    combustaoBusca,
-    combustaoSugestoes,
-    carregandoBusca,
-    buscarCombustaoHandler,
     selecionarCombustao,
     limparCombustao,
     combustaoPrecoCombustivel,

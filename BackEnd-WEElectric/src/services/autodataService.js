@@ -176,6 +176,98 @@ export async function buscarNoCatalogo(query) {
 }
 
 /**
+ * Lista marcas únicas disponíveis no catálogo AutoData para veículos a combustão.
+ * Pagina todos os combustíveis e coleta as marcas distintas.
+ * Filtro opcional por prefixo (case-insensitive).
+ */
+export async function listarMarcas(filtro = '') {
+  const marcasSet = new Set()
+  const filtroNorm = normalizar(filtro)
+
+  for (const combustivel of COMBUSTIVEL_FILTERS) {
+    let pagina = 1
+    let totalPages = 1
+    do {
+      try {
+        const { items, totalPages: tp } = await listarPagina(combustivel, pagina)
+        totalPages = tp
+        for (const item of items) {
+          if (item.marca) {
+            if (!filtroNorm || normalizar(item.marca).includes(filtroNorm)) {
+              marcasSet.add(item.marca)
+            }
+          }
+        }
+      } catch {
+        break
+      }
+      pagina++
+    } while (pagina <= totalPages && pagina <= 5)
+  }
+
+  return [...marcasSet].sort()
+}
+
+/**
+ * Lista modelos de uma marca específica no catálogo AutoData.
+ * Retorna itens com id, modelo, versao, ano, combustivel_tipo para permitir
+ * seleção antes de buscar consumo.
+ */
+export async function listarModelosPorMarca(marca) {
+  const vistos = new Set()
+  const modelos = []
+
+  for (const combustivel of COMBUSTIVEL_FILTERS) {
+    let pagina = 1
+    let totalPages = 1
+    do {
+      try {
+        const { items, totalPages: tp } = await listarPagina(combustivel, pagina, { marca })
+        totalPages = tp
+        for (const item of items) {
+          if (!item.id || vistos.has(item.id)) continue
+          const combRaw = normalizar(item.combustivel_tipo || item.combustivel || '')
+          if (EXCLUDE_TERMS.some((t) => combRaw.includes(t))) continue
+          vistos.add(item.id)
+          modelos.push({
+            id: item.id,
+            marca: item.marca || marca,
+            modelo: item.modelo || '',
+            versao: item.versao || '',
+            ano: item.ano ? Number(item.ano) : null,
+            combustivel_tipo: item.combustivel_tipo || item.combustivel || '',
+          })
+        }
+      } catch {
+        break
+      }
+      pagina++
+    } while (pagina <= totalPages && pagina <= 10)
+  }
+
+  modelos.sort((a, b) => {
+    const m = a.modelo.localeCompare(b.modelo)
+    if (m !== 0) return m
+    return (b.ano ?? 0) - (a.ano ?? 0)
+  })
+
+  return modelos
+}
+
+/**
+ * Busca um item do catálogo pelo ID AutoData.
+ * Retorna o objeto veiculo (com marca, modelo, versao, ano) ou null.
+ */
+export async function buscarItemCatalogo(autodataId) {
+  try {
+    const body = await getJson(`${CATALOG_BASE}/catalog/vehicles/${autodataId}`)
+    return body?.data?.data?.veiculo ?? body?.data?.data ?? null
+  } catch {
+    return null
+  }
+}
+
+/**
  * Busca o detalhe (com consumo) de um veículo pelo ID AutoData.
  * O endpoint atual retorna `{ veiculo, consumo, emissoes }`.
  * Retorna null se não encontrar.

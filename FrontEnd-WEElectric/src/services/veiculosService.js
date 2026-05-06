@@ -27,3 +27,24 @@ export async function buscarCombustao(q) {
   const { data } = await api.get('/v1/combustion/buscar', { params: { q } })
   return data?.data ?? []
 }
+
+/** Lista marcas de veículos a combustão. Filtro opcional por prefixo. */
+export async function listarMarcasCombustao(q = '') {
+  const { data } = await api.get('/v1/combustion/marcas', { params: q ? { q } : {} })
+  return data?.data ?? []
+}
+
+/** Lista modelos de uma marca. fonte: 'banco' | 'autodata' */
+export async function listarModelosCombustao(marca) {
+  const { data } = await api.get('/v1/combustion/modelos', { params: { marca } })
+  return { modelos: data?.data ?? [], fonte: data?.fonte ?? 'banco' }
+}
+
+/**
+ * Seleciona um veículo pelo autodata_id.
+ * Salva no banco se ainda não existir. Retorna registro completo com consumo.
+ */
+export async function selecionarVeiculoCombustao(autodataId) {
+  const { data } = await api.post('/v1/combustion/selecionar', { autodata_id: autodataId })
+  return data?.data ?? null
+}
