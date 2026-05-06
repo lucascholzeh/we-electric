@@ -137,8 +137,18 @@ export function useCalculadora() {
     const km = parseNumero(kmMensal.value)
     const precoComb = parseNumero(combustaoPrecoCombustivel.value)
     const precoEnergia = parseNumero(novoPrecoEnergia.value)
-    const consumoComb = combustaoModelo.value.consumo
-    const consumoKwh = novoModelo.value.consumoKwh
+    // Garantir número — campos do banco podem chegar como string
+    const consumoComb = Number(combustaoModelo.value.consumo) || null
+    const consumoKwh = Number(novoModelo.value.consumoKwh) || null
+
+    if (!consumoComb) {
+      erros.combustaoModelo = 'Veículo sem dado de consumo cadastrado'
+      return
+    }
+    if (!consumoKwh) {
+      erros.novoModelo = 'Veículo sem dado de consumo elétrico cadastrado'
+      return
+    }
 
     const custoAtual = (km / consumoComb) * precoComb
 

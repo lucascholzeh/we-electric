@@ -1,59 +1,71 @@
 <template>
   <div class="flex flex-col gap-6">
 
-    <!-- ── Destaque economia ── -->
+    <!-- ── Destaque principal ── -->
     <div
       class="rounded-2xl border p-5 md:p-7"
       :class="resultados.economiaPositiva
         ? 'bg-primary/5 border-primary/25'
-        : 'bg-red-500/5 border-red-500/20'"
+        : 'bg-surface border-surface3'"
     >
-      <p class="font-body text-xs uppercase tracking-widest mb-1"
-         :class="resultados.economiaPositiva ? 'text-primary/70' : 'text-red-400/70'">
-        {{ resultados.economiaPositiva ? 'Economia mensal estimada' : 'Custo extra mensal' }}
+      <p class="font-body text-xs uppercase tracking-widest mb-1 text-gray-500">
+        {{ resultados.economiaPositiva ? 'Economia mensal estimada' : 'Diferença mensal' }}
       </p>
       <div class="flex items-end gap-3 flex-wrap">
         <span
           class="font-heading font-extrabold text-4xl md:text-5xl leading-none"
-          :class="resultados.economiaPositiva ? 'text-primary' : 'text-red-400'"
+          :class="resultados.economiaPositiva ? 'text-primary' : 'text-gray-300'"
         >
           {{ resultados.economiaMensalFmt }}
         </span>
-        <span class="font-body text-sm pb-1"
-              :class="resultados.economiaPositiva ? 'text-primary/60' : 'text-red-400/60'">
-          {{ resultados.economiaPositiva ? 'de diferença a favor do novo veículo' : 'o veículo atual é mais barato' }}
+        <span class="font-body text-sm pb-1 text-gray-500">
+          {{ resultados.economiaPositiva
+            ? 'a favor do veículo elétrico'
+            : 'o veículo atual é mais barato' }}
         </span>
       </div>
-      <div v-if="resultados.economiaPositiva" class="mt-3 flex items-center gap-2">
-        <span class="font-body text-xs text-gray-500 uppercase tracking-wider">Projeção anual</span>
-        <span class="font-heading font-bold text-base text-primary">{{ resultados.economiaAnualFmt }}</span>
+      <div class="mt-4 grid grid-cols-2 gap-4 pt-4 border-t border-surface3">
+        <div>
+          <p class="font-body text-xs text-gray-500 mb-0.5">Projeção 12 meses</p>
+          <p class="font-heading font-bold text-base"
+             :class="resultados.economiaPositiva ? 'text-primary' : 'text-gray-300'">
+            {{ resultados.economiaAnualFmt }}
+          </p>
+        </div>
+        <div>
+          <p class="font-body text-xs text-gray-500 mb-0.5">Projeção 5 anos</p>
+          <p class="font-heading font-bold text-base"
+             :class="resultados.economiaPositiva ? 'text-primary' : 'text-gray-300'">
+            {{ economia5AnosFmt }}
+          </p>
+        </div>
       </div>
     </div>
 
     <!-- ── Comparação de custo mensal ── -->
     <div class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
       <p class="font-body text-xs uppercase tracking-widest text-gray-500 mb-4">
-        Custo mensal — combustível × energia
+        Custo mensal estimado
       </p>
 
-      <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-4">
         <!-- Atual (combustão) -->
         <div>
-          <div class="flex justify-between items-center mb-1.5">
+          <div class="flex justify-between items-center mb-2">
             <span class="font-body text-sm text-gray-300">Veículo atual</span>
-            <span class="font-heading font-bold text-sm text-red-400">{{ resultados.custoAtualFmt }}</span>
+            <span class="font-heading font-bold text-sm text-off-white">{{ resultados.custoAtualFmt }}</span>
           </div>
           <div class="h-3 w-full rounded-full bg-surface2 overflow-hidden">
             <div
               class="h-full rounded-full transition-all duration-700 ease-out"
-              :style="{ width: barraAtualPct + '%', background: 'linear-gradient(90deg,#f87171,#ef4444)' }"
+              :style="{ width: barraAtualPct + '%', background: 'linear-gradient(90deg,#6b7280,#9ca3af)' }"
             />
           </div>
         </div>
 
         <!-- Novo -->
         <div>
-          <div class="flex justify-between items-center mb-1.5">
+          <div class="flex justify-between items-center mb-2">
             <span class="font-body text-sm text-gray-300">{{ labelNovo }}</span>
             <span class="font-heading font-bold text-sm text-primary">{{ resultados.custoNovoFmt }}</span>
           </div>
@@ -66,11 +78,14 @@
         </div>
       </div>
 
-      <!-- Diferença visual -->
-      <div v-if="resultados.economiaPositiva" class="mt-4 pt-3 border-t border-surface3 flex justify-between items-center">
-        <span class="font-body text-xs text-gray-500">Redução de custo</span>
-        <span class="font-heading font-bold text-sm text-primary">
-          {{ reducaoPercent }}% mais barato
+      <div v-if="reducaoPercent !== 0" class="mt-4 pt-3 border-t border-surface3 flex justify-between items-center">
+        <span class="font-body text-xs text-gray-500">
+          {{ resultados.economiaPositiva ? 'Redução de custo' : 'Custo extra' }}
+        </span>
+        <span class="font-heading font-bold text-sm"
+              :class="resultados.economiaPositiva ? 'text-primary' : 'text-gray-400'">
+          {{ Math.abs(reducaoPercent) }}%
+          {{ resultados.economiaPositiva ? 'mais barato' : 'mais caro' }}
         </span>
       </div>
     </div>
@@ -81,135 +96,136 @@
         Economia acumulada — 12 meses
       </p>
       <p class="font-body text-xs text-gray-600 mb-4">
-        Diferença de custo mês a mês entre os dois veículos
+        Valor acumulado mês a mês considerando a diferença de custo
       </p>
 
-      <svg
-        :viewBox="`0 0 ${W} ${H}`"
-        class="w-full"
-        :style="{ height: `${H}px`, maxHeight: '160px' }"
-        aria-hidden="true"
-        preserveAspectRatio="none"
-      >
-        <!-- Grid horizontal -->
-        <line
-          v-for="(y, i) in gridYs"
-          :key="'g'+i"
-          :x1="PAD" :y1="y" :x2="W - PAD/2" :y2="y"
-          stroke="#2a2a2a" stroke-width="1"
-        />
-
-        <!-- Linha zero -->
-        <line
-          :x1="PAD" :y1="yZero" :x2="W - PAD/2" :y2="yZero"
-          stroke="#3a3a3a" stroke-width="1.5"
-        />
-
-        <!-- Área preenchida -->
-        <path
-          :d="pathArea"
-          :fill="resultados.economiaPositiva ? 'rgba(140,198,63,0.12)' : 'rgba(248,113,113,0.10)'"
-        />
-
-        <!-- Linha principal -->
-        <path
-          :d="pathLinha"
-          fill="none"
-          :stroke="resultados.economiaPositiva ? '#8CC63F' : '#f87171'"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-
-        <!-- Pontos -->
-        <circle
-          v-for="(pt, i) in pontos"
-          :key="'p'+i"
-          :cx="pt.x"
-          :cy="pt.y"
-          r="3"
-          :fill="resultados.economiaPositiva ? '#8CC63F' : '#f87171'"
-        />
-
-        <!-- Label último ponto -->
-        <text
-          v-if="pontos.length"
-          :x="pontos[pontos.length-1].x"
-          :y="pontos[pontos.length-1].y - 8"
-          text-anchor="middle"
-          font-size="10"
-          :fill="resultados.economiaPositiva ? '#8CC63F' : '#f87171'"
-          font-family="sans-serif"
-          font-weight="600"
+      <div class="relative w-full" style="height: 200px;">
+        <svg
+          :viewBox="`0 0 ${GW} ${GH}`"
+          class="w-full h-full"
+          aria-hidden="true"
         >
-          {{ resultados.economiaAnualFmt }}
-        </text>
+          <!-- Grid horizontal -->
+          <line
+            v-for="(gl, i) in gridLinhas"
+            :key="'g' + i"
+            :x1="GP" :y1="gl.y" :x2="GW - GP / 2" :y2="gl.y"
+            stroke="#1e1e1e" stroke-width="1"
+          />
 
-        <!-- Labels eixo X -->
-        <text
-          v-for="(m, i) in mesesLabels"
-          :key="'x'+i"
-          :x="pontos[i]?.x ?? 0"
-          :y="H - 2"
-          text-anchor="middle"
-          font-size="9"
-          fill="#555"
-          font-family="sans-serif"
-        >
-          {{ m }}
-        </text>
-      </svg>
+          <!-- Labels grid esquerda -->
+          <text
+            v-for="(gl, i) in gridLinhas"
+            :key="'gl' + i"
+            :x="GP - 4"
+            :y="gl.y + 3"
+            text-anchor="end"
+            font-size="9"
+            fill="#555"
+            font-family="sans-serif"
+          >
+            {{ gl.label }}
+          </text>
+
+          <!-- Linha zero -->
+          <line
+            :x1="GP" :y1="yZero" :x2="GW - GP / 2" :y2="yZero"
+            stroke="#333" stroke-width="1.5"
+          />
+
+          <!-- Área preenchida -->
+          <path
+            :d="pathArea"
+            :fill="resultados.economiaPositiva ? 'rgba(140,198,63,0.15)' : 'rgba(156,163,175,0.10)'"
+          />
+
+          <!-- Linha principal -->
+          <path
+            :d="pathLinha"
+            fill="none"
+            :stroke="resultados.economiaPositiva ? '#8CC63F' : '#9ca3af'"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <!-- Pontos -->
+          <circle
+            v-for="(pt, i) in pontos"
+            :key="'p' + i"
+            :cx="pt.x"
+            :cy="pt.y"
+            r="3.5"
+            :fill="resultados.economiaPositiva ? '#8CC63F' : '#9ca3af'"
+          />
+
+          <!-- Label do último ponto -->
+          <g v-if="pontos.length">
+            <rect
+              :x="pontos[11].x - 28"
+              :y="pontos[11].y - 22"
+              width="56"
+              height="16"
+              rx="4"
+              :fill="resultados.economiaPositiva ? 'rgba(140,198,63,0.2)' : 'rgba(156,163,175,0.15)'"
+            />
+            <text
+              :x="pontos[11].x"
+              :y="pontos[11].y - 11"
+              text-anchor="middle"
+              font-size="9"
+              font-weight="700"
+              :fill="resultados.economiaPositiva ? '#8CC63F' : '#9ca3af'"
+              font-family="sans-serif"
+            >
+              {{ resultados.economiaAnualFmt }}
+            </text>
+          </g>
+
+          <!-- Labels eixo X -->
+          <text
+            v-for="(m, i) in mesesLabels"
+            :key="'x' + i"
+            :x="pontos[i]?.x ?? 0"
+            :y="GH - 2"
+            text-anchor="middle"
+            font-size="9"
+            fill="#444"
+            font-family="sans-serif"
+          >
+            {{ m }}
+          </text>
+        </svg>
+      </div>
     </div>
 
-    <!-- ── Projeção e eficiência ── -->
+    <!-- ── Custo por 100km e parâmetros ── -->
     <div class="grid grid-cols-2 gap-3 md:gap-4">
-      <!-- Custo por 100km -->
-      <div class="bg-surface rounded-2xl border border-surface3 p-4 flex flex-col gap-1">
+      <div class="bg-surface rounded-2xl border border-surface3 p-4 flex flex-col gap-2">
         <p class="font-body text-xs uppercase tracking-widest text-gray-500">Custo / 100km</p>
-        <div class="flex flex-col gap-2 mt-1">
-          <div class="flex justify-between">
+        <div class="flex flex-col gap-1.5 mt-1">
+          <div class="flex justify-between items-center">
             <span class="font-body text-xs text-gray-400">Atual</span>
-            <span class="font-heading font-bold text-sm text-red-400">{{ custoPor100AtualFmt }}</span>
+            <span class="font-heading font-bold text-sm text-off-white">{{ custoPor100AtualFmt }}</span>
           </div>
-          <div class="flex justify-between">
-            <span class="font-body text-xs text-gray-400">Novo</span>
+          <div class="flex justify-between items-center">
+            <span class="font-body text-xs text-gray-400">Elétrico</span>
             <span class="font-heading font-bold text-sm text-primary">{{ custoPor100NovoFmt }}</span>
           </div>
         </div>
       </div>
 
-      <!-- Projeção 5 anos -->
       <div class="bg-surface rounded-2xl border border-surface3 p-4 flex flex-col gap-1">
-        <p class="font-body text-xs uppercase tracking-widest text-gray-500">Economia 5 anos</p>
-        <span class="font-heading font-extrabold text-xl md:text-2xl leading-tight mt-1"
-              :class="resultados.economiaPositiva ? 'text-primary' : 'text-red-400'">
-          {{ economia5AnosFmt }}
-        </span>
-        <span class="font-body text-xs text-gray-600">projeção estimada</span>
-      </div>
-    </div>
-
-    <!-- ── Detalhamento de consumo ── -->
-    <div class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
-      <p class="font-body text-xs uppercase tracking-widest text-gray-500 mb-4">
-        Parâmetros utilizados no cálculo
-      </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
-        <div class="flex justify-between items-center border-b border-surface3 pb-2">
-          <span class="font-body text-xs text-gray-500">Km rodados / mês</span>
-          <span class="font-heading font-bold text-sm text-off-white">{{ resultados.kmMensal ?? kmMensalExibido }} km</span>
-        </div>
-        <div class="flex justify-between items-center border-b border-surface3 pb-2">
-          <span class="font-body text-xs text-gray-500">Consumo atual (médio)</span>
-          <span class="font-heading font-bold text-sm text-off-white">{{ consumoAtualFmt }}</span>
-        </div>
-        <div class="flex justify-between items-center border-b border-surface3 pb-2">
-          <span class="font-body text-xs text-gray-500">Preço combustível</span>
-          <span class="font-heading font-bold text-sm text-off-white">{{ resultados.precoCombFmt ?? '—' }}</span>
-        </div>
-        <div class="flex justify-between items-center border-b border-surface3 pb-2">
-          <span class="font-body text-xs text-gray-500">Preço energia</span>
-          <span class="font-heading font-bold text-sm text-off-white">{{ resultados.precoEnergiaFmt ?? '—' }}</span>
+        <p class="font-body text-xs uppercase tracking-widest text-gray-500">Parâmetros</p>
+        <div class="flex flex-col gap-1.5 mt-1">
+          <div class="flex justify-between items-center">
+            <span class="font-body text-xs text-gray-400">km/mês</span>
+            <span class="font-heading font-bold text-sm text-off-white">{{ resultados.kmMensal }}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="font-body text-xs text-gray-400">Consumo atual</span>
+            <span class="font-heading font-bold text-sm text-off-white">{{ consumoAtualFmt }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -230,104 +246,110 @@ const labelNovo = computed(() =>
   props.modoVeiculo === 'hibrido' ? 'Veículo híbrido' : 'Veículo elétrico'
 )
 
-// ── Barras de custo ───────────────────────────────────────────────────────────
+// ── Barras comparativas ───────────────────────────────────────────────────────
 const maiorCusto = computed(() =>
-  Math.max(props.resultados.custoAtual, props.resultados.custoNovo, 0.01)
+  Math.max(props.resultados.custoAtual ?? 0, props.resultados.custoNovo ?? 0, 0.01)
 )
 const barraAtualPct = computed(() =>
-  Math.round((props.resultados.custoAtual / maiorCusto.value) * 100)
+  Math.min(100, Math.round(((props.resultados.custoAtual ?? 0) / maiorCusto.value) * 100))
 )
 const barraNovoaPct = computed(() =>
-  Math.round((props.resultados.custoNovo / maiorCusto.value) * 100)
+  Math.min(100, Math.round(((props.resultados.custoNovo ?? 0) / maiorCusto.value) * 100))
 )
 const reducaoPercent = computed(() => {
-  const a = props.resultados.custoAtual
-  const n = props.resultados.custoNovo
+  const a = props.resultados.custoAtual ?? 0
+  const n = props.resultados.custoNovo ?? 0
   if (!a) return 0
   return Math.round(((a - n) / a) * 100)
 })
 
 // ── Custo / 100km ─────────────────────────────────────────────────────────────
 const km = computed(() => props.resultados.kmMensal || 1500)
-const custoPor100Atual = computed(() => (props.resultados.custoAtual / km.value) * 100)
-const custoPor100Novo = computed(() => (props.resultados.custoNovo / km.value) * 100)
+const custoPor100Atual = computed(() => {
+  const c = props.resultados.custoAtual ?? 0
+  return km.value > 0 ? (c / km.value) * 100 : 0
+})
+const custoPor100Novo = computed(() => {
+  const c = props.resultados.custoNovo ?? 0
+  return km.value > 0 ? (c / km.value) * 100 : 0
+})
 const custoPor100AtualFmt = computed(() => `R$ ${formatarNumero(custoPor100Atual.value, 2)}`)
 const custoPor100NovoFmt = computed(() => `R$ ${formatarNumero(custoPor100Novo.value, 2)}`)
 
 // ── Extras ────────────────────────────────────────────────────────────────────
 const economia5AnosFmt = computed(() =>
-  formatarMoeda(Math.abs(props.resultados.economiaMensal) * 60)
+  formatarMoeda(Math.abs(props.resultados.economiaMensal ?? 0) * 60)
 )
 const consumoAtualFmt = computed(() => {
   const c = props.resultados.consumoAtual
   if (!c) return '—'
-  return `${formatarNumero(c, 1)} km/L`
+  return `${formatarNumero(Number(c), 1)} km/L`
 })
-const kmMensalExibido = computed(() => props.resultados.kmMensal ?? 1500)
 
 // ── Gráfico SVG acumulado ─────────────────────────────────────────────────────
-const W = 400
-const H = 130
-const PAD = 32
-const MESES = 12
+const GW = 480   // viewBox width
+const GH = 200   // viewBox height
+const GP = 40    // padding esquerdo (para labels) e direito/2
 
+const MESES = 12
 const mesesLabels = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']
 
+// Área utilizável: topo 20px (label último ponto), base 16px (label X)
+const TOP_PAD = 28
+const BOT_PAD = 16
+const usableH = GH - TOP_PAD - BOT_PAD
+
 const dadosMeses = computed(() => {
-  const e = props.resultados.economiaMensal
+  const e = props.resultados.economiaMensal ?? 0
   return Array.from({ length: MESES }, (_, i) => e * (i + 1))
 })
 
-const maxAbs = computed(() => {
-  const vals = dadosMeses.value.map(Math.abs)
-  return Math.max(...vals, 1)
-})
+// Inclui sempre o zero para que a linha zero fique visível
+const valMin = computed(() => Math.min(0, ...dadosMeses.value))
+const valMax = computed(() => Math.max(0, ...dadosMeses.value))
+const range = computed(() => valMax.value - valMin.value || 1)
 
-const yZero = computed(() => {
-  const min = Math.min(...dadosMeses.value, 0)
-  const max = Math.max(...dadosMeses.value, 0)
-  const range = max - min || 1
-  const usable = H - 24 - 14 // top padding 24, bottom label 14
-  return 24 + ((max - 0) / range) * usable
-})
+function yFromVal(v) {
+  // valMax → TOP_PAD (topo); valMin → TOP_PAD + usableH (base)
+  return TOP_PAD + ((valMax.value - v) / range.value) * usableH
+}
+
+const yZero = computed(() => yFromVal(0))
 
 const pontos = computed(() => {
-  const min = Math.min(...dadosMeses.value, 0)
-  const max = Math.max(...dadosMeses.value, 0)
-  const range = max - min || 1
-  const usable = H - 24 - 14
-  const xStep = (W - PAD - PAD / 2) / (MESES - 1)
-
+  const xStep = (GW - GP - GP / 2) / (MESES - 1)
   return dadosMeses.value.map((val, i) => ({
-    x: PAD + i * xStep,
-    y: 24 + ((max - val) / range) * usable,
+    x: GP + i * xStep,
+    y: yFromVal(val),
   }))
 })
 
 const pathLinha = computed(() => {
   if (!pontos.value.length) return ''
-  return pontos.value
-    .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`)
-    .join(' ')
+  return pontos.value.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ')
 })
 
 const pathArea = computed(() => {
   if (!pontos.value.length) return ''
-  const last = pontos.value[pontos.value.length - 1]
-  const first = pontos.value[0]
   const yz = yZero.value
+  const first = pontos.value[0]
+  const last = pontos.value[pontos.value.length - 1]
   return (
-    `M ${first.x} ${yz} ` +
-    pontos.value.map((p) => `L ${p.x} ${p.y}`).join(' ') +
-    ` L ${last.x} ${yz} Z`
+    `M ${first.x.toFixed(1)} ${yz.toFixed(1)} ` +
+    pontos.value.map((p) => `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ') +
+    ` L ${last.x.toFixed(1)} ${yz.toFixed(1)} Z`
   )
 })
 
-const gridYs = computed(() => {
-  const min = Math.min(...dadosMeses.value, 0)
-  const max = Math.max(...dadosMeses.value, 0)
-  const range = max - min || 1
-  const usable = H - 24 - 14
-  return [0.25, 0.5, 0.75].map((f) => 24 + (1 - f) * usable)
+// Grid: 3 linhas horizontais com labels de valor
+const gridLinhas = computed(() => {
+  const steps = [0.25, 0.5, 0.75, 1.0]
+  return steps.map((f) => {
+    const v = valMin.value + f * range.value
+    return {
+      y: yFromVal(v),
+      label: formatarMoeda(v).replace('R$ ', 'R$ '),
+    }
+  })
 })
 </script>
