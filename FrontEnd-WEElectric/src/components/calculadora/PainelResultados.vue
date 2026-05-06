@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col gap-6">
+  <div class="flex flex-col gap-6 painel-resultados">
 
     <!-- ── Destaque principal ── -->
     <div
@@ -8,23 +8,23 @@
         ? 'bg-primary/5 border-primary/25'
         : 'bg-surface border-surface3'"
     >
-      <p class="font-body text-xs uppercase tracking-widest mb-1 text-gray-500">
+      <p class="font-body text-xs uppercase tracking-widest mb-2 text-gray-500">
         {{ resultados.economiaPositiva ? 'Economia mensal estimada' : 'Diferença mensal' }}
       </p>
       <div class="flex items-end gap-3 flex-wrap">
         <span
-          class="font-heading font-extrabold text-4xl md:text-5xl leading-none"
+          class="font-heading font-extrabold text-6xl md:text-7xl leading-none"
           :class="resultados.economiaPositiva ? 'text-primary' : 'text-gray-300'"
         >
           {{ resultados.economiaMensalFmt }}
         </span>
-        <span class="font-body text-sm pb-1 text-gray-500">
+        <span class="font-body text-sm pb-2 text-gray-500">
           {{ resultados.economiaPositiva
             ? 'a favor do veículo elétrico'
             : 'o veículo atual é mais barato' }}
         </span>
       </div>
-      <div class="mt-4 grid grid-cols-2 gap-4 pt-4 border-t border-surface3">
+      <div class="mt-5 grid grid-cols-2 gap-4 pt-4 border-t border-surface3">
         <div>
           <p class="font-body text-xs text-gray-500 mb-0.5">Projeção 12 meses</p>
           <p class="font-heading font-bold text-base"
@@ -33,10 +33,10 @@
           </p>
         </div>
         <div>
-          <p class="font-body text-xs text-gray-500 mb-0.5">Projeção 5 anos</p>
+          <p class="font-body text-xs text-gray-500 mb-0.5">Projeção 3 anos</p>
           <p class="font-heading font-bold text-base"
              :class="resultados.economiaPositiva ? 'text-primary' : 'text-gray-300'">
-            {{ economia5AnosFmt }}
+            {{ economia3AnosFmt }}
           </p>
         </div>
       </div>
@@ -90,12 +90,41 @@
       </div>
     </div>
 
+    <!-- ── Gráfico de barras mês a mês ── -->
+    <div class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6 no-print-break">
+      <p class="font-body text-xs uppercase tracking-widest text-gray-300 mb-1">
+        Economia por mês
+      </p>
+      <p class="font-body text-xs text-gray-400 mb-4">
+        Diferença de custo em cada mês do ano
+      </p>
+      <div class="flex items-end gap-1 h-32 w-full">
+        <div
+          v-for="(val, i) in dadosMeses"
+          :key="'bar' + i"
+          class="flex-1 flex flex-col items-center justify-end gap-1"
+        >
+          <div
+            class="w-full rounded-t transition-all duration-700 ease-out bar-item"
+            :style="{
+              height: barAltura(val) + '%',
+              background: resultados.economiaPositiva
+                ? 'linear-gradient(180deg,#8CC63F,#7ecb35)'
+                : 'linear-gradient(180deg,#6b7280,#4b5563)',
+              animationDelay: (i * 60) + 'ms'
+            }"
+          />
+          <span class="font-body text-[9px] text-gray-500 leading-none">{{ mesesLabels[i] }}</span>
+        </div>
+      </div>
+    </div>
+
     <!-- ── Gráfico acumulado ── -->
     <div class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
-      <p class="font-body text-xs uppercase tracking-widest text-gray-500 mb-1">
+      <p class="font-body text-xs uppercase tracking-widest text-gray-300 mb-1">
         Economia acumulada — 12 meses
       </p>
-      <p class="font-body text-xs text-gray-600 mb-4">
+      <p class="font-body text-xs text-gray-400 mb-4">
         Valor acumulado mês a mês considerando a diferença de custo
       </p>
 
@@ -121,7 +150,7 @@
             :y="gl.y + 3"
             text-anchor="end"
             font-size="9"
-            fill="#555"
+            fill="#9ca3af"
             font-family="sans-serif"
           >
             {{ gl.label }}
@@ -190,7 +219,7 @@
             :y="GH - 2"
             text-anchor="middle"
             font-size="9"
-            fill="#444"
+            fill="#9ca3af"
             font-family="sans-serif"
           >
             {{ m }}
@@ -258,6 +287,25 @@
       </div>
     </div>
 
+    <!-- ── Botão exportar PDF ── -->
+    <div class="no-print">
+      <button
+        @click="exportarPDF"
+        class="w-full flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-surface3 bg-surface text-gray-300 font-body text-sm hover:border-primary/50 hover:text-primary transition-colors duration-200"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3M3 7V4a1 1 0 011-1h4l2 3h8a1 1 0 011 1v3" />
+        </svg>
+        Exportar PDF
+      </button>
+    </div>
+
+    <!-- ── Cabeçalho visível apenas no print ── -->
+    <div class="print-only print-header">
+      <p class="print-brand">WE Electric</p>
+      <p class="print-subtitle">Simulação de Economia — Veículo Elétrico</p>
+    </div>
+
   </div>
 </template>
 
@@ -304,15 +352,34 @@ const custoPor100Novo = computed(() => {
 const custoPor100AtualFmt = computed(() => `R$ ${formatarNumero(custoPor100Atual.value, 2)}`)
 const custoPor100NovoFmt = computed(() => `R$ ${formatarNumero(custoPor100Novo.value, 2)}`)
 
-// ── Extras ────────────────────────────────────────────────────────────────────
-const economia5AnosFmt = computed(() =>
-  formatarMoeda(Math.abs(props.resultados.economiaMensal ?? 0) * 60)
+// ── Comparativo anual ─────────────────────────────────────────────────────────
+const custoAnualAtualFmt = computed(() => formatarMoeda((props.resultados.custoAtual ?? 0) * 12))
+const custoAnualNovoFmt = computed(() => formatarMoeda((props.resultados.custoNovo ?? 0) * 12))
+
+// ── Projeções ─────────────────────────────────────────────────────────────────
+const economia3AnosFmt = computed(() =>
+  formatarMoeda(Math.abs(props.resultados.economiaMensal ?? 0) * 36)
 )
 const consumoAtualFmt = computed(() => {
   const c = props.resultados.consumoAtual
   if (!c) return '—'
   return `${formatarNumero(Number(c), 1)} km/L`
 })
+
+// ── Gráfico de barras ─────────────────────────────────────────────────────────
+const maxAbsVal = computed(() => {
+  const e = Math.abs(props.resultados.economiaMensal ?? 0)
+  return e || 1
+})
+
+function barAltura(val) {
+  return Math.min(100, Math.round((Math.abs(val) / maxAbsVal.value) * 100))
+}
+
+// ── Exportar PDF ──────────────────────────────────────────────────────────────
+function exportarPDF() {
+  window.print()
+}
 
 // ── Gráfico SVG acumulado ─────────────────────────────────────────────────────
 const GW = 480   // viewBox width
@@ -381,3 +448,78 @@ const gridLinhas = computed(() => {
   })
 })
 </script>
+
+<style scoped>
+/* ── Animação das barras ── */
+@keyframes barGrow {
+  from { transform: scaleY(0); transform-origin: bottom; }
+  to   { transform: scaleY(1); transform-origin: bottom; }
+}
+.bar-item {
+  animation: barGrow 0.5s ease-out both;
+  transform-origin: bottom;
+}
+
+/* ── Print ── */
+.print-only { display: none; }
+
+@media print {
+  /* Elementos a ocultar no PDF */
+  .no-print { display: none !important; }
+
+  /* Cabeçalho visível apenas no PDF */
+  .print-only { display: block !important; }
+
+  /* Reset para tema claro */
+  .painel-resultados,
+  .painel-resultados * {
+    background: white !important;
+    color: #111 !important;
+    border-color: #e5e7eb !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Preservar verde nos valores positivos */
+  .text-primary,
+  [class*="text-primary"] {
+    color: #5a9e1a !important;
+  }
+
+  /* Preservar cinza nos valores negativos */
+  .text-gray-300,
+  .text-gray-500,
+  .text-gray-400 {
+    color: #555 !important;
+  }
+
+  /* Preservar gradiente das barras */
+  .bar-item {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Cabeçalho do PDF */
+  .print-header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #5a9e1a !important;
+  }
+  .print-brand {
+    font-size: 20px;
+    font-weight: 800;
+    color: #5a9e1a !important;
+    margin: 0;
+  }
+  .print-subtitle {
+    font-size: 12px;
+    color: #555 !important;
+    margin: 2px 0 0;
+  }
+
+  /* Evitar quebra de página dentro dos cards */
+  .no-print-break {
+    break-inside: avoid;
+  }
+}
+</style>

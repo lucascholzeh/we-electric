@@ -251,7 +251,7 @@
 
         <!-- Results -->
         <Transition name="resultados">
-          <div v-if="resultados" class="mb-8">
+          <div v-if="resultados" ref="resultadosRef" class="mb-8">
             <div class="w-12 h-1 bg-primary rounded-full mx-auto mb-6" />
             <h2 class="font-heading font-bold text-xl md:text-2xl text-off-white text-center mb-6">
               {{ resultados.economiaPositiva ? 'Sua economia estimada' : 'Resultado da simulação' }}
@@ -274,6 +274,7 @@
 </template>
 
 <script setup>
+import { nextTick, ref } from 'vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import SeletorModo from '@/components/calculadora/SeletorModo.vue'
 import BlocoVeiculo from '@/components/calculadora/BlocoVeiculo.vue'
@@ -281,6 +282,8 @@ import CampoEntrada from '@/components/calculadora/CampoEntrada.vue'
 import PainelResultados from '@/components/calculadora/PainelResultados.vue'
 import SeletorVeiculoCombustao from '@/components/calculadora/SeletorVeiculoCombustao.vue'
 import { useCalculadora } from '@/composables/useCalculadora.js'
+
+const resultadosRef = ref(null)
 
 const {
   modoVeiculo,
@@ -298,9 +301,24 @@ const {
   kmMensal,
   erros,
   resultados,
-  calcular,
+  calcular: calcularBase,
   limparResultados,
 } = useCalculadora()
+
+async function calcular() {
+  calcularBase()
+  if (resultados.value) {
+    await nextTick()
+    scrollToResultado(resultadosRef.value)
+  }
+}
+
+function scrollToResultado(el) {
+  if (!el) return
+  const navbarH = window.innerWidth >= 768 ? 96 : 80
+  const top = el.getBoundingClientRect().top + window.scrollY - navbarH - 16
+  window.scrollTo({ top, behavior: 'smooth' })
+}
 
 function aoMudarModo(novoModo) {
   modoVeiculo.value = novoModo

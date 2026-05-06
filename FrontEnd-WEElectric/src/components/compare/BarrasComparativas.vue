@@ -104,12 +104,18 @@ function linhasMetrica(metrica) {
       }
     }
 
+    // Escala relativa: o melhor valor fica em 100%, o pior em MIN_PCT.
+    // Evita que valores próximos pareçam muito discrepantes visualmente.
+    const MIN_PCT = 55
     let percentual
-    if (menorMelhor) {
-      // Inverte: menor valor → barra mais cheia
-      percentual = max === min ? 100 : (1 - (v.valor - min) / (max - min)) * 90 + 10
+    if (max === min) {
+      percentual = 100
+    } else if (menorMelhor) {
+      // Menor valor → barra mais cheia (100%), maior → MIN_PCT
+      percentual = MIN_PCT + ((max - v.valor) / (max - min)) * (100 - MIN_PCT)
     } else {
-      percentual = max === 0 ? 0 : (v.valor / max) * 100
+      // Maior valor → 100%, menor → MIN_PCT
+      percentual = MIN_PCT + ((v.valor - min) / (max - min)) * (100 - MIN_PCT)
     }
 
     return {

@@ -89,7 +89,7 @@
             ref="modeloInputRef"
             type="text"
             v-model="modeloBusca"
-            :placeholder="`Ex: Golf, Gol, Polo...`"
+            :placeholder="placeholderModelo"
             autocomplete="off"
             class="w-full px-4 py-3 rounded-lg bg-surface2 border font-body text-sm text-off-white
                    placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1
@@ -355,6 +355,41 @@ function limparModelo() {
   erroSelecao.value = ''
   clearTimeout(debounceTimer)
 }
+
+// Placeholder dinâmico por marca
+const EXEMPLOS_POR_MARCA = {
+  'Audi':          'Ex: A3, Q3, Q5...',
+  'Bmw':           'Ex: 320i, X1, X3...',
+  'CAOA Chery':    'Ex: Tiggo 5x, Tiggo 7, Arrizo...',
+  'Chevrolet':     'Ex: Onix, Tracker, Cruze...',
+  'Citroen':       'Ex: C3, C4 Cactus, Aircross...',
+  'Citroën':       'Ex: C3, C4 Cactus, Aircross...',
+  'Fiat':          'Ex: Pulse, Argo, Cronos...',
+  'Ford':          'Ex: Ranger, Territory, Bronco...',
+  'Foton':         'Ex: Tunland, View C2...',
+  'Gwm':           'Ex: Haval H6, Ora 03, Poer...',
+  'Honda':         'Ex: City, Civic, HR-V...',
+  'Hyundai':       'Ex: HB20, Creta, Tucson...',
+  'Jac':           'Ex: T40, T50, T60...',
+  'Jaguar':        'Ex: F-Pace, XE, XF...',
+  'Jeep':          'Ex: Renegade, Compass, Commander...',
+  'Kia':           'Ex: Stonic, Sportage, Carnival...',
+  'Land Rover':    'Ex: Defender, Discovery, Range Rover...',
+  'Mercedes-Benz': 'Ex: C 200, GLA, CLA...',
+  'Mitsubishi':    'Ex: Outlander, Eclipse Cross, L200...',
+  'Nissan':        'Ex: Kicks, Frontier, Sentra...',
+  'Peugeot':       'Ex: 208, 2008, 3008...',
+  'Ram':           'Ex: 1500, 2500, 700...',
+  'Renault':       'Ex: Kwid, Duster, Sandero...',
+  'Ssangyong':     'Ex: Actyon, Korando, Rexton...',
+  'Toyota':        'Ex: Corolla, Hilux, Yaris...',
+  'Troller':       'Ex: T4...',
+  'Volkswagen':    'Ex: Polo, Virtus, Taos...',
+  'Volvo':         'Ex: XC40, XC60, XC90...',
+}
+const placeholderModelo = computed(() => {
+  return EXEMPLOS_POR_MARCA[marcaSelecionada.value] ?? 'Ex: digite o modelo...'
+})
 
 // Sync externo
 watch(() => props.modelValue, (v) => {

@@ -12,10 +12,10 @@
           Recomendação personalizada
         </span>
         <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-6xl text-off-white mb-3 leading-tight">
-          Seu Match Ideal
+          Encontre o veículo ideal
         </h1>
         <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
-          Responda algumas perguntas sobre seu perfil e descubra quais veículos elétricos e híbridos combinam com você.
+          Responda algumas perguntas e descubra os veículos mais compatíveis com o perfil desejado.
         </p>
       </header>
 
@@ -188,7 +188,7 @@
 
         <!-- Results -->
         <Transition name="fade-up">
-          <div v-if="resultados && resultados.length" class="space-y-6">
+          <div v-if="resultados && resultados.length" ref="resultadosRef" class="space-y-6">
             <div class="w-12 h-0.5 bg-surface3 mx-auto" />
 
             <header class="text-center space-y-2">
@@ -214,11 +214,33 @@
               />
             </div>
 
+            <!-- Botão exportar PDF -->
+            <div class="text-center no-print">
+              <button
+                @click="exportarPDF"
+                class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6
+                       rounded-xl border border-surface3 bg-surface text-gray-300
+                       font-body text-sm hover:border-primary/50 hover:text-primary
+                       transition-colors duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3M3 7V4a1 1 0 011-1h4l2 3h8a1 1 0 011 1v3" />
+                </svg>
+                Exportar PDF
+              </button>
+            </div>
+
             <!-- Disclaimer -->
-            <p class="font-body text-xs text-gray-600 text-center max-w-2xl mx-auto mt-6">
+            <p class="font-body text-xs text-gray-600 text-center max-w-2xl mx-auto mt-2 no-print">
               Os resultados são baseados nas suas respostas e dados estimados dos veículos.
               Valores de consumo, autonomia e preço podem variar conforme condições reais de uso.
             </p>
+
+            <!-- Cabeçalho visível apenas no print -->
+            <div class="print-only print-header">
+              <p class="print-brand">WE Electric</p>
+              <p class="print-subtitle">Resultado de Match — Veículos Compatíveis</p>
+            </div>
           </div>
         </Transition>
       </div>
@@ -227,11 +249,13 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import { useMatch } from '@/composables/useMatch.js'
 import { custoPor100Km } from '@/utils/custos.js'
 import MatchVeiculoCard from '@/components/match/MatchVeiculoCard.vue'
+
+const resultadosRef = ref(null)
 
 const {
   form,
@@ -239,9 +263,24 @@ const {
   resultados,
   carregando,
   erro,
-  calcularMatch,
+  calcularMatch: calcularMatchBase,
   tentarCarregarPerfil,
 } = useMatch()
+
+async function calcularMatch() {
+  await calcularMatchBase()
+  if (resultados.value?.length) {
+    await nextTick()
+    scrollToResultado(resultadosRef.value)
+  }
+}
+
+function scrollToResultado(el) {
+  if (!el) return
+  const navbarH = window.innerWidth >= 768 ? 96 : 80
+  const top = el.getBoundingClientRect().top + window.scrollY - navbarH - 16
+  window.scrollTo({ top, behavior: 'smooth' })
+}
 
 // Normaliza as barras de eficiência entre os 3 cards usando o pior valor + folga.
 const maxValoresEficiencia = computed(() => {
@@ -284,6 +323,10 @@ onMounted(() => {
   tentarCarregarPerfil()
 })
 
+function exportarPDF() {
+  window.print()
+}
+
 function selectCls(hasError) {
   return [
     'w-full px-4 py-3 pr-10 rounded-lg bg-surface2 border text-off-white',
@@ -319,5 +362,47 @@ function inputCls(hasError) {
 .fade-up-leave-to {
   opacity: 0;
   transform: translateY(-10px);
+}
+
+/* ── Print ── */
+.print-only { display: none; }
+
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+
+  /* Ocultar formulário e navbar no PDF */
+  form,
+  nav,
+  header > span { display: none !important; }
+
+  /* Tema claro */
+  * {
+    background: white !important;
+    color: #111 !important;
+    border-color: #e5e7eb !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .text-primary,
+  [class*="text-primary"] { color: #5a9e1a !important; }
+
+  .print-header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #5a9e1a !important;
+  }
+  .print-brand {
+    font-size: 20px;
+    font-weight: 800;
+    color: #5a9e1a !important;
+    margin: 0;
+  }
+  .print-subtitle {
+    font-size: 12px;
+    color: #555 !important;
+    margin: 2px 0 0;
+  }
 }
 </style>

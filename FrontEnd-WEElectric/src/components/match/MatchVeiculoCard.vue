@@ -6,25 +6,28 @@
   >
     <!-- Faixa de ranking -->
     <div
-      class="relative flex items-center justify-between px-5 md:px-7 py-3 border-b border-surface3"
+      class="relative flex items-center justify-between px-5 md:px-7 py-4 border-b"
+      :class="ranking === 1 ? 'bg-primary/10 border-primary/30' : 'border-surface3'"
     >
       <div class="flex items-center gap-3">
         <span
-          class="inline-flex items-center justify-center w-9 h-9 rounded-lg
-                 font-heading font-bold text-base
-                 bg-surface2 border"
+          class="inline-flex items-center justify-center w-11 h-11 rounded-xl
+                 font-heading font-extrabold text-xl shadow-sm"
           :class="ranking === 1
-            ? 'border-primary/50 text-primary'
-            : 'border-surface3 text-gray-300'"
+            ? 'bg-primary text-dark'
+            : ranking === 2
+              ? 'bg-surface2 border border-surface3 text-gray-200'
+              : 'bg-surface2 border border-surface3 text-gray-400'"
           :title="medalha.titulo"
         >
           {{ ranking }}
         </span>
         <div class="leading-tight">
-          <p class="font-body text-[10px] uppercase tracking-widest text-gray-500">
-            Posição
+          <p class="font-body text-[10px] uppercase tracking-widest"
+             :class="ranking === 1 ? 'text-primary/70' : 'text-gray-500'">
+            {{ ranking === 1 ? 'Melhor match' : 'Posição' }}
           </p>
-          <p class="font-heading font-bold text-sm text-off-white">
+          <p class="font-heading font-bold text-base text-off-white">
             {{ medalha.titulo }}
           </p>
         </div>
@@ -103,11 +106,11 @@
         </div>
 
         <!-- Justificativa -->
-        <div class="pl-3 border-l-2 border-primary/60">
-          <p class="font-body text-[10px] uppercase tracking-wider text-gray-500 mb-1">
+        <div class="pl-4 border-l-[3px] border-primary bg-primary/5 rounded-r-xl py-3 pr-3">
+          <p class="font-body text-[10px] uppercase tracking-wider text-primary/80 mb-1.5">
             Por que este modelo
           </p>
-          <p class="font-body text-xs md:text-sm text-gray-300 leading-relaxed">
+          <p class="font-body text-sm md:text-base text-gray-200 leading-relaxed font-medium">
             {{ score.justificativa }}
           </p>
         </div>

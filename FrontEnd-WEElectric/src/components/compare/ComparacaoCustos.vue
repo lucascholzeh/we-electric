@@ -27,22 +27,43 @@
         </p>
       </div>
 
-      <div
-        v-if="modeloMaisEconomico"
-        class="inline-flex self-start items-center gap-2 px-3 py-2 rounded-lg
-               bg-primary/10 border border-primary/30"
-      >
-        <span class="font-body text-[10px] uppercase tracking-wider text-primary font-bold">
-          Mais econômico
-        </span>
-        <span class="font-body text-xs md:text-sm text-gray-300">
-          <strong class="text-off-white">
-            {{ modeloMaisEconomico.marca }} {{ modeloMaisEconomico.modelo }}
-          </strong>
-          —
-          <span class="text-off-white">{{ formatarMoeda(modeloMaisEconomico._custo) }}</span>
-          a cada 100 km
-        </span>
+      <div class="flex flex-wrap gap-3">
+        <div
+          v-if="modeloMaisEconomico"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg
+                 bg-primary/10 border border-primary/30"
+        >
+          <span class="font-body text-[10px] uppercase tracking-wider text-primary font-bold">
+            Mais econômico
+          </span>
+          <span class="font-body text-xs md:text-sm text-gray-300">
+            <strong class="text-off-white">
+              {{ modeloMaisEconomico.marca }} {{ modeloMaisEconomico.modelo }}
+            </strong>
+            —
+            <span class="text-off-white">{{ formatarMoeda(modeloMaisEconomico._custo) }}</span>
+            a cada 100 km
+          </span>
+        </div>
+
+        <div
+          v-if="modeloMelhorOpcao"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg
+                 bg-primary text-dark"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          <span class="font-body text-[10px] uppercase tracking-wider font-bold">
+            Melhor opção
+          </span>
+          <span class="font-heading font-bold text-xs">
+            {{ modeloMelhorOpcao.marca }} {{ modeloMelhorOpcao.modelo }}
+          </span>
+          <span class="font-body text-[10px] opacity-80">
+            ({{ modeloMelhorOpcao._vitorias }} categoria{{ modeloMelhorOpcao._vitorias !== 1 ? 's' : '' }})
+          </span>
+        </div>
       </div>
     </header>
 
@@ -245,5 +266,42 @@ const modeloMaisEconomico = computed(() => {
     .filter((c) => c != null)
   if (!candidatos.length) return null
   return candidatos.reduce((a, b) => (a._custo <= b._custo ? a : b))
+})
+
+// Conta vitórias por categoria para cada modelo e elege o que venceu mais
+const modeloMelhorOpcao = computed(() => {
+  if (props.modelos.length < 2) return null
+
+  // Marca métricas de custo com menorMelhor:true explicitamente
+  const custoMetricas = [
+    ...metricasCusto100.value.map((m) => ({ ...m, menorMelhor: true })),
+    ...metricasCustoMensal.value.map((m) => ({ ...m, menorMelhor: true })),
+  ]
+  const todasMetricas = [...custoMetricas, ...metricasPerformance.value]
+
+  const contagem = props.modelos.map(() => 0)
+
+  for (const metrica of todasMetricas) {
+    const menorMelhor = metrica.menorMelhor === true
+    const validos = metrica.valores
+      .map((v, i) => ({ i, valor: v?.valor }))
+      .filter((v) => v.valor != null)
+    if (validos.length < 2) continue
+
+    const melhorValor = menorMelhor
+      ? Math.min(...validos.map((v) => v.valor))
+      : Math.max(...validos.map((v) => v.valor))
+
+    for (const { i, valor } of validos) {
+      if (valor === melhorValor) contagem[i]++
+    }
+  }
+
+  const maxVitorias = Math.max(...contagem)
+  if (maxVitorias === 0) return null
+
+  // Desempate: prefere o índice com mais vitórias
+  const idx = contagem.indexOf(maxVitorias)
+  return { ...props.modelos[idx], _vitorias: maxVitorias }
 })
 </script>

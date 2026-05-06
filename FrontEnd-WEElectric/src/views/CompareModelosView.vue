@@ -94,6 +94,21 @@
           >
             Recomeçar
           </button>
+
+          <button
+            v-if="store.comparacaoAtiva"
+            type="button"
+            class="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-lg
+                   border border-surface3 bg-surface text-gray-300
+                   font-body text-sm hover:border-primary/50 hover:text-primary
+                   transition-colors duration-200 no-print"
+            @click="exportarPDF"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3M3 7V4a1 1 0 011-1h4l2 3h8a1 1 0 011 1v3" />
+            </svg>
+            Exportar PDF
+          </button>
         </div>
 
         <p
@@ -140,4 +155,27 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   mediaQuery?.removeEventListener('change', aoMudar)
 })
+
+function exportarPDF() {
+  window.print()
+}
 </script>
+
+<style scoped>
+.no-print { }
+
+@media print {
+  .no-print { display: none !important; }
+
+  * {
+    background: white !important;
+    color: #111 !important;
+    border-color: #e5e7eb !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .text-primary,
+  [class*="text-primary"] { color: #5a9e1a !important; }
+}
+</style>
