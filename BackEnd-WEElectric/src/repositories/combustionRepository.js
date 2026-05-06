@@ -169,6 +169,29 @@ export async function listarModelosPorMarca(marca) {
   return rows
 }
 
+export async function buscarModelosPorMarcaETexto(marca, textoModelo) {
+  const { rows } = await query(
+    `SELECT
+       id,
+       CONCAT(marca, ' ', nome) AS nome,
+       marca,
+       'combustao'::text AS combustivel,
+       consumo,
+       consumo_cidade,
+       consumo_estrada,
+       classificacao_inmetro,
+       autodata_id,
+       ano
+     FROM combustion_vehicles
+     WHERE lower(marca) = lower($1)
+       AND ($2 = '' OR lower(nome) LIKE lower('%' || $2 || '%'))
+     ORDER BY nome, ano DESC
+     LIMIT 20`,
+    [marca, textoModelo || '']
+  )
+  return rows
+}
+
 export async function buscarPorAutodataId(autodataId) {
   const { rows } = await query(
     `SELECT

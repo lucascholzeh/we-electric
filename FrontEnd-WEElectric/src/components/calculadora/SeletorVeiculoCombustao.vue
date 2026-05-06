@@ -1,105 +1,191 @@
 <template>
-  <div class="relative">
-    <label class="block font-body text-sm text-gray-300 mb-1.5">Buscar veículo</label>
+  <div class="flex flex-col gap-4">
 
+    <!-- ── 1. Select digitável de marca ── -->
     <div class="relative">
-      <input
-        ref="inputRef"
-        type="text"
-        v-model="busca"
-        placeholder="Ex: Volkswagen Golf, Toyota Corolla..."
-        autocomplete="off"
-        class="w-full px-4 py-3 rounded-lg bg-surface2 border font-body text-sm text-off-white
-               placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1
-               focus:ring-primary/30 transition-colors duration-200 min-h-[44px] box-border pr-10"
-        :class="props.erro ? 'border-red-500/60' : 'border-surface3'"
-        @input="aoDigitar"
-        @keydown.down.prevent="moverFoco(1)"
-        @keydown.up.prevent="moverFoco(-1)"
-        @keydown.enter.prevent="confirmarFocado"
-        @keydown.escape="fechar"
-        @blur="aoPerderFoco"
-      />
+      <label class="block font-body text-sm text-gray-300 mb-1.5">Marca</label>
 
-      <span v-if="carregando" class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-        <svg class="w-4 h-4 text-primary animate-spin" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-        </svg>
-      </span>
-      <button
-        v-else-if="props.modelValue"
-        type="button"
-        class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300
-               transition-colors p-1 rounded flex items-center justify-center min-w-[32px] min-h-[32px]"
-        @mousedown.prevent="limpar"
-        aria-label="Limpar"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
+      <div class="relative">
+        <input
+          ref="marcaInputRef"
+          type="text"
+          v-model="marcaBusca"
+          placeholder="Ex: Volkswagen, Toyota, Fiat..."
+          autocomplete="off"
+          class="w-full px-4 py-3 rounded-lg bg-surface2 border font-body text-sm text-off-white
+                 placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1
+                 focus:ring-primary/30 transition-colors duration-200 min-h-[44px] box-border pr-10"
+          :class="props.erro && !marcaSelecionada ? 'border-red-500/60' : 'border-surface3'"
+          @input="onMarcaInput"
+          @focus="marcaAberta = true"
+          @keydown.down.prevent="moverFocoMarca(1)"
+          @keydown.up.prevent="moverFocoMarca(-1)"
+          @keydown.enter.prevent="confirmarMarca"
+          @keydown.escape="marcaAberta = false"
+          @blur="() => setTimeout(() => { marcaAberta = false }, 150)"
+        />
+
+        <span v-if="carregandoMarcas"
+              class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+          <svg class="w-4 h-4 text-primary animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+          </svg>
+        </span>
+        <button
+          v-else-if="marcaSelecionada"
+          type="button"
+          @mousedown.prevent="limparMarca"
+          class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300
+                 transition-colors p-1 rounded flex items-center justify-center min-w-[32px] min-h-[32px]"
+          aria-label="Limpar marca"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+        <span v-else class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </span>
+      </div>
+
+      <Transition name="dropdown">
+        <ul
+          v-if="marcaAberta && marcasFiltradas.length > 0"
+          class="absolute z-50 w-full mt-1 bg-surface2 border border-surface3 rounded-lg
+                 shadow-xl overflow-hidden max-h-56 overflow-y-auto"
+          role="listbox"
+        >
+          <li
+            v-for="(m, i) in marcasFiltradas"
+            :key="m"
+            role="option"
+            :aria-selected="i === indiceMarca"
+            class="px-4 py-2.5 cursor-pointer font-body text-sm transition-colors duration-100
+                   min-h-[44px] flex items-center border-b border-surface3/40 last:border-b-0"
+            :class="i === indiceMarca
+              ? 'bg-primary/10 text-primary'
+              : 'text-off-white hover:bg-surface3/60'"
+            @mousedown.prevent="selecionarMarca(m)"
+          >
+            {{ m }}
+          </li>
+        </ul>
+      </Transition>
     </div>
 
-    <!-- Dropdown -->
-    <Transition name="dropdown">
-      <ul
-        v-if="aberto && (sugestoes.length > 0 || semResultados)"
-        class="absolute z-50 w-full mt-1 bg-surface2 border border-surface3 rounded-lg
-               shadow-xl overflow-hidden max-h-64 overflow-y-auto"
-        role="listbox"
-      >
-        <li
-          v-if="semResultados"
-          class="px-4 py-3 font-body text-sm text-gray-500 text-center"
-        >
-          Nenhum veículo encontrado
-        </li>
+    <!-- ── 2. Campo de modelo (aparece após selecionar marca) ── -->
+    <Transition name="slide-down">
+      <div v-if="marcaSelecionada" class="relative">
+        <label class="block font-body text-sm text-gray-300 mb-1.5">
+          Modelo
+          <span class="text-gray-500 font-normal normal-case text-xs ml-1">— digite para buscar</span>
+        </label>
 
-        <li
-          v-for="(v, i) in sugestoes"
-          :key="v.id ?? i"
-          role="option"
-          :aria-selected="i === indiceFocado"
-          class="flex flex-col px-4 py-3 cursor-pointer transition-colors duration-100
-                 border-b border-surface3/40 last:border-b-0 min-h-[44px] justify-center"
-          :class="i === indiceFocado
-            ? 'bg-primary/10 text-primary'
-            : 'text-off-white hover:bg-surface3/60'"
-          @mousedown.prevent="selecionar(v)"
-        >
-          <span class="font-body text-sm font-medium leading-snug">{{ v.nome }}</span>
-          <span class="font-body text-xs text-gray-400 mt-0.5">
-            <template v-if="v.ano">{{ v.ano }} · </template>
-            <template v-if="v.consumo_cidade && v.consumo_estrada">
-              {{ v.consumo_cidade }} km/L cidade · {{ v.consumo_estrada }} km/L estrada
-            </template>
-            <template v-else-if="v.consumo">
-              {{ v.consumo }} km/L (médio)
-            </template>
+        <div class="relative">
+          <input
+            ref="modeloInputRef"
+            type="text"
+            v-model="modeloBusca"
+            :placeholder="`Ex: Golf, Gol, Polo...`"
+            autocomplete="off"
+            class="w-full px-4 py-3 rounded-lg bg-surface2 border font-body text-sm text-off-white
+                   placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1
+                   focus:ring-primary/30 transition-colors duration-200 min-h-[44px] box-border pr-10"
+            :class="props.erro && marcaSelecionada && !modeloSelecionado ? 'border-red-500/60' : 'border-surface3'"
+            @input="onModeloInput"
+            @focus="modeloAberto = modelosFiltrados.length > 0"
+            @keydown.down.prevent="moverFocoModelo(1)"
+            @keydown.up.prevent="moverFocoModelo(-1)"
+            @keydown.enter.prevent="confirmarModelo"
+            @keydown.escape="modeloAberto = false"
+            @blur="() => setTimeout(() => { modeloAberto = false }, 150)"
+          />
+
+          <span v-if="carregandoModelos"
+                class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+            <svg class="w-4 h-4 text-primary animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+            </svg>
           </span>
-        </li>
-      </ul>
+          <button
+            v-else-if="modeloSelecionado"
+            type="button"
+            @mousedown.prevent="limparModelo"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300
+                   transition-colors p-1 rounded flex items-center justify-center min-w-[32px] min-h-[32px]"
+            aria-label="Limpar modelo"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dropdown modelos -->
+        <Transition name="dropdown">
+          <ul
+            v-if="modeloAberto && modelosFiltrados.length > 0"
+            class="absolute z-50 w-full mt-1 bg-surface2 border border-surface3 rounded-lg
+                   shadow-xl overflow-hidden max-h-64 overflow-y-auto"
+            role="listbox"
+          >
+            <li
+              v-for="(m, i) in modelosFiltrados"
+              :key="m.id ?? i"
+              role="option"
+              :aria-selected="i === indiceModelo"
+              class="flex flex-col px-4 py-3 cursor-pointer font-body text-sm transition-colors duration-100
+                     border-b border-surface3/40 last:border-b-0 min-h-[44px] justify-center"
+              :class="i === indiceModelo
+                ? 'bg-primary/10 text-primary'
+                : 'text-off-white hover:bg-surface3/60'"
+              @mousedown.prevent="selecionarModelo(m)"
+            >
+              <span class="font-medium leading-snug">{{ nomeModelo(m) }}</span>
+              <span class="text-xs text-gray-400 mt-0.5">
+                <template v-if="m.ano">{{ m.ano }}</template>
+                <template v-if="m.ano && (m.combustivel_tipo || m.consumo_cidade)"> · </template>
+                <template v-if="m.combustivel_tipo">{{ m.combustivel_tipo }}</template>
+                <template v-else-if="m.consumo_cidade">{{ m.consumo_cidade }} km/L</template>
+              </span>
+            </li>
+          </ul>
+          <div
+            v-else-if="modeloAberto && !carregandoModelos && modeloBusca.length >= 2 && modelosFiltrados.length === 0"
+            class="absolute z-50 w-full mt-1 bg-surface2 border border-surface3 rounded-lg
+                   shadow-xl px-4 py-3 font-body text-sm text-gray-500 text-center"
+          >
+            Nenhum modelo encontrado para "{{ modeloBusca }}"
+          </div>
+        </Transition>
+
+        <!-- Estado de confirmação -->
+        <div v-if="confirmando" class="mt-2 flex items-center gap-2">
+          <svg class="w-4 h-4 text-primary animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+          </svg>
+          <span class="font-body text-xs text-gray-400">Buscando dados de consumo na AutoData...</span>
+        </div>
+        <p v-if="erroSelecao" class="font-body text-xs text-red-400 mt-1">{{ erroSelecao }}</p>
+      </div>
     </Transition>
 
-    <!-- Confirmação selecionada -->
-    <div
-      v-if="props.modelValue && !aberto"
-      class="mt-2 flex items-center gap-2 text-xs font-body text-primary"
-    >
-      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-      </svg>
-      <span>{{ props.modelValue.nome }}</span>
-    </div>
-
-    <p v-if="props.erro" class="font-body text-xs text-red-400 mt-1">{{ props.erro }}</p>
+    <p v-if="props.erro" class="font-body text-xs text-red-400">{{ props.erro }}</p>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
-import { buscarCombustao } from '@/services/veiculosService.js'
+import { ref, computed, watch, nextTick } from 'vue'
+import {
+  listarMarcasCombustao,
+  buscarModelosCombustao,
+  selecionarVeiculoCombustao,
+} from '@/services/veiculosService.js'
 
 const props = defineProps({
   modelValue: { type: Object, default: null },
@@ -107,79 +193,176 @@ const props = defineProps({
 })
 const emit = defineEmits(['update:modelValue', 'limpar'])
 
-const busca = ref('')
-const sugestoes = ref([])
-const carregando = ref(false)
-const aberto = ref(false)
-const indiceFocado = ref(-1)
-const inputRef = ref(null)
+// ── Marcas ────────────────────────────────────────────────────────────────────
+const todasMarcas = ref([])
+const carregandoMarcas = ref(false)
+const marcaBusca = ref('')
+const marcaSelecionada = ref('')
+const marcaAberta = ref(false)
+const indiceMarca = ref(-1)
+const marcaInputRef = ref(null)
+
+// Carrega marcas uma única vez ao montar
+carregandoMarcas.value = true
+listarMarcasCombustao()
+  .then((m) => { todasMarcas.value = m })
+  .catch(() => {})
+  .finally(() => { carregandoMarcas.value = false })
+
+const marcasFiltradas = computed(() => {
+  const q = marcaBusca.value.toLowerCase().trim()
+  if (!q) return todasMarcas.value
+  return todasMarcas.value.filter((m) => m.toLowerCase().includes(q))
+})
+
+function onMarcaInput() {
+  marcaSelecionada.value = ''
+  marcaAberta.value = true
+  indiceMarca.value = -1
+  // Limpar seleção anterior de modelo ao trocar a marca
+  limparModelo()
+  emit('update:modelValue', null)
+}
+
+function moverFocoMarca(delta) {
+  if (!marcasFiltradas.value.length) return
+  indiceMarca.value = Math.max(-1, Math.min(marcasFiltradas.value.length - 1, indiceMarca.value + delta))
+}
+
+function confirmarMarca() {
+  const alvo = marcasFiltradas.value[indiceMarca.value]
+  if (alvo) selecionarMarca(alvo)
+}
+
+async function selecionarMarca(marca) {
+  marcaSelecionada.value = marca
+  marcaBusca.value = marca
+  marcaAberta.value = false
+  indiceMarca.value = -1
+  await nextTick()
+  modeloInputRef.value?.focus()
+}
+
+function limparMarca() {
+  marcaSelecionada.value = ''
+  marcaBusca.value = ''
+  marcaAberta.value = false
+  limparModelo()
+  emit('update:modelValue', null)
+  emit('limpar')
+  marcaInputRef.value?.focus()
+}
+
+// ── Modelos ───────────────────────────────────────────────────────────────────
+const modelosFiltrados = ref([])
+const carregandoModelos = ref(false)
+const modeloBusca = ref('')
+const modeloSelecionado = ref(null)
+const modeloAberto = ref(false)
+const indiceModelo = ref(-1)
+const modeloInputRef = ref(null)
+const confirmando = ref(false)
+const erroSelecao = ref('')
 
 let debounceTimer = null
 
-const semResultados = computed(
-  () => !carregando.value && busca.value.length >= 2 && sugestoes.value.length === 0
-)
+function nomeModelo(m) {
+  // Vindo do banco: 'nome' = "Marca Modelo Versao", exibir só modelo/versao
+  if (m.modelo) return [m.modelo, m.versao].filter(Boolean).join(' ').trim()
+  // Vindo do banco sem campo modelo: 'nome' inclui a marca, remove ela
+  const n = String(m.nome || '')
+  const semMarca = n.startsWith(marcaSelecionada.value)
+    ? n.slice(marcaSelecionada.value.length).trim()
+    : n
+  return semMarca || '—'
+}
 
-function aoDigitar() {
-  aberto.value = true
-  indiceFocado.value = -1
+function onModeloInput() {
+  modeloSelecionado.value = null
+  modeloAberto.value = false
+  indiceModelo.value = -1
+  erroSelecao.value = ''
   emit('update:modelValue', null)
 
   clearTimeout(debounceTimer)
-  if (busca.value.length < 2) {
-    sugestoes.value = []
+  if (modeloBusca.value.length < 2) {
+    modelosFiltrados.value = []
     return
   }
+
   debounceTimer = setTimeout(async () => {
-    carregando.value = true
+    carregandoModelos.value = true
     try {
-      sugestoes.value = await buscarCombustao(busca.value)
+      const { modelos } = await buscarModelosCombustao(marcaSelecionada.value, modeloBusca.value)
+      modelosFiltrados.value = modelos
+      modeloAberto.value = modelos.length > 0
+      indiceModelo.value = -1
     } catch {
-      sugestoes.value = []
+      modelosFiltrados.value = []
     } finally {
-      carregando.value = false
+      carregandoModelos.value = false
     }
   }, 400)
 }
 
-function moverFoco(delta) {
-  if (!aberto.value || !sugestoes.value.length) return
-  indiceFocado.value = Math.max(-1, Math.min(sugestoes.value.length - 1, indiceFocado.value + delta))
+function moverFocoModelo(delta) {
+  if (!modelosFiltrados.value.length) return
+  indiceModelo.value = Math.max(-1, Math.min(modelosFiltrados.value.length - 1, indiceModelo.value + delta))
 }
 
-function confirmarFocado() {
-  if (indiceFocado.value >= 0 && sugestoes.value[indiceFocado.value]) {
-    selecionar(sugestoes.value[indiceFocado.value])
+function confirmarModelo() {
+  const alvo = modelosFiltrados.value[indiceModelo.value]
+  if (alvo) selecionarModelo(alvo)
+}
+
+async function selecionarModelo(item) {
+  modeloAberto.value = false
+  indiceModelo.value = -1
+  erroSelecao.value = ''
+
+  // Item vindo do banco já tem consumo — emitir direto
+  if (item.consumo != null && !item.modelo) {
+    modeloSelecionado.value = item
+    modeloBusca.value = nomeModelo(item)
+    emit('update:modelValue', item)
+    return
+  }
+
+  // Item vindo da AutoData (tem .modelo) ou do banco sem consumo — confirmar via API
+  const autodataId = item.autodata_id ?? String(item.id)
+  modeloBusca.value = nomeModelo(item)
+  confirmando.value = true
+  try {
+    const completo = await selecionarVeiculoCombustao(autodataId)
+    if (!completo) throw new Error('Sem dados')
+    modeloSelecionado.value = completo
+    modeloBusca.value = nomeModelo(completo) || completo.nome || modeloBusca.value
+    emit('update:modelValue', completo)
+  } catch {
+    erroSelecao.value = 'Não foi possível obter dados de consumo para este veículo.'
+    modeloSelecionado.value = null
+    modeloBusca.value = ''
+  } finally {
+    confirmando.value = false
   }
 }
 
-function selecionar(veiculo) {
-  busca.value = veiculo.nome
-  aberto.value = false
-  indiceFocado.value = -1
-  emit('update:modelValue', veiculo)
+function limparModelo() {
+  modeloSelecionado.value = null
+  modeloBusca.value = ''
+  modelosFiltrados.value = []
+  modeloAberto.value = false
+  erroSelecao.value = ''
+  clearTimeout(debounceTimer)
 }
 
-function fechar() {
-  aberto.value = false
-  indiceFocado.value = -1
-}
-
-function aoPerderFoco() {
-  setTimeout(fechar, 150)
-}
-
-function limpar() {
-  busca.value = ''
-  sugestoes.value = []
-  aberto.value = false
-  emit('update:modelValue', null)
-  emit('limpar')
-  inputRef.value?.focus()
-}
-
+// Sync externo
 watch(() => props.modelValue, (v) => {
-  if (!v) busca.value = ''
+  if (!v) {
+    marcaSelecionada.value = ''
+    marcaBusca.value = ''
+    limparModelo()
+  }
 })
 </script>
 
@@ -192,5 +375,14 @@ watch(() => props.modelValue, (v) => {
 .dropdown-leave-to {
   opacity: 0;
   transform: translateY(-4px);
+}
+.slide-down-enter-active,
+.slide-down-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.slide-down-enter-from,
+.slide-down-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 </style>

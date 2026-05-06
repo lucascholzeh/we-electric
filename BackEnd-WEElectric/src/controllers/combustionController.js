@@ -32,10 +32,14 @@ export async function listarMarcas(req, res, next) {
 export async function listarModelos(req, res, next) {
   try {
     const marca = String(req.query.marca || '').trim()
+    const modelo = String(req.query.modelo || '').trim()
     if (!marca) {
       return res.status(400).json({ success: false, error: 'Informe a marca.' })
     }
-    const result = await combustionService.listarModelosPorMarca(marca)
+    if (!modelo || modelo.length < 2) {
+      return res.status(400).json({ success: false, error: 'Digite ao menos 2 caracteres do modelo.' })
+    }
+    const result = await combustionService.buscarModelosPorMarca(marca, modelo)
     res.status(200).json({ success: true, data: result.modelos, fonte: result.fonte })
   } catch (err) {
     if (err.status) {

@@ -18,41 +18,43 @@ export async function listarMarcas(filtro = '') {
 }
 
 /**
- * Lista modelos de uma marca: banco primeiro.
- * Se banco vazio, busca na AutoData (não salva ainda — só salva ao selecionar).
+ * Busca modelos de uma marca que correspondam ao texto digitado.
+ * Banco primeiro (filtra por marca + ILIKE no nome), complementa com AutoData.
+ * Não salva ainda — só salva ao confirmar seleção em selecionarVeiculo().
  */
-export async function listarModelosPorMarca(marca) {
-  const locais = await combustionRepo.listarModelosPorMarca(marca)
-  if (locais.length > 0) return { fonte: 'banco', modelos: locais }
+export async function buscarModelosPorMarca(marca, textoModelo) {
+  const locais = await combustionRepo.buscarModelosPorMarcaETexto(marca, textoModelo)
+  if (locais.length >= 5) return { fonte: 'banco', modelos: locais }
 
   try {
-    const remotos = await autodata.listarModelosPorMarca(marca)
-    return { fonte: 'autodata', modelos: remotos }
-  } catch (err) {
-    const error = new Error('Serviço AutoData indisponível.')
-    error.status = 503
-    throw error
+    const remotos = await autodata.buscarModelosPorMarca(marca, textoModelo)
+    // Mistura: locais primeiro (já têm consumo), depois os da API não duplicados
+    const idsLocais = new Set(locais.map((m) => m.autodata_id).filter(Boolean))
+    const novos = remotos.filter((r) => !idsLocais.has(String(r.id)))
+    return { fonte: remotos.length > 0 ? 'autodata' : 'banco', modelos: [...locais, ...novos] }
+  } catch {
+    return { fonte: 'banco', modelos: locais }
   }
 }
 
 /**
- * Seleciona um veículo pelo autodata_id:
- *  1. Verifica se já está no banco → retorna direto
- *  2. Busca consumo na AutoData → normaliza → salva no banco
+ * Confirma a seleção de um veículo pelo autodata_id:
+ *  1. Verifica se já está no banco → retorna direto (sem chamada externa)
+ *  2. Busca detalhe completo na AutoData (uma única chamada: veiculo + consumo)
+ *  3. Normaliza e salva com upsert
  */
 export async function selecionarVeiculo(autodataId) {
   const existente = await combustionRepo.buscarPorAutodataId(autodataId)
   if (existente) return existente
 
-  const catalogBody = await autodata.buscarItemCatalogo(autodataId)
-  if (!catalogBody) {
+  const { veiculo, consumo } = await autodata.buscarDetalheCompleto(autodataId)
+  if (!veiculo) {
     const err = new Error('Veículo não encontrado no catálogo AutoData.')
     err.status = 404
     throw err
   }
 
-  const consumo = await autodata.buscarConsumo(autodataId)
-  const registro = autodata.normalizarRegistro(catalogBody, consumo)
+  const registro = autodata.normalizarRegistro(veiculo, consumo)
   if (!registro) {
     const err = new Error('Dados de consumo indisponíveis para este veículo.')
     err.status = 422

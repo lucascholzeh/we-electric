@@ -34,9 +34,9 @@ export async function listarMarcasCombustao(q = '') {
   return data?.data ?? []
 }
 
-/** Lista modelos de uma marca. fonte: 'banco' | 'autodata' */
-export async function listarModelosCombustao(marca) {
-  const { data } = await api.get('/v1/combustion/modelos', { params: { marca } })
+/** Busca modelos de uma marca pelo texto digitado. fonte: 'banco' | 'autodata' */
+export async function buscarModelosCombustao(marca, modelo) {
+  const { data } = await api.get('/v1/combustion/modelos', { params: { marca, modelo } })
   return { modelos: data?.data ?? [], fonte: data?.fonte ?? 'banco' }
 }
 

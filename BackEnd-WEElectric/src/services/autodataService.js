@@ -7,9 +7,7 @@ const EXCLUDE_TERMS = ['elétrico', 'eletrico', 'híbrido', 'hibrido', 'plug', '
 
 function getHeaders() {
   if (!env.AUTODATA_PUBLIC_KEY || !env.AUTODATA_SECRET_KEY) {
-    throw new Error(
-      'AUTODATA_PUBLIC_KEY e AUTODATA_SECRET_KEY devem estar configurados no .env'
-    )
+    throw new Error('AUTODATA_PUBLIC_KEY e AUTODATA_SECRET_KEY devem estar configurados no .env')
   }
   return {
     'X-API-Key': env.AUTODATA_PUBLIC_KEY,
@@ -22,9 +20,7 @@ async function getJson(url, params = {}) {
   const fullUrl = search ? `${url}?${search}` : url
 
   let tentativa = 0
-  const maxTentativas = 3
-
-  while (tentativa < maxTentativas) {
+  while (tentativa < 3) {
     const res = await fetch(fullUrl, { headers: getHeaders() })
 
     if (res.status === 429) {
@@ -33,18 +29,12 @@ async function getJson(url, params = {}) {
       tentativa++
       continue
     }
-
-    if (!res.ok) {
-      throw new Error(`AutoData HTTP ${res.status}: ${url}`)
-    }
-
+    if (!res.ok) throw new Error(`AutoData HTTP ${res.status}: ${url}`)
     return res.json()
   }
-
   throw new Error(`AutoData: máximo de tentativas atingido para ${url}`)
 }
 
-// Normaliza string para comparação: remove acentos, lowercase, trim
 function normalizar(str) {
   return String(str || '')
     .normalize('NFD')
@@ -53,8 +43,6 @@ function normalizar(str) {
     .trim()
 }
 
-// Verifica se o query tem similaridade suficiente com o texto do veículo
-// Exige que pelo menos 60% das palavras do query estejam presentes no texto
 function temSimilaridade(texto, query) {
   const palavrasQuery = normalizar(query).split(/\s+/).filter(Boolean)
   if (!palavrasQuery.length) return false
@@ -78,19 +66,110 @@ async function listarPagina(combustivel, page, extraParams = {}) {
   return { items, totalPages }
 }
 
+// ── Cache de marcas em memória (TTL 1h) ───────────────────────────────────────
+let _marcasCache = null
+let _marcasCacheAt = 0
+const MARCAS_TTL_MS = 60 * 60 * 1000
+
+async function _carregarTodasMarcas() {
+  const agora = Date.now()
+  if (_marcasCache && agora - _marcasCacheAt < MARCAS_TTL_MS) {
+    return _marcasCache
+  }
+
+  const marcasSet = new Set()
+  // Busca só a primeira página de cada combustível — suficiente para coletar
+  // a maioria das marcas sem paginar todo o catálogo.
+  // Depois itera até 3 páginas para cobrir catálogos maiores.
+  for (const combustivel of COMBUSTIVEL_FILTERS) {
+    let pagina = 1
+    let totalPages = 1
+    do {
+      try {
+        const { items, totalPages: tp } = await listarPagina(combustivel, pagina)
+        totalPages = tp
+        for (const item of items) {
+          if (item.marca) marcasSet.add(item.marca)
+        }
+      } catch {
+        break
+      }
+      pagina++
+    } while (pagina <= Math.min(totalPages, 3))
+  }
+
+  _marcasCache = [...marcasSet].sort()
+  _marcasCacheAt = agora
+  return _marcasCache
+}
+
 /**
- * Busca veículos no catálogo AutoData filtrando por similaridade ao query.
- *
- * Estratégia em duas fases:
- *  1. Extrai a primeira palavra do query como provável marca e tenta filtrar
- *     `marca=...` diretamente — muito mais eficiente que paginar tudo.
- *  2. Fallback: pagina cada combustível até MAX_PAGINAS, filtrando por
- *     similaridade ao query.
- *
- * Lança Error com .status=503 se TODAS as chamadas à API falharem (não
- * apenas "não encontrou" — algo realmente quebrado).
+ * Lista marcas disponíveis no catálogo AutoData.
+ * Usa cache em memória (TTL 1h) para não bater na API a cada requisição.
+ * Filtro opcional por texto (case-insensitive, sem acento).
  */
-const MAX_PAGINAS_POR_COMBUSTIVEL = 4 // fallback raro — não exagerar
+export async function listarMarcas(filtro = '') {
+  const todas = await _carregarTodasMarcas()
+  if (!filtro) return todas
+  const f = normalizar(filtro)
+  return todas.filter((m) => normalizar(m).includes(f))
+}
+
+/**
+ * Busca modelos de uma marca pelo texto digitado pelo usuário.
+ * Filtra por marca= na API e depois por similaridade ao texto do modelo.
+ * Retorna itens com { id, marca, modelo, versao, ano, combustivel_tipo }
+ * prontos para exibição — ainda sem consumo (busca feita só ao confirmar seleção).
+ */
+export async function buscarModelosPorMarca(marca, textoModelo) {
+  const vistos = new Set()
+  const resultados = []
+
+  for (const combustivel of COMBUSTIVEL_FILTERS) {
+    if (resultados.length >= 30) break
+
+    let pagina = 1
+    let totalPages = 1
+    do {
+      try {
+        const { items, totalPages: tp } = await listarPagina(combustivel, pagina, { marca })
+        totalPages = tp
+        for (const item of items) {
+          if (resultados.length >= 30) break
+          if (!item.id || vistos.has(item.id)) continue
+          const combRaw = normalizar(item.combustivel_tipo || item.combustivel || '')
+          if (EXCLUDE_TERMS.some((t) => combRaw.includes(t))) continue
+          const textoVeiculo = `${item.modelo || ''} ${item.versao || ''}`
+          if (!temSimilaridade(textoVeiculo, textoModelo)) continue
+          vistos.add(item.id)
+          resultados.push({
+            id: item.id,
+            marca: item.marca || marca,
+            modelo: item.modelo || '',
+            versao: item.versao || '',
+            ano: item.ano ? Number(item.ano) : null,
+            combustivel_tipo: item.combustivel_tipo || item.combustivel || '',
+          })
+        }
+      } catch {
+        break
+      }
+      pagina++
+    } while (pagina <= totalPages && pagina <= 5 && resultados.length < 30)
+  }
+
+  resultados.sort((a, b) => {
+    const m = a.modelo.localeCompare(b.modelo)
+    if (m !== 0) return m
+    return (b.ano ?? 0) - (a.ano ?? 0)
+  })
+
+  return resultados
+}
+
+// ── buscarNoCatalogo (mantido para a rota /buscar existente) ──────────────────
+
+const MAX_PAGINAS_POR_COMBUSTIVEL = 4
 
 function aceitarItem(item, vistos, query) {
   const vid = item.id
@@ -104,11 +183,9 @@ function aceitarItem(item, vistos, query) {
 export async function buscarNoCatalogo(query) {
   const vistos = new Set()
   const candidatos = []
-
   let totalChamadas = 0
   let chamadasComErro = 0
 
-  // Fase 1: tentar `marca=<primeira-palavra>` por combustível.
   const primeiraPalavra = String(query).trim().split(/\s+/)[0] || ''
   if (primeiraPalavra.length >= 2) {
     for (const combustivel of COMBUSTIVEL_FILTERS) {
@@ -128,44 +205,31 @@ export async function buscarNoCatalogo(query) {
     }
   }
 
-  // Se já temos resultados suficientes, retorna.
-  if (candidatos.length > 0) {
-    return candidatos
-  }
+  if (candidatos.length > 0) return candidatos
 
-  // Fase 2: fallback paginando por combustível.
   for (const combustivel of COMBUSTIVEL_FILTERS) {
     if (candidatos.length >= 10) break
-
     let pagina = 1
     let totalPages = 1
     do {
       totalChamadas++
-      let items, paginas
       try {
-        ;({ items, totalPages: paginas } = await listarPagina(combustivel, pagina))
+        const { items, totalPages: paginas } = await listarPagina(combustivel, pagina)
         totalPages = paginas
+        for (const item of items) {
+          if (candidatos.length >= 10) break
+          if (!aceitarItem(item, vistos, query)) continue
+          vistos.add(item.id)
+          candidatos.push(item)
+        }
       } catch {
         chamadasComErro++
         break
       }
-
-      for (const item of items) {
-        if (candidatos.length >= 10) break
-        if (!aceitarItem(item, vistos, query)) continue
-        vistos.add(item.id)
-        candidatos.push(item)
-      }
-
       pagina++
-    } while (
-      pagina <= totalPages &&
-      pagina <= MAX_PAGINAS_POR_COMBUSTIVEL &&
-      candidatos.length < 10
-    )
+    } while (pagina <= totalPages && pagina <= MAX_PAGINAS_POR_COMBUSTIVEL && candidatos.length < 10)
   }
 
-  // Se TODAS as chamadas falharam, propaga erro de fato (não silencia).
   if (totalChamadas > 0 && chamadasComErro === totalChamadas) {
     const error = new Error('Falha ao consultar catálogo AutoData.')
     error.status = 503
@@ -176,109 +240,31 @@ export async function buscarNoCatalogo(query) {
 }
 
 /**
- * Lista marcas únicas disponíveis no catálogo AutoData para veículos a combustão.
- * Pagina todos os combustíveis e coleta as marcas distintas.
- * Filtro opcional por prefixo (case-insensitive).
+ * Busca o detalhe completo de um veículo pelo ID AutoData.
+ * O endpoint retorna { veiculo, consumo, emissoes } — buscamos tudo de uma vez.
  */
-export async function listarMarcas(filtro = '') {
-  const marcasSet = new Set()
-  const filtroNorm = normalizar(filtro)
-
-  for (const combustivel of COMBUSTIVEL_FILTERS) {
-    let pagina = 1
-    let totalPages = 1
-    do {
-      try {
-        const { items, totalPages: tp } = await listarPagina(combustivel, pagina)
-        totalPages = tp
-        for (const item of items) {
-          if (item.marca) {
-            if (!filtroNorm || normalizar(item.marca).includes(filtroNorm)) {
-              marcasSet.add(item.marca)
-            }
-          }
-        }
-      } catch {
-        break
-      }
-      pagina++
-    } while (pagina <= totalPages && pagina <= 5)
+export async function buscarDetalheCompleto(autodataId) {
+  try {
+    const body = await getJson(`${CATALOG_BASE}/catalog/vehicles/${autodataId}`)
+    const data = body?.data?.data ?? {}
+    return {
+      veiculo: data.veiculo ?? null,
+      consumo: data.consumo ?? null,
+    }
+  } catch {
+    return { veiculo: null, consumo: null }
   }
-
-  return [...marcasSet].sort()
 }
 
-/**
- * Lista modelos de uma marca específica no catálogo AutoData.
- * Retorna itens com id, modelo, versao, ano, combustivel_tipo para permitir
- * seleção antes de buscar consumo.
- */
-export async function listarModelosPorMarca(marca) {
-  const vistos = new Set()
-  const modelos = []
-
-  for (const combustivel of COMBUSTIVEL_FILTERS) {
-    let pagina = 1
-    let totalPages = 1
-    do {
-      try {
-        const { items, totalPages: tp } = await listarPagina(combustivel, pagina, { marca })
-        totalPages = tp
-        for (const item of items) {
-          if (!item.id || vistos.has(item.id)) continue
-          const combRaw = normalizar(item.combustivel_tipo || item.combustivel || '')
-          if (EXCLUDE_TERMS.some((t) => combRaw.includes(t))) continue
-          vistos.add(item.id)
-          modelos.push({
-            id: item.id,
-            marca: item.marca || marca,
-            modelo: item.modelo || '',
-            versao: item.versao || '',
-            ano: item.ano ? Number(item.ano) : null,
-            combustivel_tipo: item.combustivel_tipo || item.combustivel || '',
-          })
-        }
-      } catch {
-        break
-      }
-      pagina++
-    } while (pagina <= totalPages && pagina <= 10)
-  }
-
-  modelos.sort((a, b) => {
-    const m = a.modelo.localeCompare(b.modelo)
-    if (m !== 0) return m
-    return (b.ano ?? 0) - (a.ano ?? 0)
-  })
-
-  return modelos
-}
-
-/**
- * Busca um item do catálogo pelo ID AutoData.
- * Retorna o objeto veiculo (com marca, modelo, versao, ano) ou null.
- */
+// Mantidos para compatibilidade com buscarVeiculo (rota /buscar)
 export async function buscarItemCatalogo(autodataId) {
-  try {
-    const body = await getJson(`${CATALOG_BASE}/catalog/vehicles/${autodataId}`)
-    return body?.data?.data?.veiculo ?? body?.data?.data ?? null
-  } catch {
-    return null
-  }
+  const { veiculo } = await buscarDetalheCompleto(autodataId)
+  return veiculo
 }
 
-/**
- * Busca o detalhe (com consumo) de um veículo pelo ID AutoData.
- * O endpoint atual retorna `{ veiculo, consumo, emissoes }`.
- * Retorna null se não encontrar.
- */
 export async function buscarConsumo(autodataId) {
-  try {
-    const body = await getJson(`${CATALOG_BASE}/catalog/vehicles/${autodataId}`)
-    return body?.data?.data?.consumo ?? null
-  } catch {
-    return null
-  }
+  const { consumo } = await buscarDetalheCompleto(autodataId)
+  return consumo
 }
 
 /**
@@ -286,7 +272,6 @@ export async function buscarConsumo(autodataId) {
  * Retorna null se não houver dado mínimo de consumo.
  */
 export function normalizarRegistro(item, consumo) {
-  // Schema atual do endpoint /catalog/vehicles/:id → consumo
   const cidadeGas = consumo?.consumo_cidade_gasolina ?? null
   const estradaGas = consumo?.consumo_estrada_gasolina ?? null
   const cidadeEta = consumo?.consumo_cidade_etanol ?? null
@@ -297,7 +282,6 @@ export function normalizarRegistro(item, consumo) {
 
   if (!cidade && !estrada) return null
 
-  // Média ponderada 55% cidade / 45% estrada (padrão INMETRO)
   let medio
   if (cidade && estrada) {
     medio = Math.round((cidade * 0.55 + estrada * 0.45) * 100) / 100
@@ -305,7 +289,6 @@ export function normalizarRegistro(item, consumo) {
     medio = cidade || estrada
   }
 
-  // Inclui versão no nome para diferenciar variantes do mesmo modelo
   const nome = [item.modelo, item.versao].filter(Boolean).join(' ').trim()
 
   return {
