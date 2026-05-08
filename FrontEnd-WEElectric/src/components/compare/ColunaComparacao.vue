@@ -78,6 +78,30 @@
         <span v-else class="font-body text-xs text-gray-500">Sem imagem</span>
       </div>
 
+      <!-- Identidade resumida (nome + chips) -->
+      <div class="flex flex-col gap-1.5">
+        <h3 class="font-heading font-bold text-sm md:text-base text-off-white truncate">
+          {{ modeloDetalhe.marca }} {{ modeloDetalhe.modelo }}
+        </h3>
+        <div class="flex flex-wrap gap-1.5">
+          <span
+            v-if="modeloDetalhe.ano"
+            class="inline-flex items-center px-2 py-0.5 rounded-full
+                   bg-surface2 border border-surface3
+                   font-body text-[10px] text-gray-300"
+          >
+            {{ modeloDetalhe.ano }}
+          </span>
+          <span
+            class="inline-flex items-center px-2 py-0.5 rounded-full
+                   bg-primary/10 border border-primary/30
+                   font-body text-[10px] uppercase tracking-wider text-primary font-bold"
+          >
+            {{ combustivelLabel(modeloDetalhe) }}
+          </span>
+        </div>
+      </div>
+
       <!-- Aviso para combustão: dados limitados -->
       <p
         v-if="modeloDetalhe.combustivel === 'combustao'"
@@ -85,8 +109,6 @@
       >
         Dados de consumo via AutoData. Especificações completas não disponíveis para veículos a combustão.
       </p>
-
-      <EspecificacoesLista :modelo="modeloDetalhe" />
     </template>
   </article>
 </template>
@@ -96,8 +118,8 @@ import { ref } from 'vue'
 import FiltrosModelo from './FiltrosModelo.vue'
 import AutocompleteModelo from './AutocompleteModelo.vue'
 import AutocompleteVeiculo from '@/components/AutocompleteVeiculo.vue'
-import EspecificacoesLista from './EspecificacoesLista.vue'
 import { buscarCombustao } from '@/services/veiculosService.js'
+import { combustivelLabel } from '@/utils/custos.js'
 
 defineProps({
   indice: { type: Number, required: true },

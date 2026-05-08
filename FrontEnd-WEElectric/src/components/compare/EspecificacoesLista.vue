@@ -135,39 +135,23 @@ const ItemEspec = (itemProps) => {
     ? 'font-heading font-bold text-base text-off-white'
     : 'font-heading font-bold text-sm text-off-white'
 
-  if (itemProps.multilinha) {
+  if (itemProps.multilinha || itemProps.destaque) {
     return h(
       'li',
       { class: 'flex flex-col gap-0.5' },
       [
-        h(
-          'span',
-          { class: 'font-body text-[11px] text-gray-400' },
-          itemProps.label,
-        ),
-        h(
-          'span',
-          { class: 'font-body text-xs text-off-white break-words' },
-          itemProps.valor,
-        ),
+        h('span', { class: 'font-body text-[11px] text-gray-400' }, itemProps.label),
+        h('span', { class: `${valorClass} break-words` }, itemProps.valor),
       ],
     )
   }
 
   return h(
     'li',
-    { class: 'flex items-center justify-between gap-2' },
+    { class: 'flex flex-col gap-0.5' },
     [
-      h(
-        'span',
-        { class: 'font-body text-[11px] text-gray-400 truncate' },
-        itemProps.label,
-      ),
-      h(
-        'span',
-        { class: `${valorClass} whitespace-nowrap` },
-        itemProps.valor,
-      ),
+      h('span', { class: 'font-body text-[11px] text-gray-400' }, itemProps.label),
+      h('span', { class: `${valorClass} break-words` }, itemProps.valor),
     ],
   )
 }

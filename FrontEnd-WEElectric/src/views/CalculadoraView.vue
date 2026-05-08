@@ -23,8 +23,8 @@
       </header>
 
       <div class="max-w-4xl mx-auto">
-        <!-- Mode Toggle -->
-        <div class="mb-6">
+        <!-- Mode Toggle — desktop only (above cards) -->
+        <div class="hidden md:block mb-6">
           <p class="text-center font-body text-xs text-gray-500 mb-2">Tipo do novo veículo</p>
           <SeletorModo
             :model-value="modoVeiculo"
@@ -33,10 +33,10 @@
         </div>
 
         <!-- Vehicle Blocks -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6">
+        <div class="flex flex-col md:grid md:grid-cols-2 gap-4 md:gap-6 mb-6">
 
           <!-- ========== COMBUSTION CARD ========== -->
-          <BlocoVeiculo titulo="Seu carro atual" icone="fuel">
+          <BlocoVeiculo titulo="Seu carro atual" icone="fuel" class="md:order-none">
             <!-- Seletor marca → modelo -->
             <SeletorVeiculoCombustao
               :model-value="combustaoModelo"
@@ -76,6 +76,15 @@
               :erro="erros.combustaoPreco"
             />
           </BlocoVeiculo>
+
+          <!-- Mode Toggle — mobile only (between cards) -->
+          <div class="md:hidden">
+            <p class="text-center font-body text-xs text-gray-500 mb-2">Tipo do novo veículo</p>
+            <SeletorModo
+              :model-value="modoVeiculo"
+              @update:model-value="aoMudarModo"
+            />
+          </div>
 
           <!-- ========== NEW VEHICLE CARD ========== -->
           <BlocoVeiculo titulo="Novo veículo" icone="bolt">

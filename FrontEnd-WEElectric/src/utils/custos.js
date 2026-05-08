@@ -3,6 +3,10 @@ export const PRECO_ENERGIA_RESIDENCIAL = 0.85
 export const PRECO_ENERGIA_POSTO = 2.20
 export const KM_MENSAL_PADRAO = 1500
 
+// Paleta para distinguir até 3 modelos comparados em gráficos (radar, TCO, etc).
+// Para print/PDF, versões darker em PainelResultados.vue (#5a9e1a, #1e40af, #b45309).
+export const MODELO_CORES = ['#8CC63F', '#3B82F6', '#F59E0B']
+
 function num(v) {
   if (v === null || v === undefined || v === '') return null
   const n = Number(v)

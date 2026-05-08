@@ -49,12 +49,79 @@
 
         </div>
 
-        <ComparacaoCustos
+        <div
           v-if="store.comparacaoAtiva && modelosComparados.length === store.colunas.length"
-          :modelos="modelosComparados"
-        />
+          class="mt-8 space-y-6"
+        >
+          <VeredictoCompare :modelos="modelosComparados" />
+          <VantagensDestaque :modelos="modelosComparados" />
+          <SimuladorTCO :modelos="modelosComparados" />
+          <ComparativosBarras :modelos="modelosComparados" />
 
-        <div class="flex justify-center gap-4 mt-6">
+          <details class="bg-surface rounded-2xl border border-surface3 group">
+            <summary
+              class="flex items-center justify-between gap-3 cursor-pointer
+                     px-4 md:px-6 py-4 list-none min-h-[56px]
+                     focus:outline-none focus:ring-2 focus:ring-primary rounded-2xl"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span
+                  class="shrink-0 w-8 h-8 rounded-lg bg-surface2 border border-surface3
+                         flex items-center justify-center"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M3 18h18M3 6h18" />
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <p class="font-heading font-bold text-sm md:text-base text-off-white">
+                    Tabela detalhada
+                  </p>
+                  <p class="font-body text-[11px] text-gray-500">
+                    Consumo, custos por cenário e performance — todos os números.
+                  </p>
+                </div>
+              </div>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4 text-gray-400 transition-transform duration-200 group-open:rotate-180 shrink-0"
+                fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-4 md:px-6 pb-5 pt-1 space-y-5">
+              <section
+                class="bg-surface rounded-2xl border border-surface3 p-4 md:p-6"
+              >
+                <header class="mb-4 pl-3 border-l-2 border-primary/60">
+                  <h4 class="font-heading font-bold text-base md:text-lg text-off-white">
+                    Especificações por modelo
+                  </h4>
+                  <p class="font-body text-[11px] md:text-xs text-gray-500 mt-0.5">
+                    Ficha completa de cada modelo lado a lado.
+                  </p>
+                </header>
+                <div class="grid grid-cols-1 gap-4" :class="gridSpecsClass">
+                  <div
+                    v-for="m in modelosComparados"
+                    :key="m.id"
+                    class="bg-surface2/40 rounded-xl border border-surface3 p-3 md:p-4"
+                  >
+                    <h5 class="font-heading font-bold text-sm md:text-base text-off-white mb-1 truncate">
+                      {{ m.marca }} {{ m.modelo }}
+                    </h5>
+                    <EspecificacoesLista :modelo="m" />
+                  </div>
+                </div>
+              </section>
+
+              <ComparacaoCustos :modelos="modelosComparados" />
+            </div>
+          </details>
+        </div>
+
+        <div class="flex justify-center gap-4 mt-6 flex-wrap">
           <button
             v-if="!store.comparacaoAtiva && store.colunas.length < 3"
             type="button"
@@ -127,6 +194,11 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import ColunaComparacao from '@/components/compare/ColunaComparacao.vue'
 import ComparacaoCustos from '@/components/compare/ComparacaoCustos.vue'
+import ComparativosBarras from '@/components/compare/ComparativosBarras.vue'
+import EspecificacoesLista from '@/components/compare/EspecificacoesLista.vue'
+import VeredictoCompare from '@/components/compare/VeredictoCompare.vue'
+import SimuladorTCO from '@/components/compare/SimuladorTCO.vue'
+import VantagensDestaque from '@/components/compare/VantagensDestaque.vue'
 import { useModelosStore } from '@/stores/modelosStore.js'
 
 const store = useModelosStore()
@@ -138,6 +210,12 @@ const modelosComparados = computed(() =>
     .map((_, idx) => store.detalheSelecionado(idx))
     .filter((m) => m != null)
 )
+
+const gridSpecsClass = computed(() => {
+  const n = modelosComparados.value.length
+  if (n === 2) return 'md:grid-cols-2'
+  return 'md:grid-cols-2 lg:grid-cols-3'
+})
 
 const isDesktop = ref(false)
 let mediaQuery = null
@@ -177,5 +255,10 @@ function exportarPDF() {
 
   .text-primary,
   [class*="text-primary"] { color: #5a9e1a !important; }
+
+  /* Forçar abertura do acordeão no print */
+  details { display: block !important; }
+  details > summary { display: none !important; }
+  details > div { display: block !important; }
 }
 </style>
