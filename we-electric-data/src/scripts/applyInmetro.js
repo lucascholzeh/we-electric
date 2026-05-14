@@ -1,6 +1,7 @@
 import { pool } from '../db/pool.js';
 import { loadInmetroData } from '../inmetro/xlsxLoader.js';
 import { loadAliases } from '../inmetro/aliasesLoader.js';
+import { MOTIVOS, writeUnmatchedReport } from '../inmetro/unmatchedReport.js';
 import { logger } from '../logger.js';
 
 async function main() {
@@ -33,8 +34,7 @@ async function main() {
 
   let totalUpdated = 0;
   let totalCombustivelAjustado = 0;
-  const semAlias = [];
-  const semMatch = [];
+  const unmatchedItems = [];
 
   for (const ano of anosAlvo) {
     const yearMap = inmetro.byYear.get(ano);
@@ -56,20 +56,26 @@ async function main() {
     for (const car of cars) {
       const aliasEntry = aliases[car.modelo];
       if (!aliasEntry) {
-        semAlias.push({ modelo: car.modelo, ano });
+        unmatchedItems.push({ modelo: car.modelo, ano, motivo: MOTIVOS.SEM_ALIAS });
         continue;
       }
 
       const alias = aliasEntry[String(ano)];
       if (!alias) {
-        semMatch.push({ modelo: car.modelo, ano, motivo: 'alias sem entrada para o ano' });
+        unmatchedItems.push({ modelo: car.modelo, ano, motivo: MOTIVOS.ALIAS_SEM_ENTRADA_PARA_ANO });
         continue;
       }
 
       const key = `${String(alias.modelo).toUpperCase().trim()}||${String(alias.versao ?? '').toUpperCase().trim()}`;
       const data = yearMap.get(key);
       if (!data) {
-        semMatch.push({ modelo: car.modelo, ano, key });
+        unmatchedItems.push({
+          modelo: car.modelo,
+          ano,
+          alias,
+          key,
+          motivo: MOTIVOS.VERSAO_NAO_ENCONTRADA_NO_XLSX,
+        });
         continue;
       }
 
@@ -103,18 +109,21 @@ async function main() {
     }
   }
 
+  const summary = {};
+  for (const it of unmatchedItems) summary[it.motivo] = (summary[it.motivo] ?? 0) + 1;
+
   logger.info(
     {
       anos: anosAlvo,
       updated: totalUpdated,
       combustivelAjustado: totalCombustivelAjustado,
-      semAlias: semAlias.length,
-      semMatch: semMatch.length,
+      unmatched: unmatchedItems.length,
+      porMotivo: summary,
     },
     'Aplicação concluída',
   );
-  if (semAlias.length) logger.warn({ semAlias }, 'Modelos sem alias em aliases.json');
-  if (semMatch.length) logger.warn({ semMatch }, 'Aliases que não bateram com a planilha');
+
+  await writeUnmatchedReport({ brand: brandName, items: unmatchedItems, origem: 'applyInmetro' });
 
   await pool.end();
 }

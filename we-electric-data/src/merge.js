@@ -1,9 +1,10 @@
 import { logger } from './logger.js';
+import { MOTIVOS } from './inmetro/unmatchedReport.js';
 
 /**
  * Aplica dados do InMetro sobre os registros vindos do fichacompleta.
  *
- * - O nome do modelo (chave em aliases.json) é o que aparece no app.
+ * - O nome do modelo (chave em aliases/{marca}.json) é o que aparece no app.
  * - O alias é SEMPRE por ano — o mesmo modelo recebe nomes diferentes na planilha entre
  *   anos, então cada ano precisa de entrada explícita:
  *     "Dolphin Plus": {
@@ -12,7 +13,7 @@ import { logger } from './logger.js';
  *     }
  *   Lookup: `aliases[record.modelo][String(record.ano)]`.
  * - O record entra com merge se houver planilha do ano e match na chave. Sem isso, passa intacto
- *   e cai em `unmatched` com motivo.
+ *   e cai em `unmatched` com motivo padronizado (ver MOTIVOS em unmatchedReport.js).
  */
 export function mergeWithInmetro(records, aliases, inmetroByYear) {
   const unmatched = [];
@@ -21,13 +22,13 @@ export function mergeWithInmetro(records, aliases, inmetroByYear) {
   const merged = records.map((record) => {
     const yearMap = inmetroByYear.get(record.ano);
     if (!yearMap) {
-      unmatched.push({ modelo: record.modelo, ano: record.ano, motivo: 'sem planilha InMetro para o ano' });
+      unmatched.push({ modelo: record.modelo, ano: record.ano, motivo: MOTIVOS.SEM_PLANILHA_PARA_ANO });
       return record;
     }
 
     const aliasEntry = aliases[record.modelo];
     if (!aliasEntry) {
-      unmatched.push({ modelo: record.modelo, ano: record.ano, motivo: 'sem alias em aliases.json' });
+      unmatched.push({ modelo: record.modelo, ano: record.ano, motivo: MOTIVOS.SEM_ALIAS });
       return record;
     }
 
@@ -36,7 +37,7 @@ export function mergeWithInmetro(records, aliases, inmetroByYear) {
       unmatched.push({
         modelo: record.modelo,
         ano: record.ano,
-        motivo: 'alias sem entrada para o ano',
+        motivo: MOTIVOS.ALIAS_SEM_ENTRADA_PARA_ANO,
       });
       return record;
     }
@@ -44,7 +45,13 @@ export function mergeWithInmetro(records, aliases, inmetroByYear) {
     const key = `${String(alias.modelo).toUpperCase().trim()}||${String(alias.versao ?? '').toUpperCase().trim()}`;
     const inmetroRow = yearMap.get(key);
     if (!inmetroRow) {
-      unmatched.push({ modelo: record.modelo, ano: record.ano, alias, motivo: 'alias não encontrado na planilha' });
+      unmatched.push({
+        modelo: record.modelo,
+        ano: record.ano,
+        alias,
+        key,
+        motivo: MOTIVOS.VERSAO_NAO_ENCONTRADA_NO_XLSX,
+      });
       return record;
     }
 

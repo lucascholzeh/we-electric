@@ -5,6 +5,7 @@ import { listVersionUrls } from './fichacompleta/modelPage.js';
 import { parseVersion } from './fichacompleta/versionParser.js';
 import { loadInmetroData } from './inmetro/xlsxLoader.js';
 import { loadAliases } from './inmetro/aliasesLoader.js';
+import { MOTIVOS, writeUnmatchedReport } from './inmetro/unmatchedReport.js';
 import { mergeWithInmetro } from './merge.js';
 import { seedRecords } from './db/seed.js';
 import { pool } from './db/pool.js';
@@ -109,11 +110,13 @@ async function main() {
       matchedComInmetro: matched,
       semInmetro: unmatched.length,
       faltandoAlias: unmatched
-        .filter((u) => u.motivo === 'sem alias em aliases.json')
+        .filter((u) => u.motivo === MOTIVOS.SEM_ALIAS)
         .map((u) => u.modelo),
     },
     'Pipeline concluído',
   );
+
+  await writeUnmatchedReport({ brand: brandName, items: unmatched, origem: 'pipeline' });
 
   await pool.end();
 }
