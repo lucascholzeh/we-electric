@@ -22,85 +22,109 @@ async function main() {
   const yearArg = process.argv[3] ? parseInt(process.argv[3], 10) : null;
   if (!brandName) {
     console.error('Uso: node src/scripts/applyInmetro.js <MARCA> [ANO]');
-    console.error('Ex.:  node src/scripts/applyInmetro.js BYD');
-    console.error('Ex.:  node src/scripts/applyInmetro.js BYD 2025');
+    console.error('Ex.:  node src/scripts/applyInmetro.js BYD            (roda todos os anos com planilha)');
+    console.error('Ex.:  node src/scripts/applyInmetro.js BYD 2025       (roda só 2025)');
     process.exit(1);
   }
 
-  const [aliases, inmetro] = await Promise.all([loadAliases(), loadInmetroData(brandName, yearArg)]);
+  const [aliases, inmetro] = await Promise.all([loadAliases(), loadInmetroData(brandName)]);
 
-  if (!inmetro.year) {
-    logger.error('Não foi possível determinar o ano da planilha InMetro — abortando');
+  if (inmetro.byYear.size === 0) {
+    logger.error('Nenhuma planilha InMetro carregada — abortando');
     await pool.end();
     process.exit(2);
   }
 
-  const { rows: cars } = await pool.query(
-    `SELECT c.id, c.modelo, c.combustivel
-       FROM cars c
-       JOIN brands b ON b.id = c.brand_id
-      WHERE UPPER(b.nome) = $1
-        AND c.ano = $2`,
-    [brandName.toUpperCase(), inmetro.year],
-  );
+  const anosAlvo = yearArg
+    ? (inmetro.byYear.has(yearArg) ? [yearArg] : [])
+    : inmetro.years;
 
-  logger.info(
-    { brandName, year: inmetro.year, candidatos: cars.length, aliasCount: Object.keys(aliases).length, inmetroCount: inmetro.byKey.size },
-    'Aplicando InMetro nos carros do banco',
-  );
+  if (anosAlvo.length === 0) {
+    logger.error({ yearArg, disponiveis: inmetro.years }, 'Ano solicitado não tem planilha — abortando');
+    await pool.end();
+    process.exit(2);
+  }
 
-  let updated = 0;
-  let combustivelAjustado = 0;
+  let totalUpdated = 0;
+  let totalCombustivelAjustado = 0;
   const semAlias = [];
   const semMatch = [];
 
-  for (const car of cars) {
-    const alias = aliases[car.modelo];
-    if (!alias) {
-      semAlias.push(car.modelo);
-      continue;
-    }
+  for (const ano of anosAlvo) {
+    const yearMap = inmetro.byYear.get(ano);
 
-    const key = `${alias.modelo.toUpperCase().trim()}||${(alias.versao ?? '').toUpperCase().trim()}`;
-    const data = inmetro.byKey.get(key);
-    if (!data) {
-      semMatch.push({ modelo: car.modelo, key });
-      continue;
-    }
-
-    await pool.query(
-      `UPDATE car_specs
-          SET consumo_cidade           = $2,
-              consumo_estrada          = $3,
-              consumo_cidade_eletrico  = $4,
-              consumo_estrada_eletrico = $5,
-              classificacao_inmetro    = $6
-        WHERE car_id = $1`,
-      [
-        car.id,
-        data.consumo_cidade,
-        data.consumo_estrada,
-        data.consumo_cidade_eletrico,
-        data.consumo_estrada_eletrico,
-        data.classificacao_inmetro,
-      ],
+    const { rows: cars } = await pool.query(
+      `SELECT c.id, c.modelo, c.combustivel
+         FROM cars c
+         JOIN brands b ON b.id = c.brand_id
+        WHERE UPPER(b.nome) = $1
+          AND c.ano = $2`,
+      [brandName.toUpperCase(), ano],
     );
-    updated++;
 
-    // Reclassifica combustível baseado nos dados do INMETRO (autoridade mais
-    // confiável que a heurística do scraper).
-    if (data.combustivel && data.combustivel !== car.combustivel) {
-      await pool.query(`UPDATE cars SET combustivel = $1 WHERE id = $2`, [data.combustivel, car.id]);
-      logger.info(
-        { modelo: car.modelo, de: car.combustivel, para: data.combustivel },
-        'Combustível reclassificado pelo INMETRO',
+    logger.info(
+      { brandName, ano, candidatos: cars.length, inmetroCount: yearMap.size },
+      'Aplicando InMetro nos carros do banco',
+    );
+
+    for (const car of cars) {
+      const aliasEntry = aliases[car.modelo];
+      if (!aliasEntry) {
+        semAlias.push({ modelo: car.modelo, ano });
+        continue;
+      }
+
+      const alias = aliasEntry[String(ano)];
+      if (!alias) {
+        semMatch.push({ modelo: car.modelo, ano, motivo: 'alias sem entrada para o ano' });
+        continue;
+      }
+
+      const key = `${String(alias.modelo).toUpperCase().trim()}||${String(alias.versao ?? '').toUpperCase().trim()}`;
+      const data = yearMap.get(key);
+      if (!data) {
+        semMatch.push({ modelo: car.modelo, ano, key });
+        continue;
+      }
+
+      await pool.query(
+        `UPDATE car_specs
+            SET consumo_cidade           = $2,
+                consumo_estrada          = $3,
+                consumo_cidade_eletrico  = $4,
+                consumo_estrada_eletrico = $5,
+                classificacao_inmetro    = $6
+          WHERE car_id = $1`,
+        [
+          car.id,
+          data.consumo_cidade,
+          data.consumo_estrada,
+          data.consumo_cidade_eletrico,
+          data.consumo_estrada_eletrico,
+          data.classificacao_inmetro,
+        ],
       );
-      combustivelAjustado++;
+      totalUpdated++;
+
+      if (data.combustivel && data.combustivel !== car.combustivel) {
+        await pool.query(`UPDATE cars SET combustivel = $1 WHERE id = $2`, [data.combustivel, car.id]);
+        logger.info(
+          { modelo: car.modelo, ano, de: car.combustivel, para: data.combustivel },
+          'Combustível reclassificado pelo INMETRO',
+        );
+        totalCombustivelAjustado++;
+      }
     }
   }
 
   logger.info(
-    { updated, combustivelAjustado, semAlias: semAlias.length, semMatch: semMatch.length },
+    {
+      anos: anosAlvo,
+      updated: totalUpdated,
+      combustivelAjustado: totalCombustivelAjustado,
+      semAlias: semAlias.length,
+      semMatch: semMatch.length,
+    },
     'Aplicação concluída',
   );
   if (semAlias.length) logger.warn({ semAlias }, 'Modelos sem alias em aliases.json');

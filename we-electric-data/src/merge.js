@@ -4,33 +4,47 @@ import { logger } from './logger.js';
  * Aplica dados do InMetro sobre os registros vindos do fichacompleta.
  *
  * - O nome do modelo (chave em aliases.json) é o que aparece no app.
- * - O alias é `{ modelo, versao }` — usado só para localizar a linha exata na planilha
- *   (que indexa por "MODELO||VERSAO").
- * - Só aplica InMetro a registros cujo `ano` bate com o ano da planilha (`inmetroYear`).
- *   Os outros anos passam sem merge — quando outras planilhas forem adicionadas,
- *   a chamada será feita com o ano correspondente.
- * - Sem alias OU sem match na planilha → registro entra sem dados InMetro.
+ * - O alias é SEMPRE por ano — o mesmo modelo recebe nomes diferentes na planilha entre
+ *   anos, então cada ano precisa de entrada explícita:
+ *     "Dolphin Plus": {
+ *       "2024": { "modelo": "DOLPHIN", "versao": "PLUS" },
+ *       "2026": { "modelo": "DOLPHIN", "versao": "PLUS 310EV" }
+ *     }
+ *   Lookup: `aliases[record.modelo][String(record.ano)]`.
+ * - O record entra com merge se houver planilha do ano e match na chave. Sem isso, passa intacto
+ *   e cai em `unmatched` com motivo.
  */
-export function mergeWithInmetro(records, aliases, inmetroByKey, inmetroYear) {
+export function mergeWithInmetro(records, aliases, inmetroByYear) {
   const unmatched = [];
   let matched = 0;
 
   const merged = records.map((record) => {
-    if (inmetroYear == null || record.ano !== inmetroYear) {
-      unmatched.push({ modelo: record.modelo, ano: record.ano, motivo: `ano ≠ ${inmetroYear}` });
+    const yearMap = inmetroByYear.get(record.ano);
+    if (!yearMap) {
+      unmatched.push({ modelo: record.modelo, ano: record.ano, motivo: 'sem planilha InMetro para o ano' });
       return record;
     }
 
-    const alias = aliases[record.modelo];
+    const aliasEntry = aliases[record.modelo];
+    if (!aliasEntry) {
+      unmatched.push({ modelo: record.modelo, ano: record.ano, motivo: 'sem alias em aliases.json' });
+      return record;
+    }
+
+    const alias = aliasEntry[String(record.ano)];
     if (!alias) {
-      unmatched.push({ modelo: record.modelo, motivo: 'sem alias em aliases.json' });
+      unmatched.push({
+        modelo: record.modelo,
+        ano: record.ano,
+        motivo: 'alias sem entrada para o ano',
+      });
       return record;
     }
 
-    const key = `${alias.modelo.toUpperCase().trim()}||${(alias.versao ?? '').toUpperCase().trim()}`;
-    const inmetroRow = inmetroByKey.get(key);
+    const key = `${String(alias.modelo).toUpperCase().trim()}||${String(alias.versao ?? '').toUpperCase().trim()}`;
+    const inmetroRow = yearMap.get(key);
     if (!inmetroRow) {
-      unmatched.push({ modelo: record.modelo, alias, motivo: 'alias não encontrado na planilha' });
+      unmatched.push({ modelo: record.modelo, ano: record.ano, alias, motivo: 'alias não encontrado na planilha' });
       return record;
     }
 
@@ -51,7 +65,10 @@ export function mergeWithInmetro(records, aliases, inmetroByKey, inmetroYear) {
     };
   });
 
-  logger.info({ total: records.length, matched, unmatched: unmatched.length }, 'Merge InMetro concluído');
+  logger.info(
+    { total: records.length, matched, unmatched: unmatched.length, anos: [...inmetroByYear.keys()].sort() },
+    'Merge InMetro concluído',
+  );
   if (unmatched.length > 0) {
     for (const u of unmatched) logger.warn(u, 'Variante sem dados InMetro');
   }

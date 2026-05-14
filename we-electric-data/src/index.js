@@ -52,8 +52,11 @@ async function main() {
   logger.info({ brandUrl, brandName }, 'Pipeline fichacompleta iniciando');
 
   const [aliases, inmetro] = await Promise.all([loadAliases(), loadInmetroData(brandName)]);
+  const inmetroBreakdown = Object.fromEntries(
+    [...inmetro.byYear.entries()].map(([y, m]) => [y, m.size]),
+  );
   logger.info(
-    { aliasCount: Object.keys(aliases).length, inmetroCount: inmetro.byKey.size, inmetroYear: inmetro.year },
+    { aliasCount: Object.keys(aliases).length, anos: inmetro.years, registrosPorAno: inmetroBreakdown },
     'InMetro carregado',
   );
 
@@ -110,7 +113,7 @@ async function main() {
     process.exit(3);
   }
 
-  const { merged, matched, unmatched } = mergeWithInmetro(records, aliases, inmetro.byKey, inmetro.year);
+  const { merged, matched, unmatched } = mergeWithInmetro(records, aliases, inmetro.byYear);
 
   const inserted = await seedRecords(merged, brandName);
 
