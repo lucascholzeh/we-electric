@@ -2,6 +2,7 @@ import { pool } from '../db/pool.js';
 import { loadInmetroData } from '../inmetro/xlsxLoader.js';
 import { loadAliases } from '../inmetro/aliasesLoader.js';
 import { MOTIVOS, writeUnmatchedReport } from '../inmetro/unmatchedReport.js';
+import { resolveAlias } from '../merge.js';
 import { logger } from '../logger.js';
 
 async function main() {
@@ -60,7 +61,7 @@ async function main() {
         continue;
       }
 
-      const alias = aliasEntry[String(ano)];
+      const { alias, herdadoDe } = resolveAlias(aliasEntry, ano);
       if (!alias) {
         unmatchedItems.push({ modelo: car.modelo, ano, motivo: MOTIVOS.ALIAS_SEM_ENTRADA_PARA_ANO });
         continue;
@@ -75,6 +76,7 @@ async function main() {
           alias,
           key,
           motivo: MOTIVOS.VERSAO_NAO_ENCONTRADA_NO_XLSX,
+          ...(herdadoDe ? { herdadoDe } : {}),
         });
         continue;
       }
@@ -97,6 +99,21 @@ async function main() {
         ],
       );
       totalUpdated++;
+
+      if (herdadoDe) {
+        unmatchedItems.push({
+          modelo: car.modelo,
+          ano,
+          alias,
+          key,
+          motivo: MOTIVOS.HERDADO_DE_ANO_ANTERIOR,
+          herdadoDe,
+        });
+        logger.warn(
+          { modelo: car.modelo, ano, herdadoDe },
+          'Alias herdado de ano anterior — confirmar manualmente se a versão INMETRO se manteve',
+        );
+      }
 
       if (data.combustivel && data.combustivel !== car.combustivel) {
         await pool.query(`UPDATE cars SET combustivel = $1 WHERE id = $2`, [data.combustivel, car.id]);
