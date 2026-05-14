@@ -1,27 +1,13 @@
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import { logger } from './logger.js';
 import { config } from './config.js';
 import { listModelUrls } from './fichacompleta/brandPage.js';
 import { listVersionUrls } from './fichacompleta/modelPage.js';
 import { parseVersion } from './fichacompleta/versionParser.js';
 import { loadInmetroData } from './inmetro/xlsxLoader.js';
+import { loadAliases } from './inmetro/aliasesLoader.js';
 import { mergeWithInmetro } from './merge.js';
 import { seedRecords } from './db/seed.js';
 import { pool } from './db/pool.js';
-
-const ALIASES_PATH = fileURLToPath(new URL('./inmetro/aliases.json', import.meta.url));
-
-async function loadAliases() {
-  const raw = await readFile(ALIASES_PATH, 'utf8');
-  const obj = JSON.parse(raw);
-  const filtered = {};
-  for (const [k, v] of Object.entries(obj)) {
-    if (k.startsWith('_')) continue;
-    filtered[k] = v;
-  }
-  return filtered;
-}
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -51,7 +37,7 @@ async function main() {
 
   logger.info({ brandUrl, brandName }, 'Pipeline fichacompleta iniciando');
 
-  const [aliases, inmetro] = await Promise.all([loadAliases(), loadInmetroData(brandName)]);
+  const [aliases, inmetro] = await Promise.all([loadAliases(brandName), loadInmetroData(brandName)]);
   const inmetroBreakdown = Object.fromEntries(
     [...inmetro.byYear.entries()].map(([y, m]) => [y, m.size]),
   );

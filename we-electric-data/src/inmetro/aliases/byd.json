@@ -1,5 +1,5 @@
 {
-  "_doc": "Mapeia o nome da variante (como o pdfParser extrai do PDF) para a linha exata no InMetro via { modelo, versao }, POR ANO. A chave externa é o nome que aparece no app; o valor é um objeto com chaves por ano ('2023', '2024', '2025', '2026') — cada ano aponta para a linha da planilha PBEV correspondente. Sem default: se faltar o ano, a variante fica unmatched. Adicione/ajuste conforme aparecerem no log.",
+  "_doc": "Aliases InMetro para BYD. Mapeia variante (como o pdfParser extrai) → { ano: { modelo, versao } } na planilha PBEV. Sem default: faltando o ano, fica unmatched.",
 
   "Dolphin Mini GL":   { "2026": { "modelo": "DOLPHIN MINI", "versao": "GL5EV" } },
   "Dolphin Mini GS":   { "2026": { "modelo": "DOLPHIN MINI", "versao": "GS EV" } },
@@ -48,33 +48,5 @@
 
   "Shark":             { "2026": { "modelo": "SHARK",        "versao": "GS DM" } },
   "Shark GL":          { "2026": { "modelo": "SHARK",        "versao": "GL DM" } },
-  "Shark GS":          { "2026": { "modelo": "SHARK",        "versao": "GS DM" } },
-
-  "Haval H6":                       { "2026": { "modelo": "HAVAL H6", "versao": "HEV ONE (MY26)" } },
-  "Haval H6 1.5 HEV":                { "2026": { "modelo": "HAVAL H6", "versao": "HEV ONE (MY26)" } },
-  "Haval H6 One 1.5 HEV":            { "2026": { "modelo": "HAVAL H6", "versao": "HEV ONE (MY26)" } },
-  "Haval H6 PCD 1.5 HEV":            { "2026": { "modelo": "HAVAL H6", "versao": "HEV ONE (MY26)" } },
-  "Haval H6 Premium 1.5 HEV":        { "2026": { "modelo": "HAVAL H6", "versao": "HEV ONE (MY26)" } },
-  "Haval H6 1.5 PHEV":               { "2026": { "modelo": "HAVAL H6", "versao": "PHEV35 (MY26)" } },
-  "Haval H6 1.5 PHEV19":             { "2026": { "modelo": "HAVAL H6", "versao": "PHEV19 (MY26)" } },
-  "Haval H6 1.5 PHEV34":             { "2026": { "modelo": "HAVAL H6", "versao": "PHEV35 (MY26)" } },
-  "Haval H6 1.5 PHEV35":             { "2026": { "modelo": "HAVAL H6", "versao": "PHEV35 (MY26)" } },
-  "Haval H6 Premium 1.5 PHEV":       { "2026": { "modelo": "HAVAL H6", "versao": "PHEV35 (MY26)" } },
-
-  "Haval H6 Gt":                     { "2026": { "modelo": "HAVAL H6", "versao": "GT (MY26)" } },
-  "Haval H6 Gt 1.5 PHEV":            { "2026": { "modelo": "HAVAL H6", "versao": "GT (MY26)" } },
-
-  "Haval H9":                        { "2026": { "modelo": "HAVAL H9", "versao": "EXC" } },
-
-  "Ora 03":                          { "2026": { "modelo": "ORA 03",   "versao": "BEV58" } },
-  "Ora 03 GT":                       { "2026": { "modelo": "ORA 03",   "versao": "GT BEV63" } },
-  "Ora 03 Skin":                     { "2026": { "modelo": "ORA 03",   "versao": "SKIN BEV48" } },
-
-  "Poer P30":                        { "2026": { "modelo": "POER P30", "versao": "EXC" } },
-  "Poer P30 EXC":                    { "2026": { "modelo": "POER P30", "versao": "EXC" } },
-  "Poer P30 TRL":                    { "2026": { "modelo": "POER P30", "versao": "TRL" } },
-
-  "Tank 300":                        { "2026": { "modelo": "TANK 300", "versao": "PHEV" } },
-
-  "Wey 07":                          { "2026": { "modelo": "WEY",      "versao": "07" } }
+  "Shark GS":          { "2026": { "modelo": "SHARK",        "versao": "GS DM" } }
 }

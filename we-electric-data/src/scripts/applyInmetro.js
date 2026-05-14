@@ -1,21 +1,7 @@
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import { pool } from '../db/pool.js';
 import { loadInmetroData } from '../inmetro/xlsxLoader.js';
+import { loadAliases } from '../inmetro/aliasesLoader.js';
 import { logger } from '../logger.js';
-
-const ALIASES_PATH = fileURLToPath(new URL('../inmetro/aliases.json', import.meta.url));
-
-async function loadAliases() {
-  const raw = await readFile(ALIASES_PATH, 'utf8');
-  const obj = JSON.parse(raw);
-  const filtered = {};
-  for (const [k, v] of Object.entries(obj)) {
-    if (k.startsWith('_')) continue;
-    filtered[k] = v;
-  }
-  return filtered;
-}
 
 async function main() {
   const brandName = process.argv[2];
@@ -27,7 +13,7 @@ async function main() {
     process.exit(1);
   }
 
-  const [aliases, inmetro] = await Promise.all([loadAliases(), loadInmetroData(brandName)]);
+  const [aliases, inmetro] = await Promise.all([loadAliases(brandName), loadInmetroData(brandName)]);
 
   if (inmetro.byYear.size === 0) {
     logger.error('Nenhuma planilha InMetro carregada — abortando');
