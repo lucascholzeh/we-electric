@@ -22,6 +22,14 @@ const schema = z.object({
     .string()
     .optional()
     .transform((v) => (v ? v.split(',').map((s) => parseInt(s.trim(), 10)).filter((n) => !isNaN(n)) : [])),
+  ONLY_ELECTRIFIED: z
+    .string()
+    .optional()
+    .transform((v) => {
+      if (!v) return false;
+      const s = v.trim().toLowerCase();
+      return s === '1' || s === 'true' || s === 'yes' || s === 'sim';
+    }),
 });
 
 const parsed = schema.safeParse(process.env);

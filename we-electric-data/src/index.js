@@ -1,7 +1,7 @@
 import { logger } from './logger.js';
 import { config } from './config.js';
 import { listModelUrls } from './fichacompleta/brandPage.js';
-import { listVersionUrls } from './fichacompleta/modelPage.js';
+import { listVersionUrls, isEletrificado } from './fichacompleta/modelPage.js';
 import { parseVersion } from './fichacompleta/versionParser.js';
 import { loadInmetroData } from './inmetro/xlsxLoader.js';
 import { loadAliases } from './inmetro/aliasesLoader.js';
@@ -115,6 +115,15 @@ async function main() {
         const before = versions.length;
         versions = versions.filter((v) => v.ano != null && config.YEAR_FILTER.includes(v.ano));
         logger.info({ filter: config.YEAR_FILTER, antes: before, depois: versions.length }, 'Filtro de ano aplicado');
+      }
+
+      if (config.ONLY_ELECTRIFIED) {
+        const before = versions.length;
+        versions = versions.filter((v) => isEletrificado(v.fuelLabel));
+        logger.info(
+          { antes: before, depois: versions.length },
+          'Filtro ONLY_ELECTRIFIED aplicado (apenas eletricidade / híbridos)',
+        );
       }
 
       for (const version of versions) {

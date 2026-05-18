@@ -63,4 +63,5 @@ we-electric-data/inmetro/*.xlsx
 we-electric-data/inmetro/*.xls
 !we-electric-data/inmetro/.gitkeep
 we-electric-data/reports/
+we-electric-data/src/inmetro/aliases/
 .firecrawl/

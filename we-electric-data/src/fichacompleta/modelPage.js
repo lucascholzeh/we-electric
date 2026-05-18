@@ -34,10 +34,26 @@ export async function listVersionUrls(modelUrl) {
       const gradeRaw = trimmed.match(/^\d{4}(.+?)(?=Eletricidade|Elétrico|H[íi]brido|Gasolina|Flex|Diesel|$)/i)?.[1]?.trim() ?? '';
       const grade = gradeRaw || null;
       const ano = parseInt(trimmed.slice(0, 4), 10) || null;
-      versions.push({ label: trimmed, grade, ano, url });
+      const fuelLabel = extractFuelLabel(trimmed);
+      versions.push({ label: trimmed, grade, ano, fuelLabel, url });
     }
   }
 
   logger.info({ modelUrl, count: versions.length }, 'fichacompleta: versões descobertas');
   return versions;
+}
+
+// Extrai o sufixo de combustível do label da versão. Ex.: "2026GSEletricidade" → "eletricidade",
+// "2026Gasolina/eletricidade" → "gasolina/eletricidade". Retorna null se nada bater.
+function extractFuelLabel(label) {
+  const m = label.match(/(Eletricidade(?:\/gasolina)?|Gasolina\/eletricidade|El[ée]trico|H[íi]brido|Gasolina|Flex|Diesel)\s*$/i);
+  return m ? m[1].toLowerCase() : null;
+}
+
+// Decide se o fuelLabel representa um veículo "eletrificado"
+// (puro elétrico ou híbrido com componente elétrico).
+export function isEletrificado(fuelLabel) {
+  if (!fuelLabel) return false;
+  const v = fuelLabel.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  return v.includes('eletric') || v.includes('hibrid');
 }

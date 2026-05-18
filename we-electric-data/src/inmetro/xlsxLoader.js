@@ -6,6 +6,13 @@ import { logger } from '../logger.js';
 
 const INMETRO_DIR = fileURLToPath(new URL('../../inmetro/', import.meta.url));
 
+// Marcas cujo nome no fichacompleta difere do nome na planilha INMETRO.
+// Chave: nome derivado da URL (uppercase). Valor: nome exato na planilha (uppercase).
+const BRAND_NAME_MAP = {
+  'LAND-ROVER': 'LAND ROVER',
+  'CHERY': 'CAOA CHERY',
+};
+
 /**
  * Lê todos os .xlsx em `inmetro/` e devolve:
  *   { years: number[], byYear: Map<ano, Map<"MODELO||VERSAO", dados>> }
@@ -14,7 +21,8 @@ const INMETRO_DIR = fileURLToPath(new URL('../../inmetro/', import.meta.url));
  * para que o merge possa usar fallback entre anos.
  */
 export async function loadInmetroData(brandName) {
-  const targetMarca = String(brandName ?? '').toUpperCase().trim().replace(/-/g, ' ');
+  const rawMarca = String(brandName ?? '').toUpperCase().trim().replace(/-/g, ' ');
+  const targetMarca = BRAND_NAME_MAP[rawMarca] ?? rawMarca;
   if (!targetMarca) {
     logger.warn('loadInmetroData chamado sem brandName — retornando vazio');
     return { years: [], byYear: new Map() };
