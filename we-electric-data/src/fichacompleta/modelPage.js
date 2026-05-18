@@ -33,7 +33,8 @@ export async function listVersionUrls(modelUrl) {
       // Ex.: "2026GSEletricidade" → "GS" | "2026GLHíbrido" → "GL" | "2026Eletricidade" → null
       const gradeRaw = trimmed.match(/^\d{4}(.+?)(?=Eletricidade|Elétrico|H[íi]brido|Gasolina|Flex|Diesel|$)/i)?.[1]?.trim() ?? '';
       const grade = gradeRaw || null;
-      versions.push({ label: trimmed, grade, url });
+      const ano = parseInt(trimmed.slice(0, 4), 10) || null;
+      versions.push({ label: trimmed, grade, ano, url });
     }
   }
 

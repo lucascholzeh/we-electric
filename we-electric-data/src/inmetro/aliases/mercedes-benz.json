@@ -1,0 +1,345 @@
+{
+  "_doc": "Aliases InMetro para MERCEDES-BENZ. Nomes exatos conforme planilhas PBEV 2023-2026.",
+
+  "A200 AMG Line 1.3": {
+    "2023": { "modelo": "A200 AMG LINE", "versao": "" },
+    "2024": { "modelo": "A200 AMG LINE", "versao": "" },
+    "2025": { "modelo": "A200 AMG LINE", "versao": "" }
+  },
+
+  "A250 2.0": {
+    "2023": { "modelo": "A250", "versao": "" }
+  },
+
+  "A35 AMG 2.0 4Matic": {
+    "2023": { "modelo": "AMG A35 4MATIC", "versao": "" },
+    "2024": { "modelo": "AMG A35 4MATIC", "versao": "" }
+  },
+
+  "A35 Sedan AMG 2.0 4Matic": {
+    "2023": { "modelo": "AMG A35SD 4MATIC", "versao": "" },
+    "2024": { "modelo": "AMG A35SD 4MATIC", "versao": "" }
+  },
+
+  "A45 S AMG 2.0 4Matic": {
+    "2023": { "modelo": "AMG A45S 4MATIC", "versao": "" },
+    "2024": { "modelo": "AMG A45S 4MATIC", "versao": "" },
+    "2025": { "modelo": "AMG A45S 4M", "versao": "" },
+    "2026": { "modelo": "AMG A45S 4M", "versao": "" }
+  },
+
+  "C200 AMG Line 1.5": {
+    "2023": { "modelo": "C200", "versao": "AMG LINE" },
+    "2024": { "modelo": "C200", "versao": "AMG LINE" },
+    "2025": { "modelo": "C 200", "versao": "AMG LINE" },
+    "2026": { "modelo": "C200", "versao": "AMG LINE" }
+  },
+
+  "C300 AMG Line 2.0": {
+    "2023": { "modelo": "C300", "versao": "AMG LINE" },
+    "2024": { "modelo": "C300", "versao": "AMG LINE" },
+    "2025": { "modelo": "C 300", "versao": "AMG LINE" },
+    "2026": { "modelo": "C300", "versao": "AMG LINE" }
+  },
+
+  "C63 AMG S E Performance 2.0": {
+    "2024": { "modelo": "AMG C63S EP", "versao": "" },
+    "2025": { "modelo": "AMG C 63S EP", "versao": "" },
+    "2026": { "modelo": "AMG C63S EP", "versao": "" }
+  },
+
+  "C63 AMG S E Performance F1 Edition 2.0": {
+    "2024": { "modelo": "AMG C63S EP", "versao": "F1" },
+    "2025": { "modelo": "AMG C 63S EP", "versao": "F1" },
+    "2026": { "modelo": "AMG C63S EP", "versao": "F1" }
+  },
+
+  "Cla 200 AMG Line 1.3": {
+    "2024": { "modelo": "CLA200", "versao": "AMG LINE" },
+    "2025": { "modelo": "CLA 200", "versao": "AMG LINE" },
+    "2026": { "modelo": "CLA200", "versao": "AMG LINE" }
+  },
+
+  "Cla 200 Progressive 1.3": {
+    "2024": { "modelo": "CLA200", "versao": "PROGRESSIVE" },
+    "2025": { "modelo": "CLA 200", "versao": "PROGRESSIVE" },
+    "2026": { "modelo": "CLA200", "versao": "PROGRESSIVE" }
+  },
+
+  "Cla 250 2.0": {
+    "2023": { "modelo": "CLA250", "versao": "" },
+    "2024": { "modelo": "CLA250", "versao": "" }
+  },
+
+  "Cla 35 AMG 2.0 4Matic": {
+    "2023": { "modelo": "AMG CLA35 4MATIC", "versao": "" },
+    "2024": { "modelo": "AMG CLA35 4MATIC", "versao": "" },
+    "2025": { "modelo": "AMG CLA35 4M", "versao": "" },
+    "2026": { "modelo": "AMG CLA35 4M", "versao": "" }
+  },
+
+  "Cla 45 S AMG 2.0 4Matic": {
+    "2023": { "modelo": "AMG CLA45S 4M", "versao": "" },
+    "2024": { "modelo": "AMG CLA45S 4M", "versao": "" },
+    "2025": { "modelo": "AMG CLA45S 4M", "versao": "" },
+    "2026": { "modelo": "AMG CLA45S 4M", "versao": "" }
+  },
+
+  "E300 Exclusive 2.0": {
+    "2023": { "modelo": "E300", "versao": "EXCLUSIVE" },
+    "2024": { "modelo": "E300", "versao": "EXCLUSIVE" },
+    "2025": { "modelo": "E300", "versao": "EXCLUSIVE" },
+    "2026": { "modelo": "E300", "versao": "EXCLUSIVE" }
+  },
+
+  "Eqa 250": {
+    "2023": { "modelo": "EQA 250", "versao": "" },
+    "2024": { "modelo": "EQA 250", "versao": "" },
+    "2025": { "modelo": "EQA 250", "versao": "" }
+  },
+
+  "Eqb 250": {
+    "2023": { "modelo": "EQB 250", "versao": "" },
+    "2024": { "modelo": "EQB 250", "versao": "" }
+  },
+
+  "Eqb 250 Plus": {
+    "2024": { "modelo": "EQB250+", "versao": "" },
+    "2025": { "modelo": "EQB 250+", "versao": "" },
+    "2026": { "modelo": "EQB250+", "versao": "" }
+  },
+
+  "Eqb 350": {
+    "2024": { "modelo": "EQB 350 4M", "versao": "" },
+    "2025": { "modelo": "EQB 350 4M", "versao": "" }
+  },
+
+  "Eqb 350 AMG Line": {
+    "2025": { "modelo": "EQB 350 4M", "versao": "" }
+  },
+
+  "Eqc 400 AMG Line": {
+    "2023": { "modelo": "EQC400 4M", "versao": "" },
+    "2024": { "modelo": "EQC400 4M", "versao": "" }
+  },
+
+  "Eqe 300 Edition One": {
+    "2023": { "modelo": "EQE 300", "versao": "" },
+    "2024": { "modelo": "EQE 300", "versao": "" }
+  },
+
+  "Eqe 300 AMG Line": {
+    "2024": { "modelo": "EQE 300", "versao": "" },
+    "2025": { "modelo": "EQE 300", "versao": "" }
+  },
+
+  "Eqe 350": {
+    "2024": { "modelo": "EQE350", "versao": "" },
+    "2025": { "modelo": "EQE 350", "versao": "" }
+  },
+
+  "Eqe Suv 300 AMG Line": {
+    "2023": { "modelo": "EQE300", "versao": "SUV" },
+    "2024": { "modelo": "EQE300", "versao": "SUV" },
+    "2025": { "modelo": "EQE 300", "versao": "SUV" }
+  },
+
+  "Eqe Suv 350": {
+    "2024": { "modelo": "EQE350", "versao": "SUV" },
+    "2025": { "modelo": "EQE 350", "versao": "SUV" }
+  },
+
+  "Eqe Suv 53 AMG": {
+    "2023": { "modelo": "AMG EQE53", "versao": "SUV" },
+    "2024": { "modelo": "AMG EQE53", "versao": "SUV" },
+    "2025": { "modelo": "AMG EQE 53", "versao": "SUV" }
+  },
+
+  "Eqs AMG 53": {
+    "2023": { "modelo": "AMG EQS 53 4M", "versao": "" },
+    "2024": { "modelo": "AMG EQS 53 4M", "versao": "" },
+    "2025": { "modelo": "AMG EQS 53 4M", "versao": "" }
+  },
+
+  "Eqs Suv 450 4Matic": {
+    "2024": { "modelo": "EQS450 4M", "versao": "" },
+    "2025": { "modelo": "EQS 450 4M", "versao": "" }
+  },
+
+
+  "G63 AMG 4.0 V8": {
+    "2023": { "modelo": "AMG G63 4M", "versao": "" },
+    "2024": { "modelo": "AMG G63 4M", "versao": "" },
+    "2025": { "modelo": "AMG G63 4M", "versao": "" },
+    "2026": { "modelo": "AMG G63 4M", "versao": "GRD" }
+  },
+
+  "G63 Grand Edition AMG 4.0 V8": {
+    "2024": { "modelo": "AMG G63 4M", "versao": "GRD" }
+  },
+
+  "G63 AMG Manufaktur 4.0 V8": {
+    "2025": { "modelo": "AMG G63", "versao": "MFKT" },
+    "2026": { "modelo": "AMG G63", "versao": "MFKT" }
+  },
+
+  "Gla 200 AMG Line 1.3": {
+    "2023": { "modelo": "GLA200", "versao": "AMG LINE(L7)" },
+    "2024": { "modelo": "GLA200", "versao": "AMG LINE" },
+    "2025": { "modelo": "GLA200", "versao": "AMG LINE" },
+    "2026": { "modelo": "GLA200", "versao": "AMG LINE" }
+  },
+
+  "Gla 200 Progressive 1.3": {
+    "2024": { "modelo": "GLA200", "versao": "PROGRESSIVE" },
+    "2025": { "modelo": "GLA200", "versao": "PROGRESSIVE" },
+    "2026": { "modelo": "GLA200", "versao": "PROGRESSIVE" }
+  },
+
+  "Gla 35 AMG 2.0 4Matic": {
+    "2023": { "modelo": "AMG GLA35 4M", "versao": "" },
+    "2024": { "modelo": "AMG GLA35 4M", "versao": "" },
+    "2025": { "modelo": "AMG GLA35 4M", "versao": "" },
+    "2026": { "modelo": "AMG GLA35 4M", "versao": "" }
+  },
+
+  "Glb 200 Progressive 1.3": {
+    "2023": { "modelo": "GLB200", "versao": "PROGRESSIVE(L7)" },
+    "2024": { "modelo": "GLB200", "versao": "PROGRESSIVE(L7)" },
+    "2025": { "modelo": "GLB 200", "versao": "PROGRESSIVE" }
+  },
+
+  "Glb 220 AMG Line 2.0 4Matic": {
+    "2024": { "modelo": "GLB220 4M", "versao": "AMG LINE" },
+    "2025": { "modelo": "GLB 220 4M", "versao": "AMG LINE" },
+    "2026": { "modelo": "GLB220 4M", "versao": "AMG LINE" }
+  },
+
+  "Glb 220 Progressive 2.0 4Matic": {
+    "2025": { "modelo": "GLB 220 4M", "versao": "PROGRESSIVE" },
+    "2026": { "modelo": "GLB220 4M", "versao": "PROGRESSIVE" }
+  },
+
+  "Glb 35 AMG 2.0 4Matic": {
+    "2023": { "modelo": "AMG GLB35 4M", "versao": "" },
+    "2024": { "modelo": "AMG GLB35 4M", "versao": "" },
+    "2025": { "modelo": "AMG GLB 35 4M", "versao": "" },
+    "2026": { "modelo": "AMG GLB35 4M", "versao": "" }
+  },
+
+  "Glc 300 Avantgarde 2.0": {
+    "2024": { "modelo": "GLC300 4M", "versao": "" },
+    "2025": { "modelo": "GLC300 4M", "versao": "" },
+    "2026": { "modelo": "GLC300 4M", "versao": "" }
+  },
+
+  "Glc 300 AMG Line 2.0": {
+    "2025": { "modelo": "GLC300 4M", "versao": "" },
+    "2026": { "modelo": "GLC300 4M", "versao": "" }
+  },
+
+  "Glc 43 AMG 2.0": {
+    "2024": { "modelo": "AMG GLC43", "versao": "" },
+    "2025": { "modelo": "AMG GLC 43", "versao": "" },
+    "2026": { "modelo": "AMG GLC43", "versao": "" }
+  },
+
+  "Glc 43 AMG 3.0 V6": {
+    "2024": { "modelo": "AMG GLC43", "versao": "" }
+  },
+
+  "Glc Coupe 300 2.0": {
+    "2023": { "modelo": "GLC300 4M", "versao": "Coupé" }
+  },
+
+  "Glc Coupe 300 AMG Line 2.0": {
+    "2023": { "modelo": "GLC300 4M", "versao": "Coupé" },
+    "2024": { "modelo": "GLC300 4M", "versao": "Coupé" },
+    "2025": { "modelo": "GLC300 4M", "versao": "Coupé" },
+    "2026": { "modelo": "GLC300 4M", "versao": "CO" }
+  },
+
+  "Glc Coupe 43 AMG 3.0 V6": {
+    "2023": { "modelo": "AMG GLC43", "versao": "Coupé" }
+  },
+
+  "Glc Coupe 43 AMG 2.0": {
+    "2024": { "modelo": "AMG GLC43", "versao": "Coupé" },
+    "2025": { "modelo": "AMG GLC 43", "versao": "Coupé" },
+    "2026": { "modelo": "AMG GLC43", "versao": "CO" }
+  },
+
+  "Glc Coupe 63 AMG S E Performance 2.0": {
+    "2025": { "modelo": "AMG GLC 63S EP", "versao": "" },
+    "2026": { "modelo": "AMG GLC63S EP", "versao": "" }
+  },
+
+  "Gle 400 D 3.0": {
+    "2023": { "modelo": "GLE400D", "versao": "" }
+  },
+
+  "Gle 450 D 3.0": {
+    "2024": { "modelo": "GLE450D 4M", "versao": "" },
+    "2025": { "modelo": "GLE450D 4M", "versao": "" },
+    "2026": { "modelo": "GLE450D", "versao": "AMGL" }
+  },
+
+  "Gle 53 AMG 3.0": {
+    "2023": { "modelo": "AMG GLE53 4M", "versao": "" },
+    "2024": { "modelo": "AMG GLE53 4M", "versao": "" },
+    "2025": { "modelo": "AMG GLE 53 4M", "versao": "" },
+    "2026": { "modelo": "AMG GLE53 4M", "versao": "" }
+  },
+
+  "Gle Coupe 400 D 3.0": {
+    "2023": { "modelo": "GLE400D", "versao": "Coupé" }
+  },
+
+  "Gle Coupe 450 D 3.0": {
+    "2024": { "modelo": "GLE450D 4M", "versao": "Coupé" },
+    "2025": { "modelo": "GLE450D 4M", "versao": "Coupé" },
+    "2026": { "modelo": "GLE450D", "versao": "CO AMGL" }
+  },
+
+  "Gle Coupe 63 S AMG 4.0 V8": {
+    "2023": { "modelo": "AMG GLE63 S CO", "versao": "Coupé" },
+    "2024": { "modelo": "AMG GLE63 S CO", "versao": "Coupé" },
+    "2025": { "modelo": "AMG GLE 63 S CO", "versao": "Coupé" }
+  },
+
+  "Gls 450 3.0": {
+    "2023": { "modelo": "GLS 450 4M", "versao": "" },
+    "2024": { "modelo": "GLS 450 4M", "versao": "" },
+    "2025": { "modelo": "GLS 450 4M", "versao": "" }
+  },
+
+  "Gls 450 AMG Line 3.0": {
+    "2023": { "modelo": "GLS 450 4M", "versao": "" },
+    "2025": { "modelo": "GLS 450 4M", "versao": "AMG L" },
+    "2026": { "modelo": "GLS450 4M", "versao": "AMG L" }
+  },
+
+  "Gt 63 AMG S E Performance 4.0 V8": {
+    "2024": { "modelo": "AMG GT63S EP", "versao": "" },
+    "2025": { "modelo": "AMG GT63S EP", "versao": "" },
+    "2026": { "modelo": "AMG GT63S EP", "versao": "" }
+  },
+
+  "Gt 4 Door 63 AMG S E Performance 4.0 V8": {
+    "2024": { "modelo": "AMG GT63S EP", "versao": "" },
+    "2025": { "modelo": "AMG GT63S EP", "versao": "2P" }
+  },
+
+  "S63 AMG E Performance 4.0 V8": {
+    "2024": { "modelo": "AMG S63 EP", "versao": "" },
+    "2025": { "modelo": "AMG S63 EP", "versao": "" },
+    "2026": { "modelo": "AMG S63 EP", "versao": "" }
+  },
+
+  "Sl 63 AMG S E Performance 4.0 V8": {
+    "2024": { "modelo": "AMG SL63S EP", "versao": "" },
+    "2025": { "modelo": "AMG SL63S EP", "versao": "" },
+    "2026": { "modelo": "AMG SL63S EP", "versao": "" }
+  }
+
+}

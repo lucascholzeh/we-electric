@@ -15,6 +15,11 @@ export function mergeWithInmetro(records, aliases, inmetroByYear) {
   const unmatched = [];
   let matched = 0;
 
+  // Índice case-insensitive: chave normalizada → chave original no objeto aliases
+  const aliasesIndex = new Map(
+    Object.keys(aliases).map((k) => [k.toUpperCase().trim(), k]),
+  );
+
   const merged = records.map((record) => {
     const yearMap = inmetroByYear.get(record.ano);
     if (!yearMap) {
@@ -22,7 +27,8 @@ export function mergeWithInmetro(records, aliases, inmetroByYear) {
       return record;
     }
 
-    const aliasEntry = aliases[record.modelo];
+    const aliasKey = aliasesIndex.get(record.modelo.toUpperCase().trim());
+    const aliasEntry = aliasKey != null ? aliases[aliasKey] : undefined;
     if (!aliasEntry) {
       unmatched.push({ modelo: record.modelo, ano: record.ano, motivo: MOTIVOS.SEM_ALIAS });
       return record;

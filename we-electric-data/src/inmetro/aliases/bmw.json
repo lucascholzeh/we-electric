@@ -1,0 +1,631 @@
+{
+  "_doc": "Aliases InMetro para BMW. Gerado automaticamente — revise entradas marcadas como auto-geradas.",
+  "235i Gran Coupe M xDrive 2.0": {
+    "2025": {
+      "modelo": "M235",
+      "versao": "xDrive"
+    },
+    "2026": {
+      "modelo": "M235",
+      "versao": "xDrive"
+    }
+  },
+  "320i M Sport 10th Anniversary Edition 2.0": {
+    "2025": {
+      "modelo": "320I",
+      "versao": "M Sport Flex"
+    }
+  },
+  "420i Cabriolet M Sport 2.0": {
+    "2023": {
+      "modelo": "420i",
+      "versao": "Cabrio"
+    },
+    "2024": {
+      "modelo": "420i",
+      "versao": "Cabrio"
+    },
+    "2025": {
+      "modelo": "420i",
+      "versao": "Cabrio"
+    },
+    "2026": {
+      "modelo": "420i",
+      "versao": "Cabrio"
+    }
+  },
+  "I4 eDrive35 M Sport": {
+    "2023": {
+      "modelo": "i4",
+      "versao": "eDrive35"
+    },
+    "2024": {
+      "modelo": "i4",
+      "versao": "eDrive35"
+    },
+    "2025": {
+      "modelo": "i4",
+      "versao": "eDrive35"
+    }
+  },
+  "I4 eDrive40": {
+    "2023": {
+      "modelo": "i4",
+      "versao": "40"
+    }
+  },
+  "I4 eDrive40 M Sport": {
+    "2024": {
+      "modelo": "i4",
+      "versao": "40"
+    },
+    "2025": {
+      "modelo": "i4",
+      "versao": "40"
+    }
+  },
+  "I7 xDrive60 M Sport": {
+    "2023": {
+      "modelo": "i7",
+      "versao": "xDrive60"
+    },
+    "2024": {
+      "modelo": "i7",
+      "versao": "xDrive60"
+    },
+    "2025": {
+      "modelo": "i7",
+      "versao": "xDrive60"
+    },
+    "2026": {
+      "modelo": "i7",
+      "versao": "xDrive60"
+    }
+  },
+  "Ix xDrive40": {
+    "2023": {
+      "modelo": "IX xDrive 40",
+      "versao": "-"
+    },
+    "2024": {
+      "modelo": "IX xDrive 40",
+      "versao": "-"
+    },
+    "2025": {
+      "modelo": "IX",
+      "versao": "xDrive 40"
+    }
+  },
+  "Ix xDrive50 Sport": {
+    "2023": {
+      "modelo": "IX xDrive 50",
+      "versao": "-"
+    },
+    "2024": {
+      "modelo": "IX xDrive 50",
+      "versao": "-"
+    },
+    "2025": {
+      "modelo": "IX",
+      "versao": "xDrive 50"
+    },
+    "2026": {
+      "modelo": "IX",
+      "versao": "xDrive 50"
+    }
+  },
+  "Ix1 eDrive20 X-Line": {
+    "2024": {
+      "modelo": "iX1",
+      "versao": "eDrive20"
+    },
+    "2025": {
+      "modelo": "iX1",
+      "versao": "eDrive20"
+    },
+    "2026": {
+      "modelo": "iX1",
+      "versao": "eDrive20"
+    }
+  },
+  "Ix1 xDrive30 M Sport": {
+    "2023": {
+      "modelo": "iX1",
+      "versao": "xDrive30"
+    },
+    "2024": {
+      "modelo": "iX1",
+      "versao": "xDrive30"
+    },
+    "2025": {
+      "modelo": "iX1",
+      "versao": "xDrive30"
+    },
+    "2026": {
+      "modelo": "iX1",
+      "versao": "xDrive30"
+    }
+  },
+  "Ix2 xDrive30 M Sport": {
+    "2024": {
+      "modelo": "iX2",
+      "versao": "xDrive30"
+    },
+    "2025": {
+      "modelo": "iX2",
+      "versao": "xDrive30 MSP"
+    },
+    "2026": {
+      "modelo": "iX2",
+      "versao": "xDrive30 MSP"
+    }
+  },
+  "Ix3 M Sport": {
+    "2023": {
+      "modelo": "iX3",
+      "versao": "-"
+    },
+    "2024": {
+      "modelo": "iX3",
+      "versao": "-"
+    },
+    "2025": {
+      "modelo": "iX3",
+      "versao": "-"
+    }
+  },
+  "X3 xDrive30e X-Line 2.0": {
+    "2023": {
+      "modelo": "X3",
+      "versao": "xDrive 30e"
+    },
+    "2024": {
+      "modelo": "X3",
+      "versao": "xDrive 30e"
+    }
+  },
+  "X3 xDrive30e M Sport 2.0": {
+    "2024": {
+      "modelo": "X3",
+      "versao": "xDrive 30e"
+    }
+  },
+  "X4 xDrive30i M Sport 2.0": {
+    "2023": {
+      "modelo": "X4",
+      "versao": "xDrive 30i"
+    },
+    "2024": {
+      "modelo": "X4",
+      "versao": "xDrive 30i"
+    },
+    "2025": {
+      "modelo": "X4",
+      "versao": "xDrive20i"
+    }
+  },
+  "X5 xDrive50e M Sport 3.0": {
+    "2023": {
+      "modelo": "X5",
+      "versao": "xDrive50e MSP"
+    },
+    "2024": {
+      "modelo": "X5",
+      "versao": "xDrive50e MSP"
+    },
+    "2025": {
+      "modelo": "X5",
+      "versao": "xDrive50e MSP"
+    },
+    "2026": {
+      "modelo": "X5",
+      "versao": "xDrive50e MSP"
+    }
+  },
+  "X5 xDrive50e X-Line 3.0": {
+    "2023": {
+      "modelo": "X5",
+      "versao": "xDrive50e XLINE"
+    },
+    "2024": {
+      "modelo": "X5",
+      "versao": "xDrive50e XLINE"
+    },
+    "2025": {
+      "modelo": "X5",
+      "versao": "xDrive50e XLINE"
+    },
+    "2026": {
+      "modelo": "X5",
+      "versao": "xDrive50e XLINE"
+    }
+  },
+  "X6 xDrive40i M Sport Dark Edition 3.0": {
+    "2025": {
+      "modelo": "X6",
+      "versao": "40I MSP DARK ED"
+    },
+    "2026": {
+      "modelo": "X6",
+      "versao": "40I MSP DARK ED"
+    }
+  },
+  "320i GP 2.0": {
+    "2023": {
+      "modelo": "320I",
+      "versao": "GP FLEX"
+    },
+    "2024": {
+      "modelo": "320I",
+      "versao": "GP FLEX"
+    },
+    "2025": {
+      "modelo": "320I",
+      "versao": "GP FLEX"
+    },
+    "2026": {
+      "modelo": "320I",
+      "versao": "GP FLEX"
+    }
+  },
+  "320i M Sport 2.0": {
+    "2023": {
+      "modelo": "320I",
+      "versao": "M SPORT FLEX"
+    },
+    "2024": {
+      "modelo": "320I",
+      "versao": "M SPORT FLEX"
+    },
+    "2025": {
+      "modelo": "320I",
+      "versao": "M SPORT FLEX"
+    },
+    "2026": {
+      "modelo": "320I",
+      "versao": "M SPORT FLEX"
+    }
+  },
+  "320i Sport GP 2.0": {
+    "2023": {
+      "modelo": "320I",
+      "versao": "SPORT GP FLEX"
+    },
+    "2024": {
+      "modelo": "320I",
+      "versao": "SPORT GP FLEX"
+    },
+    "2025": {
+      "modelo": "320I",
+      "versao": "SPORT GP FLEX"
+    },
+    "2026": {
+      "modelo": "320I",
+      "versao": "SPORT GP FLEX"
+    }
+  },
+  "330e M Sport 2.0": {
+    "2023": {
+      "modelo": "330e",
+      "versao": "-"
+    },
+    "2024": {
+      "modelo": "530E",
+      "versao": "M SPORT"
+    },
+    "2025": {
+      "modelo": "530E",
+      "versao": "M SPORT"
+    },
+    "2026": {
+      "modelo": "530E",
+      "versao": "M SPORT"
+    }
+  },
+  "530e Luxury 2.0": {
+    "2023": {
+      "modelo": "530e",
+      "versao": "-"
+    }
+  },
+  "530e M Sport 2.0": {
+    "2023": {
+      "modelo": "530e",
+      "versao": "-"
+    },
+    "2024": {
+      "modelo": "530E",
+      "versao": "M SPORT"
+    },
+    "2025": {
+      "modelo": "530E",
+      "versao": "M SPORT"
+    },
+    "2026": {
+      "modelo": "530E",
+      "versao": "M SPORT"
+    }
+  },
+  "530e M Sport Dark Edition 2.0": {
+    "2023": {
+      "modelo": "530e",
+      "versao": "-"
+    }
+  },
+  "I4 M50": {
+    "2023": {
+      "modelo": "I4",
+      "versao": "M50"
+    },
+    "2024": {
+      "modelo": "I4",
+      "versao": "M50"
+    },
+    "2025": {
+      "modelo": "I4",
+      "versao": "M50"
+    }
+  },
+  "I5 M60 xDrive": {
+    "2024": {
+      "modelo": "I5",
+      "versao": "M60 XDRIVE"
+    },
+    "2025": {
+      "modelo": "I5",
+      "versao": "M60 XDRIVE"
+    }
+  },
+  "Ix M60": {
+    "2023": {
+      "modelo": "IX",
+      "versao": "M60"
+    },
+    "2024": {
+      "modelo": "IX",
+      "versao": "M60"
+    }
+  },
+  "M2 3.0": {
+    "2024": {
+      "modelo": "M2",
+      "versao": "COUPE"
+    },
+    "2025": {
+      "modelo": "M2",
+      "versao": "COUPE"
+    },
+    "2026": {
+      "modelo": "M2",
+      "versao": "COUPE"
+    }
+  },
+  "M2 Track 3.0": {
+    "2024": {
+      "modelo": "M2",
+      "versao": "COUPE TRACK"
+    },
+    "2025": {
+      "modelo": "M2",
+      "versao": "COUPE TRACK"
+    },
+    "2026": {
+      "modelo": "M2",
+      "versao": "COUPE TRACK"
+    }
+  },
+  "M3 Competition 3.0": {
+    "2023": {
+      "modelo": "M3",
+      "versao": "COMPETITION"
+    },
+    "2024": {
+      "modelo": "M3",
+      "versao": "COMPETITION"
+    },
+    "2025": {
+      "modelo": "M3",
+      "versao": "COMPETITION"
+    },
+    "2026": {
+      "modelo": "M3",
+      "versao": "COMPETITION"
+    }
+  },
+  "M3 Competition 50 Years 3.0": {
+    "2023": {
+      "modelo": "M3",
+      "versao": "COMPETITION"
+    }
+  },
+  "M3 Competition Track 3.0": {
+    "2024": {
+      "modelo": "M3",
+      "versao": "COMPETITION"
+    },
+    "2025": {
+      "modelo": "M3",
+      "versao": "COMPETITION"
+    },
+    "2026": {
+      "modelo": "M3",
+      "versao": "COMPETITION"
+    }
+  },
+  "M3 CS 3.0": {
+    "2024": {
+      "modelo": "M3",
+      "versao": "CS"
+    }
+  },
+  "M4 CS 3.0": {
+    "2024": {
+      "modelo": "M4",
+      "versao": "CS"
+    }
+  },
+  "X1 sDrive20i M Sport 2.0": {
+    "2023": {
+      "modelo": "X1",
+      "versao": "SDRIVE 20I M SPORT"
+    },
+    "2024": {
+      "modelo": "X1",
+      "versao": "SDRIVE 20I M SPORT"
+    },
+    "2025": {
+      "modelo": "X1",
+      "versao": "S20I M SPORT"
+    },
+    "2026": {
+      "modelo": "X1",
+      "versao": "S20I M SPORT"
+    }
+  },
+  "X1 sDrive20i X-Line 2.0": {
+    "2023": {
+      "modelo": "X1",
+      "versao": "SDRIVE 20I X LINE"
+    },
+    "2024": {
+      "modelo": "X1",
+      "versao": "SDRIVE 20I X LINE"
+    },
+    "2025": {
+      "modelo": "X1",
+      "versao": "S20I X LINE"
+    },
+    "2026": {
+      "modelo": "X1",
+      "versao": "S20I X LINE"
+    }
+  },
+  "X1 sDrive20i GP 2.0": {
+    "2025": {
+      "modelo": "X1",
+      "versao": "S20I GP"
+    },
+    "2026": {
+      "modelo": "X1",
+      "versao": "S20I GP"
+    }
+  },
+  "X2 xDrive20i M Sport 2.0": {
+    "2024": {
+      "modelo": "X2",
+      "versao": "xDrive20i"
+    },
+    "2025": {
+      "modelo": "X2",
+      "versao": "xDrive20i MSP"
+    },
+    "2026": {
+      "modelo": "X2",
+      "versao": "xDrive20i MSP"
+    }
+  },
+  "X2 M35i 2.0": {
+    "2025": {
+      "modelo": "X2",
+      "versao": "M35I"
+    },
+    "2026": {
+      "modelo": "X2",
+      "versao": "M35I"
+    }
+  },
+  "X3 M40i 3.0": {
+    "2023": {
+      "modelo": "X3",
+      "versao": "M40I"
+    },
+    "2024": {
+      "modelo": "X3",
+      "versao": "M40I"
+    }
+  },
+  "X3 M50i 3.0": {
+    "2025": {
+      "modelo": "X3",
+      "versao": "M50I"
+    },
+    "2026": {
+      "modelo": "X3",
+      "versao": "M50I"
+    }
+  },
+  "X3 30 xDrive M Sport 2.0": {
+    "2026": {
+      "modelo": "X3",
+      "versao": "30 XDRIVE"
+    }
+  },
+  "X4 M40i 3.0": {
+    "2023": {
+      "modelo": "X4",
+      "versao": "M40I"
+    },
+    "2024": {
+      "modelo": "X4",
+      "versao": "M40I"
+    }
+  },
+  "X4 xDrive20i M Sport 2.0": {
+    "2025": {
+      "modelo": "X4",
+      "versao": "XDRIVE20I"
+    }
+  },
+  "X5 xDrive45e M Sport 3.0": {
+    "2023": {
+      "modelo": "X5",
+      "versao": "XDRIVE45E"
+    }
+  },
+  "X6 M Competition 4.4 V8": {
+    "2023": {
+      "modelo": "X6",
+      "versao": "M COMPETITION"
+    },
+    "2024": {
+      "modelo": "X6",
+      "versao": "M COMPETITION"
+    }
+  },
+  "X6 M Competition 50 Years 4.4 V8": {
+    "2023": {
+      "modelo": "X6",
+      "versao": "M COMPETITION"
+    }
+  },
+  "X6 xDrive40i M Sport 3.0": {
+    "2023": {
+      "modelo": "X6",
+      "versao": "xDrive 40i"
+    },
+    "2024": {
+      "modelo": "X6",
+      "versao": "xDrive40i"
+    },
+    "2025": {
+      "modelo": "X6",
+      "versao": "xDrive40i MSP"
+    },
+    "2026": {
+      "modelo": "X6",
+      "versao": "xDrive40i MSP"
+    }
+  },
+  "X7 M60i 4.4 V8": {
+    "2024": {
+      "modelo": "X7",
+      "versao": "M60i xDrive"
+    }
+  },
+  "X7 xDrive40i M Sport 3.0": {
+    "2026": {
+      "modelo": "X7",
+      "versao": "XDRIVE40I"
+    }
+  }
+}

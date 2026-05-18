@@ -100,7 +100,23 @@ CREATE INDEX IF NOT EXISTS idx_combustion_trgm
     (lower(marca || ' ' || nome)) gin_trgm_ops
   );
 
--- 7. Tabela de marcas a combustão (populada via seed da API AutoData)
+-- 7. Renomear consumo_eletrico → consumo_cidade_eletrico e adicionar consumo_estrada_eletrico
+-- (refactor e657d31: consumo_eletrico foi dividido em duas colunas distintas)
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_name = 'car_specs' AND column_name = 'consumo_eletrico'
+  ) THEN
+    ALTER TABLE car_specs RENAME COLUMN consumo_eletrico TO consumo_cidade_eletrico;
+  END IF;
+END
+$$;
+ALTER TABLE car_specs
+  ADD COLUMN IF NOT EXISTS consumo_cidade_eletrico  NUMERIC(5,2),
+  ADD COLUMN IF NOT EXISTS consumo_estrada_eletrico NUMERIC(5,2);
+
+-- 8. Tabela de marcas a combustão (populada via seed da API AutoData)
 CREATE TABLE IF NOT EXISTS combustion_brands (
   id         SERIAL PRIMARY KEY,
   nome       VARCHAR(100) NOT NULL UNIQUE,

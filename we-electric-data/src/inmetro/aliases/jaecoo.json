@@ -1,0 +1,15 @@
+{
+  "_doc": "Aliases InMetro para JAECOO. Gerado automaticamente — revise entradas marcadas como auto-geradas.",
+  "Jaecoo 7 7 Luxury 1.5 PHEV": {
+    "2026": {
+      "modelo": "7",
+      "versao": "LUXURY"
+    }
+  },
+  "Jaecoo 7 7 Prestige 1.5 PHEV": {
+    "2026": {
+      "modelo": "7",
+      "versao": "PRESTIGE"
+    }
+  }
+}

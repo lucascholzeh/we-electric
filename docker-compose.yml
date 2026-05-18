@@ -30,7 +30,13 @@ services:
       BRAND_URL: "${BRAND_URL:-}"
       LOG_LEVEL: ${LOG_LEVEL:-info}
       MODEL_FILTER: "${MODEL_FILTER:-}"
+      VERSION_URLS: "${VERSION_URLS:-}"
+      YEAR_FILTER: "${YEAR_FILTER:-}"
     volumes:
       # A planilha do InMetro fica fora da imagem para você poder trocá-la sem rebuild.
       - ./we-electric-data/inmetro:/app/inmetro:ro
+      # Aliases ficam fora da imagem: editáveis sem rebuild, e auto-gerados são persistidos.
+      - ./we-electric-data/src/inmetro/aliases:/app/src/inmetro/aliases
+      # Reports de unmatched persistem na máquina host após o container ser destruído.
+      - ./we-electric-data/reports:/app/reports
 

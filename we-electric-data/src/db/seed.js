@@ -144,7 +144,7 @@ export async function seedRecords(records, brandName) {
 
     await client.query('COMMIT');
     logger.info({ brandName, upserted }, 'Seed concluído');
-    return inserted;
+    return upserted;
   } catch (err) {
     await client.query('ROLLBACK');
     logger.error({ err }, 'Seed falhou — rollback executado');

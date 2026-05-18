@@ -1,0 +1,416 @@
+{
+  "_doc": "Aliases InMetro para LAND-ROVER. Gerado automaticamente — revise entradas marcadas como auto-geradas.",
+  "Defender 110 HSE 3.0 MHEV": {
+    "2023": {
+      "modelo": "DEFENDER 110",
+      "versao": "HSE"
+    },
+    "2024": {
+      "modelo": "DEFENDER 110",
+      "versao": "HSE"
+    }
+  },
+  "Defender 110 75th Limited Edition 3.0 MHEV": {
+    "2023": {
+      "modelo": "DEFENDER 110",
+      "versao": "LE75TH"
+    }
+  },
+  "Defender 110 HSE X-Dynamic 3.0 MHEV": {
+    "2023": {
+      "modelo": "DEFENDER 110",
+      "versao": "HSE XD"
+    },
+    "2024": {
+      "modelo": "DEFENDER 110",
+      "versao": "HSE XD"
+    },
+    "2025": {
+      "modelo": "DEFENDER 110 D350",
+      "versao": "HSE XD"
+    },
+    "2026": {
+      "modelo": "DEFENDER 110 D350",
+      "versao": "HSEXD 7L"
+    }
+  },
+  "Defender 110 S X-Dynamic 3.0 MHEV": {
+    "2023": {
+      "modelo": "DEFENDER 110",
+      "versao": "X"
+    }
+  },
+  "Defender 110 SE X-Dynamic 3.0 MHEV": {
+    "2023": {
+      "modelo": "DEFENDER 110",
+      "versao": "SE"
+    }
+  },
+  "Defender 110 X 3.0 MHEV": {
+    "2023": {
+      "modelo": "DEFENDER 110",
+      "versao": "X"
+    },
+    "2024": {
+      "modelo": "DEFENDER 110",
+      "versao": "X"
+    },
+    "2025": {
+      "modelo": "DEFENDER 110 D350",
+      "versao": "X"
+    },
+    "2026": {
+      "modelo": "DEFENDER 110 D350",
+      "versao": "X 7L"
+    }
+  },
+  "Defender 130 Outbound 3.0 MHEV": {
+    "2024": {
+      "modelo": "DEFENDER 130",
+      "versao": "OB"
+    }
+  },
+  "Defender 130 S X-Dynamic 3.0 MHEV": {
+    "2023": {
+      "modelo": "DEFENDER 130",
+      "versao": "S"
+    }
+  },
+  "Defender 130 X 3.0 MHEV": {
+    "2023": {
+      "modelo": "DEFENDER 130",
+      "versao": "X"
+    },
+    "2024": {
+      "modelo": "DEFENDER 130",
+      "versao": "X"
+    },
+    "2025": {
+      "modelo": "DEFENDER 130 D350",
+      "versao": "X"
+    },
+    "2026": {
+      "modelo": "DEFENDER 130 D350",
+      "versao": "X"
+    }
+  },
+  "Defender 90 HSE 3.0 MHEV": {
+    "2023": {
+      "modelo": "DEFENDER 90",
+      "versao": "HSE"
+    },
+    "2024": {
+      "modelo": "DEFENDER 90",
+      "versao": "HSE"
+    },
+    "2025": {
+      "modelo": "DEFENDER 90 D350",
+      "versao": "HSE"
+    }
+  },
+  "Defender 90 HSE X-Dynamic 3.0 MHEV": {
+    "2025": {
+      "modelo": "DEFENDER 90 D350",
+      "versao": "HSE XD"
+    },
+    "2026": {
+      "modelo": "DEFENDER 90 D350",
+      "versao": "HSE XD"
+    }
+  },
+  "Defender 90 S 3.0 MHEV": {
+    "2023": {
+      "modelo": "DEFENDER 90",
+      "versao": "S"
+    }
+  },
+  "Defender 110 HSE X-Dynamic 2.0 PHEV": {
+    "2024": {
+      "modelo": "DEFENDER 110",
+      "versao": "PHEV X"
+    }
+  },
+  "Defender 110 X 2.0 PHEV": {
+    "2024": {
+      "modelo": "DEFENDER 110",
+      "versao": "PHEV X"
+    }
+  },
+  "Defender 110 Trophy Edition 3.0 MHEV": {
+    "2026": {
+      "modelo": "DEFENDER 110 D350",
+      "versao": "TROPHY"
+    }
+  },
+  "Discovery Metropolitan 3.0 MHEV": {},
+  "Discovery R-Dynamic HSE 3.0 MHEV": {
+    "2023": {
+      "modelo": "DISCOVERY",
+      "versao": "D300 HSERD"
+    },
+    "2024": {
+      "modelo": "DISCOVERY",
+      "versao": "D300 HSED"
+    },
+    "2025": {
+      "modelo": "DISCOVERY",
+      "versao": "D350 HSED"
+    }
+  },
+  "Discovery R-Dynamic S 3.0 MHEV": {
+    "2023": {
+      "modelo": "DISCOVERY",
+      "versao": "D300 SERD"
+    }
+  },
+  "Discovery Tempest 3.0 MHEV": {
+    "2026": {
+      "modelo": "DISCOVERY",
+      "versao": "D350 TEMPEST"
+    }
+  },
+  "Discovery Sport Landmark 2.0 Si4": {
+    "2026": {
+      "modelo": "DISCOVERY SPORT",
+      "versao": "P250FF LE"
+    }
+  },
+  "Discovery Sport R-Dynamic SE 2.0 MHEV": {
+    "2023": {
+      "modelo": "DISCOVERY SPORT",
+      "versao": "D200 SE RD"
+    },
+    "2024": {
+      "modelo": "DISCOVERY SPORT",
+      "versao": "D200 SE D"
+    }
+  },
+  "Discovery Sport R-Dynamic SE 2.0 Si4": {
+    "2023": {
+      "modelo": "DISCOVERY SPORT",
+      "versao": "P250FF SE RD"
+    }
+  },
+  "Discovery Sport SE Dynamic 2.0 MHEV": {
+    "2024": {
+      "modelo": "DISCOVERY SPORT",
+      "versao": "D200 SE D"
+    }
+  },
+  "Discovery Sport SE Dynamic 2.0 Si4": {
+    "2024": {
+      "modelo": "DISCOVERY SPORT",
+      "versao": "P250FF SE D"
+    },
+    "2025": {
+      "modelo": "DISCOVERY SPORT",
+      "versao": "P250FF SE D"
+    }
+  },
+  "Discovery Sport S 2.0 MHEV": {
+    "2023": {
+      "modelo": "DISCOVERY SPORT",
+      "versao": "P250FF S"
+    }
+  },
+  "Discovery Sport S 2.0 Si4": {
+    "2023": {
+      "modelo": "DISCOVERY SPORT",
+      "versao": "P250FF S"
+    }
+  },
+  "Discovery Sport SE 2.0 MHEV": {
+    "2023": {
+      "modelo": "DISCOVERY SPORT",
+      "versao": "P250FF SE"
+    }
+  },
+  "Discovery Sport SE 2.0 Si4": {
+    "2023": {
+      "modelo": "DISCOVERY SPORT",
+      "versao": "P250FF SE"
+    }
+  },
+  "Evoque Autobiography 2.0 Si4": {
+    "2026": {
+      "modelo": "EVOQUE",
+      "versao": "P250FF AB"
+    }
+  },
+  "Evoque HSE Dynamic 2.0 Si4": {
+    "2024": {
+      "modelo": "EVOQUE",
+      "versao": "P250FF HSE D"
+    }
+  },
+  "Evoque HSE R-Dynamic 2.0 Si4": {
+    "2023": {
+      "modelo": "EVOQUE",
+      "versao": "P250FF HSERD"
+    }
+  },
+  "Evoque SE 2.0 Si4": {
+    "2023": {
+      "modelo": "EVOQUE",
+      "versao": "P250FF SE"
+    }
+  },
+  "Range Rover Autobiography 3.0 MHEV": {
+    "2023": {
+      "modelo": "RANGE ROVER",
+      "versao": "D350 AB"
+    },
+    "2024": {
+      "modelo": "RANGE ROVER",
+      "versao": "D350 AB"
+    }
+  },
+  "Range Rover Autobiography 4.4 V8": {
+    "2023": {
+      "modelo": "RANGE ROVER",
+      "versao": "P530 AB"
+    }
+  },
+  "Range Rover First Edition 3.0 MHEV": {
+    "2023": {
+      "modelo": "RANGE ROVER",
+      "versao": "D350 LE"
+    }
+  },
+  "Range Rover First Edition 4.4 V8": {
+    "2023": {
+      "modelo": "RANGE ROVER",
+      "versao": "P530 LE"
+    }
+  },
+  "Range Rover HSE 3.0 PHEV": {
+    "2023": {
+      "modelo": "RANGE ROVER",
+      "versao": "D350 HSE"
+    }
+  },
+  "Range Rover SE 3.0 MHEV": {
+    "2023": {
+      "modelo": "RANGE ROVER",
+      "versao": "D350 SE"
+    }
+  },
+  "Range Rover SE 3.0 PHEV": {
+    "2023": {
+      "modelo": "RANGE ROVER",
+      "versao": "D350 SE"
+    }
+  },
+  "Range Rover SE 4.4 V8": {
+    "2023": {
+      "modelo": "RANGE ROVER",
+      "versao": "P530 SE"
+    }
+  },
+  "Range Rover SV 3.0 MHEV": {
+    "2023": {
+      "modelo": "RANGE ROVER",
+      "versao": "D350 SV"
+    },
+    "2024": {
+      "modelo": "RANGE ROVER",
+      "versao": "D350 SV"
+    }
+  },
+  "Range Rover SV 4.4 V8": {
+    "2023": {
+      "modelo": "RANGE ROVER",
+      "versao": "P530 SV"
+    }
+  },
+  "Range Rover Autobiography 3.0 PHEV": {
+    "2025": {
+      "modelo": "RANGE ROVER",
+      "versao": "PHEV SV"
+    }
+  },
+  "Range Rover SV 3.0 PHEV": {
+    "2025": {
+      "modelo": "RANGE ROVER",
+      "versao": "PHEV SV"
+    }
+  },
+  "Range Rover Sport Autobiography 3.0 MHEV": {
+    "2024": {
+      "modelo": "RANGE ROVER SPORT",
+      "versao": "D350 AB"
+    }
+  },
+  "Range Rover Sport First Edition 3.0 MHEV": {
+    "2023": {
+      "modelo": "RANGE ROVER SPORT",
+      "versao": "D350 LE"
+    }
+  },
+  "Range Rover Sport Dynamic HSE 3.0 MHEV": {
+    "2023": {
+      "modelo": "RANGE ROVER SPORT",
+      "versao": "3.0 TD HSE"
+    }
+  },
+  "Range Rover Sport Dynamic HSE 3.0 PHEV": {
+    "2023": {
+      "modelo": "RANGE ROVER SPORT",
+      "versao": "3.0 TD HSE"
+    },
+    "2025": {
+      "modelo": "RANGE ROVER",
+      "versao": "PHEV HSE"
+    }
+  },
+  "Range Rover Sport HSE 3.0 MHEV": {
+    "2023": {
+      "modelo": "RANGE ROVER SPORT",
+      "versao": "3.0 TD HSE"
+    }
+  },
+  "Range Rover Sport SE 3.0 MHEV": {
+    "2023": {
+      "modelo": "RANGE ROVER SPORT",
+      "versao": "3.0 TD SE"
+    }
+  },
+  "Range Rover Sport Autobiography 3.0 PHEV": {
+    "2025": {
+      "modelo": "RANGE ROVER SPORT",
+      "versao": "PHEV S"
+    }
+  },
+  "Velar R-Dynamic HSE 3.0": {
+    "2023": {
+      "modelo": "VELAR",
+      "versao": "P340 HSE RDYN"
+    },
+    "2024": {
+      "modelo": "VELAR",
+      "versao": "P340 HSE RDYN"
+    }
+  },
+  "Velar R-Dynamic HSE 2.0 PHEV": {
+    "2023": {
+      "modelo": "VELAR",
+      "versao": "PHEV HSE RDYN"
+    },
+    "2024": {
+      "modelo": "VELAR",
+      "versao": "PHEV HSE RDYN"
+    }
+  },
+  "Velar R-Dynamic S 2.0 PHEV": {
+    "2023": {
+      "modelo": "VELAR",
+      "versao": "PHEV S"
+    }
+  },
+  "Velar Autobiography 2.0 PHEV": {
+    "2026": {
+      "modelo": "VELAR",
+      "versao": "PHEV AB"
+    }
+  }
+}
