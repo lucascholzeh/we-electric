@@ -13,6 +13,12 @@ const BRAND_NAME_MAP = {
   'CHERY': 'CAOA CHERY',
 };
 
+// Normaliza o nome da marca como vem na planilha para o nome canônico usado no pipeline.
+// Necessário porque algumas planilhas usam abreviações inconsistentes (ex.: 2026 usa "VW").
+const SHEET_BRAND_NORMALIZE = {
+  'VW': 'VOLKSWAGEN',
+};
+
 /**
  * Lê todos os .xlsx em `inmetro/` e devolve:
  *   { years: number[], byYear: Map<ano, Map<"MODELO||VERSAO", dados>> }
@@ -86,8 +92,9 @@ export async function loadInmetroData(brandName) {
       const row = rows[i];
       if (!row) continue;
 
-      const marca = row[idx.marca];
-      if (!marca || String(marca).toUpperCase().trim() !== targetMarca) continue;
+      const marcaRaw = String(row[idx.marca] ?? '').toUpperCase().trim();
+      const marca = SHEET_BRAND_NORMALIZE[marcaRaw] ?? marcaRaw;
+      if (!marca || marca !== targetMarca) continue;
 
       const modelo = norm(row[idx.modelo]);
       const versao = norm(row[idx.versao]);
@@ -133,7 +140,7 @@ export async function loadInmetroData(brandName) {
 
 function norm(v) {
   if (v === null || v === undefined) return '';
-  return String(v).toUpperCase().trim();
+  return String(v).replace(/\r\n/g, '\n').toUpperCase().trim();
 }
 
 function toFloat(v) {
