@@ -267,11 +267,52 @@ export function calcularMatchScore(perfil, veiculo) {
   return { total: clamp(total), dimensoes, justificativa }
 }
 
+// Chave de "família" do modelo: marca + primeira palavra do modelo
+// (ex: BYD Dolphin, BYD Dolphin Diamond e BYD Dolphin EV → "byd|dolphin").
+// Permite deduplicar o ranking para que o mesmo modelo (em variantes/anos
+// diferentes) não apareça mais de uma vez.
+export function familiaModelo(veiculo) {
+  const marca = (veiculo?.marca || '').trim().toLowerCase()
+  const modelo = (veiculo?.modelo || '').trim().toLowerCase()
+  const base = modelo.split(/\s+/)[0] || modelo
+  return `${marca}|${base}`
+}
+
 export function rankearVeiculos(perfil, veiculos) {
-  return veiculos
-    .map((veiculo) => ({
-      veiculo,
-      score: calcularMatchScore(perfil, veiculo),
+  const pontuados = veiculos.map((veiculo) => ({
+    veiculo,
+    score: calcularMatchScore(perfil, veiculo),
+  }))
+
+  // Agrupa por família e mantém apenas a melhor variante por família no topo,
+  // mas expõe todas as variantes (ordenadas por ano desc, depois score) para
+  // permitir troca no card.
+  const grupos = new Map()
+  for (const item of pontuados) {
+    const chave = familiaModelo(item.veiculo)
+    const atual = grupos.get(chave)
+    if (!atual || item.score.total > atual.melhor.score.total) {
+      grupos.set(chave, {
+        melhor: atual ? (item.score.total > atual.melhor.score.total ? item : atual.melhor) : item,
+        variantes: atual ? [...atual.variantes, item] : [item],
+      })
+    } else {
+      atual.variantes.push(item)
+    }
+  }
+
+  return Array.from(grupos.values())
+    .map(({ melhor, variantes }) => ({
+      ...melhor,
+      variantes: variantes
+        .slice()
+        .sort((a, b) => {
+          const anoA = a.veiculo.ano || 0
+          const anoB = b.veiculo.ano || 0
+          if (anoB !== anoA) return anoB - anoA
+          return b.score.total - a.score.total
+        })
+        .map((v) => ({ veiculo: v.veiculo, score: v.score })),
     }))
     .sort((a, b) => b.score.total - a.score.total)
     .slice(0, 3)

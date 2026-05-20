@@ -5,11 +5,12 @@
       :key="metrica.chave"
       class="space-y-2"
     >
-      <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-gray-300">
-        {{ metrica.label }}
-      </h4>
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-mono-label text-gray-400">{{ metrica.label }}</span>
+        <span class="flex-1 h-px bg-surface-line" />
+      </div>
 
-      <ul class="space-y-2">
+      <ul class="space-y-2.5">
         <li
           v-for="(item, idx) in linhasMetrica(metrica)"
           :key="idx"
@@ -22,24 +23,22 @@
             {{ item.modeloNome }}
           </span>
 
-          <div
-            class="relative h-2.5 bg-surface2 rounded-full overflow-hidden border border-surface3/60"
-          >
+          <div class="relative h-2 bg-surface2/80 rounded-full overflow-hidden">
             <div
               v-if="item.percentual != null"
               class="absolute inset-y-0 left-0 rounded-full transition-all duration-700 ease-out"
               :style="{
                 width: item.percentual + '%',
                 background: item.melhor
-                  ? 'linear-gradient(90deg, #8CC63F88, #8CC63F)'
-                  : 'linear-gradient(90deg, #ffffff22, #ffffff66)',
+                  ? 'linear-gradient(90deg, #A3E63555, #A3E635)'
+                  : 'linear-gradient(90deg, #ffffff18, #ffffff44)',
               }"
             />
           </div>
 
           <div class="text-right whitespace-nowrap min-w-[72px]">
             <span
-              class="font-heading font-bold text-xs md:text-sm"
+              class="font-mono-feature font-bold text-xs md:text-sm"
               :class="item.melhor ? 'text-primary' : 'text-off-white'"
             >
               {{ item.valor != null ? item.label : '—' }}

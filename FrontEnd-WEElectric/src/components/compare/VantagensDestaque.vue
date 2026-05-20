@@ -28,52 +28,37 @@
           ? 'border border-primary/40 border-l-[3px] border-l-primary'
           : 'border border-surface3'"
       >
-        <!-- Header do card: imagem + nome + chip -->
-        <div class="flex items-center gap-3">
+        <!-- Header editorial: monograma + nome + chip -->
+        <div class="flex items-center gap-4">
+          <!-- Monograma tipográfico no lugar da foto -->
           <div
-            class="shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-lg
-                   bg-surface border border-surface3 overflow-hidden
-                   flex items-center justify-center"
-            :style="{ borderColor: card.cor + '55' }"
+            class="shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-lg border
+                   grid place-items-center font-heading font-extrabold text-2xl md:text-3xl tracking-[-0.05em] leading-none"
+            :style="{
+              background: card.cor + '1a',
+              borderColor: card.cor + '55',
+              color: card.cor,
+            }"
           >
-            <img
-              v-if="card.modelo.imagem_url"
-              :src="card.modelo.imagem_url"
-              :alt="`${card.modelo.marca} ${card.modelo.modelo}`"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-            <svg
-              v-else
-              xmlns="http://www.w3.org/2000/svg"
-              class="w-6 h-6 text-gray-600"
-              fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0zM3 9l1.5-4.5h15L21 9m-18 0h18m-18 0v8h2m14-8v8h2"/>
-            </svg>
+            {{ monograma(card.modelo) }}
           </div>
           <div class="min-w-0 flex-1">
-            <h4 class="font-heading font-bold text-sm md:text-base text-off-white truncate">
-              {{ card.modelo.marca }} {{ card.modelo.modelo }}
+            <p
+              class="font-mono text-[10px] uppercase tracking-[0.2em] mb-0.5"
+              :style="{ color: card.cor }"
+            >
+              {{ combustivelLabel(card.modelo) }}
+            </p>
+            <h4 class="font-heading font-bold text-base md:text-lg text-off-white leading-tight truncate">
+              {{ card.modelo.marca }}
+              <span class="text-gray-400 font-medium"> {{ card.modelo.modelo }}</span>
             </h4>
-            <div class="flex items-center gap-2 mt-1 flex-wrap">
-              <span
-                class="inline-block px-2 py-0.5 rounded text-[9px] uppercase tracking-wider font-bold"
-                :style="{
-                  background: card.cor + '1a',
-                  color: card.cor,
-                  border: `1px solid ${card.cor}55`,
-                }"
-              >
-                {{ combustivelLabel(card.modelo) }}
-              </span>
-              <span
-                v-if="card.ehVencedorGeral"
-                class="font-body text-[10px] uppercase tracking-wider text-primary font-bold"
-              >
-                Vencedor geral
-              </span>
-            </div>
+            <p
+              v-if="card.ehVencedorGeral"
+              class="font-mono text-[10px] uppercase tracking-[0.2em] text-primary font-bold mt-1.5"
+            >
+              ◆ Vencedor geral
+            </p>
           </div>
         </div>
 
@@ -146,6 +131,16 @@ const gridClass = computed(() => {
   if (n === 2) return 'md:grid-cols-2'
   return 'md:grid-cols-2 lg:grid-cols-3'
 })
+
+function monograma(modelo) {
+  const marca = (modelo?.marca || '').trim()
+  if (!marca) return '··'
+  const partes = marca.split(/\s+/).filter(Boolean)
+  if (partes.length >= 2) {
+    return (partes[0][0] + partes[1][0]).toUpperCase()
+  }
+  return marca.slice(0, 2).toUpperCase()
+}
 
 const ICONES = {
   estrada: 'M2 12h20M5 12V7m14 5V7M8 12v5m8-5v5',

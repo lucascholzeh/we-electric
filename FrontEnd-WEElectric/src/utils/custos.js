@@ -4,8 +4,8 @@ export const PRECO_ENERGIA_POSTO = 2.20
 export const KM_MENSAL_PADRAO = 1500
 
 // Paleta para distinguir até 3 modelos comparados em gráficos (radar, TCO, etc).
-// Para print/PDF, versões darker em PainelResultados.vue (#5a9e1a, #1e40af, #b45309).
-export const MODELO_CORES = ['#8CC63F', '#3B82F6', '#F59E0B']
+// Verde WE (marca) + dourado + ciano-poeirento — quente-frio com o primary protagonista, todos passando contraste 4.5:1 sobre #111.
+export const MODELO_CORES = ['#A3E635', '#FCD34D', '#6FB5C9']
 
 function num(v) {
   if (v === null || v === undefined || v === '') return null

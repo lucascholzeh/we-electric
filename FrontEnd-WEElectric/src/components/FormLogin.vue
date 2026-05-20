@@ -5,29 +5,29 @@
     </div>
 
     <div>
-      <label for="login-email" class="block font-body text-sm text-gray-300 mb-1.5">Email</label>
+      <label for="login-email" class="block text-mono-label text-gray-400 mb-2">Email</label>
       <input
         id="login-email"
         v-model="email"
         type="email"
         placeholder="seu@email.com"
-        class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-               font-body text-sm placeholder-gray-500
-               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+        class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
+               font-body text-sm placeholder-gray-600
+               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                transition-colors duration-200"
       />
     </div>
 
     <div>
-      <label for="login-senha" class="block font-body text-sm text-gray-300 mb-1.5">Senha</label>
+      <label for="login-senha" class="block text-mono-label text-gray-400 mb-2">Senha</label>
       <input
         id="login-senha"
         v-model="senha"
         type="password"
         placeholder="Sua senha"
-        class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-               font-body text-sm placeholder-gray-500
-               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+        class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
+               font-body text-sm placeholder-gray-600
+               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                transition-colors duration-200"
       />
     </div>

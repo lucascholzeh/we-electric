@@ -6,15 +6,15 @@
 
     <!-- Nome completo -->
     <div>
-      <label for="reg-nome" class="block font-body text-sm text-gray-300 mb-1.5">Nome completo</label>
+      <label for="reg-nome" class="block text-mono-label text-gray-400 mb-2">Nome completo</label>
       <input
         id="reg-nome"
         v-model="form.nome_completo"
         type="text"
         placeholder="Seu nome completo"
-        class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-               font-body text-sm placeholder-gray-500
-               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+        class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
+               font-body text-sm placeholder-gray-600
+               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                transition-colors duration-200"
       />
       <p v-if="erros.nome_completo" class="text-red-400 text-xs mt-1 font-body">{{ erros.nome_completo }}</p>
@@ -22,13 +22,13 @@
 
     <!-- Sexo -->
     <div class="relative overflow-hidden">
-      <label for="reg-sexo" class="block font-body text-sm text-gray-300 mb-1.5">Sexo</label>
+      <label for="reg-sexo" class="block text-mono-label text-gray-400 mb-2">Sexo</label>
       <select
         id="reg-sexo"
         v-model="form.sexo"
-        class="w-full px-4 pr-10 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
+        class="w-full px-4 pr-10 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
                font-body text-sm
-               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                transition-colors duration-200
                appearance-none box-border"
       >
@@ -46,12 +46,12 @@
 
     <!-- Data de nascimento -->
     <div>
-      <label for="reg-nascimento" class="block font-body text-sm text-gray-300 mb-1.5">Data de nascimento</label>
+      <label for="reg-nascimento" class="block text-mono-label text-gray-400 mb-2">Data de nascimento</label>
       <input
         id="reg-nascimento"
         v-model="form.data_nascimento"
         type="date"
-        class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
+        class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
                font-body text-sm
                focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
                transition-colors duration-200"
@@ -61,15 +61,15 @@
 
     <!-- Email -->
     <div>
-      <label for="reg-email" class="block font-body text-sm text-gray-300 mb-1.5">Email</label>
+      <label for="reg-email" class="block text-mono-label text-gray-400 mb-2">Email</label>
       <input
         id="reg-email"
         v-model="form.email"
         type="email"
         placeholder="seu@email.com"
-        class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-               font-body text-sm placeholder-gray-500
-               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+        class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
+               font-body text-sm placeholder-gray-600
+               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                transition-colors duration-200"
       />
       <p v-if="erros.email" class="text-red-400 text-xs mt-1 font-body">{{ erros.email }}</p>
@@ -77,15 +77,15 @@
 
     <!-- Senha -->
     <div>
-      <label for="reg-senha" class="block font-body text-sm text-gray-300 mb-1.5">Senha</label>
+      <label for="reg-senha" class="block text-mono-label text-gray-400 mb-2">Senha</label>
       <input
         id="reg-senha"
         v-model="form.senha"
         type="password"
         placeholder="Mínimo 6 caracteres"
-        class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-               font-body text-sm placeholder-gray-500
-               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+        class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
+               font-body text-sm placeholder-gray-600
+               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                transition-colors duration-200"
       />
       <p v-if="erros.senha" class="text-red-400 text-xs mt-1 font-body">{{ erros.senha }}</p>
@@ -93,15 +93,15 @@
 
     <!-- Confirmar senha -->
     <div>
-      <label for="reg-confirmar" class="block font-body text-sm text-gray-300 mb-1.5">Confirmar senha</label>
+      <label for="reg-confirmar" class="block text-mono-label text-gray-400 mb-2">Confirmar senha</label>
       <input
         id="reg-confirmar"
         v-model="confirmarSenha"
         type="password"
         placeholder="Repita a senha"
-        class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-               font-body text-sm placeholder-gray-500
-               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+        class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
+               font-body text-sm placeholder-gray-600
+               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                transition-colors duration-200"
       />
       <p v-if="erros.confirmar_senha" class="text-red-400 text-xs mt-1 font-body">{{ erros.confirmar_senha }}</p>
@@ -109,34 +109,34 @@
 
     <!-- Endereço -->
     <fieldset class="space-y-4">
-      <legend class="block font-body text-sm text-gray-300 mb-1.5">Endereço</legend>
+      <legend class="block text-mono-label text-gray-400 mb-3">Endereço</legend>
 
       <!-- Rua + Número -->
       <div class="grid grid-cols-3 gap-3">
         <div class="col-span-2">
-          <label for="reg-rua" class="block font-body text-xs text-gray-400 mb-1">Rua</label>
+          <label for="reg-rua" class="block text-mono-label text-gray-500 mb-1.5">Rua</label>
           <input
             id="reg-rua"
             v-model="form.rua"
             type="text"
             placeholder="Ex: Rua das Flores"
-            class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-                   font-body text-sm placeholder-gray-500
-                   focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+            class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
+                   font-body text-sm placeholder-gray-600
+                   focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                    transition-colors duration-200"
           />
           <p v-if="erros.rua" class="text-red-400 text-xs mt-1 font-body">{{ erros.rua }}</p>
         </div>
         <div>
-          <label for="reg-numero" class="block font-body text-xs text-gray-400 mb-1">Número</label>
+          <label for="reg-numero" class="block text-mono-label text-gray-500 mb-1.5">Número</label>
           <input
             id="reg-numero"
             v-model="form.numero"
             type="text"
             placeholder="123"
-            class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-                   font-body text-sm placeholder-gray-500
-                   focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+            class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
+                   font-body text-sm placeholder-gray-600
+                   focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                    transition-colors duration-200"
           />
           <p v-if="erros.numero" class="text-red-400 text-xs mt-1 font-body">{{ erros.numero }}</p>
@@ -145,15 +145,15 @@
 
       <!-- Bairro -->
       <div>
-        <label for="reg-bairro" class="block font-body text-xs text-gray-400 mb-1">Bairro</label>
+        <label for="reg-bairro" class="block text-mono-label text-gray-500 mb-1.5">Bairro</label>
         <input
           id="reg-bairro"
           v-model="form.bairro"
           type="text"
           placeholder="Ex: Centro"
-          class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-                 font-body text-sm placeholder-gray-500
-                 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+          class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
+                 font-body text-sm placeholder-gray-600
+                 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                  transition-colors duration-200"
         />
         <p v-if="erros.bairro" class="text-red-400 text-xs mt-1 font-body">{{ erros.bairro }}</p>
@@ -162,28 +162,28 @@
       <!-- Cidade + Estado -->
       <div class="grid grid-cols-3 gap-3">
         <div class="col-span-2">
-          <label for="reg-cidade" class="block font-body text-xs text-gray-400 mb-1">Cidade</label>
+          <label for="reg-cidade" class="block text-mono-label text-gray-500 mb-1.5">Cidade</label>
           <input
             id="reg-cidade"
             v-model="form.cidade"
             type="text"
             placeholder="Ex: Araranguá"
-            class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-                   font-body text-sm placeholder-gray-500
-                   focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+            class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
+                   font-body text-sm placeholder-gray-600
+                   focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                    transition-colors duration-200"
           />
           <p v-if="erros.cidade" class="text-red-400 text-xs mt-1 font-body">{{ erros.cidade }}</p>
         </div>
         <div>
-          <label for="reg-estado" class="block font-body text-xs text-gray-400 mb-1">Estado</label>
+          <label for="reg-estado" class="block text-mono-label text-gray-500 mb-1.5">Estado</label>
           <input
             id="reg-estado"
             v-model="form.estado"
             type="text"
             placeholder="SC"
             maxlength="2"
-            class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
+            class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
                    font-body text-sm placeholder-gray-500 uppercase
                    focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
                    transition-colors duration-200"
@@ -194,16 +194,16 @@
 
       <!-- CEP -->
       <div>
-        <label for="reg-cep" class="block font-body text-xs text-gray-400 mb-1">CEP</label>
+        <label for="reg-cep" class="block text-mono-label text-gray-500 mb-1.5">CEP</label>
         <input
           id="reg-cep"
           v-model="form.cep"
           type="text"
           placeholder="88900-000"
           maxlength="9"
-          class="w-full px-4 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-                 font-body text-sm placeholder-gray-500
-                 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+          class="w-full px-4 py-3 rounded-lg bg-surface2/60 border border-surface3 text-off-white
+                 font-body text-sm placeholder-gray-600
+                 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                  transition-colors duration-200"
         />
         <p v-if="erros.cep" class="text-red-400 text-xs mt-1 font-body">{{ erros.cep }}</p>

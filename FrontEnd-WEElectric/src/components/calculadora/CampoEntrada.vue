@@ -3,7 +3,7 @@
     <label
       v-if="label"
       :for="id"
-      class="block font-body text-sm text-gray-300 mb-1.5"
+      class="block text-mono-label text-gray-400 mb-2"
     >
       {{ label }}
     </label>
@@ -24,9 +24,9 @@
         :placeholder="placeholder"
         :min="min"
         :step="step"
-        class="w-full px-4 py-3 rounded-lg bg-surface2 border text-off-white
-               font-body text-sm placeholder-gray-500
-               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
+        class="w-full px-4 py-3 rounded-lg bg-surface2/60 border text-off-white
+               font-body text-sm placeholder-gray-600
+               focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/25
                transition-colors duration-200 appearance-none box-border min-h-[44px]"
         :class="[
           erro ? 'border-red-500/60' : 'border-surface3',

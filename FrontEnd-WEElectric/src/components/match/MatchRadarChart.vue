@@ -12,7 +12,7 @@
         :key="`ring-${i}`"
         :points="ring"
         fill="none"
-        stroke="#2a2a2a"
+        stroke="#323A29"
         stroke-width="1"
       />
 
@@ -24,7 +24,7 @@
         :y1="cy"
         :x2="eixo.x"
         :y2="eixo.y"
-        stroke="#2a2a2a"
+        stroke="#323A29"
         stroke-width="1"
       />
 
@@ -58,7 +58,7 @@
         :text-anchor="eixo.anchor"
         dominant-baseline="middle"
         class="fill-gray-400"
-        style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500;"
+        style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.04em;"
       >
         {{ eixo.label }}
       </text>
@@ -71,7 +71,7 @@
         :text-anchor="eixo.anchor"
         dominant-baseline="middle"
         class="fill-off-white"
-        style="font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;"
+        style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums;"
       >
         {{ Math.round(eixo.valor) }}
       </text>
@@ -84,7 +84,7 @@ import { computed } from 'vue'
 
 const props = defineProps({
   dimensoes: { type: Array, required: true },
-  cor: { type: String, default: '#8CC63F' },
+  cor: { type: String, default: '#A3E635' },
   size: { type: Number, default: 220 },
 })
 

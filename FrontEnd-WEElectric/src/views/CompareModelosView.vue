@@ -1,20 +1,39 @@
 <template>
   <DefaultLayout>
     <section
-      class="min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)]
-             bg-dark px-4 md:px-10 py-8 md:py-12"
+      class="relative min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)]
+             bg-dark px-4 md:px-10 py-10 md:py-16 overflow-hidden"
     >
-      <header class="max-w-6xl mx-auto text-center mb-8">
-        <span
-          class="inline-block font-body text-[10px] md:text-xs uppercase tracking-[0.25em] text-primary mb-2"
+      <!-- Background mesh sutil -->
+      <div class="absolute inset-0 bg-mesh-primary opacity-30 pointer-events-none" aria-hidden="true" />
+      <div
+        class="absolute inset-0 opacity-30 pointer-events-none"
+        aria-hidden="true"
+        style="background-image:
+          linear-gradient(rgba(247,244,236,0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(247,244,236,0.035) 1px, transparent 1px);
+          background-size: 64px 64px;
+          mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 30%, transparent 80%);
+          -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 30%, transparent 80%);"
+      />
+
+      <header class="relative max-w-6xl mx-auto mb-10 md:mb-14 text-center">
+        <div class="flex items-center justify-center gap-2.5 mb-5">
+          <span class="block w-8 h-px bg-primary" />
+          <span class="text-mono-label text-primary">Compare · Análise lado a lado</span>
+          <span class="block w-8 h-px bg-primary" />
+        </div>
+        <h1
+          class="font-heading font-extrabold text-off-white leading-[1] tracking-[-0.035em] mb-4"
+          style="font-size: clamp(1.85rem, 6.5vw, 4.5rem); overflow-wrap: break-word;"
         >
-          Análise lado a lado
-        </span>
-        <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-6xl text-off-white mb-3 leading-tight">
-          Compare Modelos
+          Compare
+          <span class="italic font-medium text-off-white/55">modelos</span>
+          lado a lado.
         </h1>
-        <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
-          Veja consumo, custos e performance dos veículos em cards visuais com gráficos comparativos.
+        <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          Coloque até 3 modelos em paralelo e veja consumo, custos e performance —
+          com gráficos, simulador de custo total e vantagens em destaque.
         </p>
       </header>
 
@@ -25,7 +44,7 @@
         {{ store.erroGeral }}
       </p>
 
-      <div class="max-w-6xl mx-auto">
+      <div class="relative max-w-6xl mx-auto">
         <div
           class="grid grid-cols-2 gap-3
                  md:flex md:gap-6 md:items-stretch"
@@ -53,10 +72,8 @@
           v-if="store.comparacaoAtiva && modelosComparados.length === store.colunas.length"
           class="mt-8 space-y-6"
         >
-          <VeredictoCompare :modelos="modelosComparados" />
-          <VantagensDestaque :modelos="modelosComparados" />
           <SimuladorTCO :modelos="modelosComparados" />
-          <ComparativosBarras :modelos="modelosComparados" />
+          <DestaquesComparacao :modelos="modelosComparados" />
 
           <details class="bg-surface rounded-2xl border border-surface3 group">
             <summary
@@ -74,10 +91,10 @@
                   </svg>
                 </span>
                 <div class="min-w-0">
-                  <p class="font-heading font-bold text-sm md:text-base text-off-white">
+                  <p class="font-heading font-bold text-base md:text-lg text-off-white">
                     Tabela detalhada
                   </p>
-                  <p class="font-body text-[11px] text-gray-500">
+                  <p class="font-body text-sm md:text-base text-gray-400 mt-0.5 leading-relaxed">
                     Consumo, custos por cenário e performance — todos os números.
                   </p>
                 </div>
@@ -95,10 +112,10 @@
                 class="bg-surface rounded-2xl border border-surface3 p-4 md:p-6"
               >
                 <header class="mb-4 pl-3 border-l-2 border-primary/60">
-                  <h4 class="font-heading font-bold text-base md:text-lg text-off-white">
+                  <h4 class="font-heading font-bold text-lg md:text-xl text-off-white">
                     Especificações por modelo
                   </h4>
-                  <p class="font-body text-[11px] md:text-xs text-gray-500 mt-0.5">
+                  <p class="font-body text-sm md:text-base text-gray-400 mt-1 leading-relaxed">
                     Ficha completa de cada modelo lado a lado.
                   </p>
                 </header>
@@ -108,7 +125,7 @@
                     :key="m.id"
                     class="bg-surface2/40 rounded-xl border border-surface3 p-3 md:p-4"
                   >
-                    <h5 class="font-heading font-bold text-sm md:text-base text-off-white mb-1 truncate">
+                    <h5 class="font-heading font-bold text-base md:text-lg text-off-white mb-2 truncate">
                       {{ m.marca }} {{ m.modelo }}
                     </h5>
                     <EspecificacoesLista :modelo="m" />
@@ -194,11 +211,9 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import ColunaComparacao from '@/components/compare/ColunaComparacao.vue'
 import ComparacaoCustos from '@/components/compare/ComparacaoCustos.vue'
-import ComparativosBarras from '@/components/compare/ComparativosBarras.vue'
 import EspecificacoesLista from '@/components/compare/EspecificacoesLista.vue'
-import VeredictoCompare from '@/components/compare/VeredictoCompare.vue'
 import SimuladorTCO from '@/components/compare/SimuladorTCO.vue'
-import VantagensDestaque from '@/components/compare/VantagensDestaque.vue'
+import DestaquesComparacao from '@/components/compare/DestaquesComparacao.vue'
 import { useModelosStore } from '@/stores/modelosStore.js'
 
 const store = useModelosStore()
@@ -240,7 +255,7 @@ function exportarPDF() {
 </script>
 
 <style scoped>
-.no-print { }
+.no-print {}
 
 @media print {
   .no-print { display: none !important; }

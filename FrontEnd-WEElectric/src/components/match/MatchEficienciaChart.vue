@@ -1,32 +1,36 @@
 <template>
   <div class="w-full space-y-3">
-    <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-gray-500 mb-1">
-      Eficiência do modelo
-    </h4>
+    <div class="flex items-center gap-2 mb-3">
+      <span class="text-mono-label text-gray-500">Eficiência</span>
+      <span class="flex-1 h-px bg-surface-line" />
+    </div>
 
     <div
       v-for="metrica in metricas"
       :key="metrica.key"
-      class="space-y-1"
+      class="space-y-1.5"
     >
       <div class="flex items-baseline justify-between gap-2">
-        <span class="font-body text-xs text-gray-400">
+        <span class="font-body text-xs text-gray-400 leading-none">
           {{ metrica.label }}
         </span>
-        <span class="font-heading font-bold text-sm text-off-white">
+        <span
+          class="font-mono-feature font-bold text-sm leading-none"
+          :style="{ color: metrica.cor }"
+        >
           {{ metrica.valorFormatado }}
         </span>
       </div>
-      <div class="relative h-2 bg-surface2 rounded-full overflow-hidden">
+      <div class="relative h-1.5 bg-surface2 rounded-full overflow-hidden">
         <div
           class="absolute inset-y-0 left-0 rounded-full transition-all duration-1000 ease-out"
           :style="{
             width: metrica.percentual + '%',
-            background: `linear-gradient(90deg, ${metrica.cor}99, ${metrica.cor})`,
+            background: `linear-gradient(90deg, ${metrica.cor}55, ${metrica.cor})`,
           }"
         />
       </div>
-      <p class="font-body text-[10px] text-gray-600">{{ metrica.descricao }}</p>
+      <p class="font-body text-[10px] text-gray-600 leading-snug">{{ metrica.descricao }}</p>
     </div>
   </div>
 </template>
@@ -95,7 +99,7 @@ const metricas = computed(() => {
       label: 'Custo a cada 100km',
       valorFormatado: custo != null ? formatarMoeda(custo) : '—',
       percentual: custoPct,
-      cor: '#8CC63F',
+      cor: '#A3E635',
       descricao: ehEletrico ? 'Energia residencial' : 'Combustível mais econômico',
     },
     {

@@ -16,6 +16,9 @@
         v-for="(slide, index) in slides"
         :key="index"
         :slide="slide"
+        :isActive="currentIndex === index"
+        :slideIndex="index"
+        :totalSlides="slides.length"
         style="min-width: 100%; width: 100%"
       />
     </div>
@@ -132,38 +135,32 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import CarouselItem from '@/components/CarouselItem.vue'
 
-// Cada slide corresponde a uma funcionalidade da plataforma
-// pra trocar as imagens é só mudar as URLs aqui
 const slides = [
   {
-    tag: 'Funcionalidade',
-    title: 'Encontre seu EV ideal',
-    description:
-      'Responda algumas perguntas e descubra qual veículo elétrico combina com o seu estilo de vida e rotina.',
+    tag: 'Match',
+    title: 'Encontre o modelo ideal',
+    description: 'Responda 7 perguntas e receba o top 3 com justificativa por perfil e dimensão.',
     route: '/match',
     image: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=1600&q=80',
   },
   {
     tag: 'Compare',
-    title: 'Compare Modelos',
-    description:
-      'Coloque modelos elétricos e híbridos lado a lado e tome sua decisão com dados reais e atualizados.',
+    title: 'Compare modelos lado a lado',
+    description: 'Consumo, custo total e performance — tudo no mesmo painel, de forma clara.',
     route: '/compare-modelos',
     image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=1600&q=80',
   },
   {
-    tag: 'Economia',
-    title: 'Calculadora de Economia',
-    description:
-      'Simule quanto você economizaria por mês ao trocar seu carro a combustão por um veículo elétrico.',
+    tag: 'Calculadora',
+    title: 'Simule sua economia',
+    description: 'Descubra quanto você economiza por mês e por ano ao migrar para um EV ou híbrido.',
     route: '/calculadora',
     image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80',
   },
   {
-    tag: 'Seu Perfil',
-    title: 'Área do Condutor',
-    description:
-      'Salve seus veículos favoritos, acompanhe comparações salvas e personalize toda sua experiência na plataforma.',
+    tag: 'Perfil',
+    title: 'Sua área pessoal',
+    description: 'Salve preferências, acesse comparações e acompanhe sua jornada para o elétrico.',
     route: '/area-condutor',
     image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=80',
   },
@@ -171,7 +168,7 @@ const slides = [
 
 const currentIndex = ref(0)
 const intervaloAutoPlay = ref(null)
-const INTERVALO_AUTO_PLAY = 3000 // 3 segundos entre slides
+const INTERVALO_AUTO_PLAY = 5000
 
 // Navegação — módulo (%) faz o loop infinito (último -> primeiro e vice-versa)
 const proximoSlide = () => {

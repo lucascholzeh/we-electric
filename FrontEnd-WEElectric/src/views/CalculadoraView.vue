@@ -1,28 +1,44 @@
 <template>
   <DefaultLayout>
     <section
-      class="min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)]
-             bg-dark px-4 md:px-10 py-8 md:py-12"
+      class="relative min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)]
+             bg-dark px-4 md:px-10 py-10 md:py-16 overflow-hidden"
     >
-      <!-- Header -->
-      <header class="max-w-4xl mx-auto text-center mb-8">
-        <div class="flex justify-center mb-4">
-          <div class="w-16 h-16 rounded-full bg-surface2 border border-surface3 flex items-center justify-center">
-            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
-          </div>
+      <!-- Background mesh + grid sutil -->
+      <div class="absolute inset-0 bg-mesh-primary opacity-30 pointer-events-none" aria-hidden="true" />
+      <div
+        class="absolute inset-0 opacity-30 pointer-events-none"
+        aria-hidden="true"
+        style="background-image:
+          linear-gradient(rgba(247,244,236,0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(247,244,236,0.035) 1px, transparent 1px);
+          background-size: 64px 64px;
+          mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 30%, transparent 80%);
+          -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 30%, transparent 80%);"
+      />
+
+      <!-- Header editorial -->
+      <header class="relative max-w-4xl mx-auto mb-10 md:mb-14 text-center">
+        <div class="flex items-center justify-center gap-2.5 mb-5">
+          <span class="block w-8 h-px bg-primary" />
+          <span class="text-mono-label text-primary">Calculadora · Prova de economia</span>
+          <span class="block w-8 h-px bg-primary" />
         </div>
-        <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-6xl text-off-white mb-3 leading-tight">
-          Calculadora de Economia
+        <h1
+          class="font-heading font-extrabold text-off-white leading-[1] tracking-[-0.035em] mb-4"
+          style="font-size: clamp(1.85rem, 6.5vw, 4.5rem); overflow-wrap: break-word;"
+        >
+          Quanto você
+          <span class="italic font-medium text-off-white/55">economiza</span>
+          ao trocar?
         </h1>
-        <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
-          Descubra quanto você pode economizar ao trocar seu carro a combustão por um veículo elétrico ou híbrido.
+        <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          Combustão atual <span class="text-off-white">×</span> EV/Híbrido escolhido. Veja em segundos
+          quanto deixa de gastar com combustível por mês.
         </p>
       </header>
 
-      <div class="max-w-4xl mx-auto">
+      <div class="relative max-w-4xl mx-auto">
         <!-- Mode Toggle — desktop only (above cards) -->
         <div class="hidden md:block mb-6">
           <p class="text-center font-body text-xs text-gray-500 mb-2">Tipo do novo veículo</p>
@@ -36,7 +52,7 @@
         <div class="flex flex-col md:grid md:grid-cols-2 gap-4 md:gap-6 mb-6">
 
           <!-- ========== COMBUSTION CARD ========== -->
-          <BlocoVeiculo titulo="Seu carro atual" icone="fuel" class="md:order-none">
+          <BlocoVeiculo titulo="Seu carro atual" icone="fuel" numero="01" class="md:order-none">
             <!-- Seletor marca → modelo -->
             <SeletorVeiculoCombustao
               :model-value="combustaoModelo"
@@ -87,7 +103,7 @@
           </div>
 
           <!-- ========== NEW VEHICLE CARD ========== -->
-          <BlocoVeiculo titulo="Novo veículo" icone="bolt">
+          <BlocoVeiculo titulo="Novo veículo" icone="bolt" numero="02">
             <!-- Model select -->
             <div>
               <label for="novo-modelo" class="block font-body text-sm text-gray-300 mb-1.5">
@@ -231,6 +247,11 @@
 
         <!-- Monthly KM -->
         <div class="max-w-sm mx-auto mb-8">
+          <div class="mb-4 flex items-center justify-center gap-3">
+            <span class="font-heading font-extrabold text-2xl text-primary leading-none tracking-[-0.04em]">03</span>
+            <span class="block w-8 h-px bg-surface-line" />
+            <span class="font-heading font-semibold text-sm md:text-base text-off-white tracking-[-0.01em]">Quilometragem mensal</span>
+          </div>
           <CampoEntrada
             id="km-mensal"
             label="Quilometragem mensal"
@@ -261,9 +282,13 @@
         <!-- Results -->
         <Transition name="resultados">
           <div v-if="resultados" ref="resultadosRef" class="mb-8">
-            <div class="w-12 h-1 bg-primary rounded-full mx-auto mb-6" />
-            <h2 class="font-heading font-bold text-xl md:text-2xl text-off-white text-center mb-6">
-              {{ resultados.economiaPositiva ? 'Sua economia estimada' : 'Resultado da simulação' }}
+            <div class="flex items-center gap-4 max-w-3xl mx-auto mb-6">
+              <span class="flex-1 h-px bg-surface3" />
+              <span class="text-mono-label text-primary shrink-0">— Resultado</span>
+              <span class="flex-1 h-px bg-surface3" />
+            </div>
+            <h2 class="font-heading font-extrabold text-3xl md:text-4xl text-off-white text-center mb-7 tracking-[-0.03em]">
+              {{ resultados.economiaPositiva ? 'Economia estimada' : 'Resultado da simulação' }}
             </h2>
             <PainelResultados
               :resultados="resultados"
@@ -366,7 +391,7 @@ input[type="range"]::-webkit-slider-thumb {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #8CC63F;
+  background: #A3E635;
   cursor: pointer;
   border: 2px solid #0a0a0a;
 }
@@ -375,7 +400,7 @@ input[type="range"]::-moz-range-thumb {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #8CC63F;
+  background: #A3E635;
   cursor: pointer;
   border: 2px solid #0a0a0a;
 }

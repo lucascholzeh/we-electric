@@ -2,35 +2,39 @@
   <!-- Navbar fixa, presente em todas as páginas -->
   <nav
     class="fixed top-0 left-0 w-full h-20 md:h-24 z-50
-           bg-dark border-b border-surface3
+           bg-dark/85 backdrop-blur-md border-b border-surface3
            flex items-center justify-between px-4 md:px-10"
   >
     <!-- Logo -->
     <router-link
       to="/"
-      class="flex items-center gap-2 shrink-0 focus:outline-none focus:ring-2 focus:ring-primary rounded"
+      class="flex items-center gap-3 shrink-0 focus:outline-none focus:ring-2 focus:ring-primary rounded-md"
       aria-label="WE Electric — Página inicial"
     >
       <img
         src="/we-electric-logo.png"
         alt="Logo WE Electric"
-        class="h-12 md:h-16 w-auto object-contain"
+        class="h-10 md:h-12 w-auto object-contain"
       />
+      <span class="hidden md:flex flex-col leading-none border-l border-surface3 pl-3">
+        <span class="font-mono text-[10px] tracking-[0.25em] text-primary/80 uppercase">WE — Electric</span>
+        <span class="font-mono text-[9px] tracking-[0.2em] text-off-white/40 uppercase mt-1">Sales Toolkit · BR</span>
+      </span>
     </router-link>
 
     <!-- Links desktop -->
-    <ul class="hidden md:flex items-center gap-8 font-body text-base font-medium">
+    <ul class="hidden md:flex items-center gap-7 font-body text-[14px] font-medium">
       <li v-for="link in linksNavegacao" :key="link.to">
         <router-link
           :to="link.to"
-          class="relative py-1 transition-colors duration-200 hover:text-primary
+          class="relative py-1.5 transition-colors duration-200 hover:text-primary
                  focus:outline-none focus:text-primary"
-          :class="rota === link.to ? 'text-primary' : 'text-gray-300'"
+          :class="rota === link.to ? 'text-off-white' : 'text-gray-400'"
         >
           {{ link.label }}
           <span
             v-if="rota === link.to"
-            class="absolute -bottom-0.5 left-0 w-full h-0.5 bg-primary rounded-full"
+            class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary"
           />
         </router-link>
       </li>
@@ -42,10 +46,11 @@
       <router-link
         v-else
         to="/login"
-        class="px-4 py-2 rounded-lg bg-primary text-dark font-heading font-bold text-sm
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-dark font-heading font-bold text-[13px] uppercase tracking-[0.1em]
                hover:bg-primary-dark transition-colors duration-200"
       >
         Entrar
+        <span class="inline-block transition-transform duration-200">→</span>
       </router-link>
     </div>
 

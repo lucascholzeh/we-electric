@@ -54,7 +54,7 @@ const dashOffset = computed(() =>
 )
 
 const corScore = computed(() => {
-  if (props.score >= 70) return '#8CC63F'
+  if (props.score >= 70) return '#A3E635'
   if (props.score >= 40) return '#F59E0B'
   return '#EF4444'
 })

@@ -8,12 +8,13 @@
         ? 'bg-primary/5 border-primary/25'
         : 'bg-surface border-surface3'"
     >
-      <p class="font-body text-xs uppercase tracking-widest mb-2 text-gray-500">
+      <p class="text-mono-label text-gray-500 mb-2">
         {{ resultados.economiaPositiva ? 'Economia mensal estimada' : 'Diferença mensal' }}
       </p>
       <div class="flex items-end gap-3 flex-wrap">
         <span
-          class="font-heading font-extrabold text-6xl md:text-7xl leading-none"
+          class="font-heading font-extrabold leading-none font-mono-feature"
+          style="font-size: clamp(2.5rem, 10vw, 4.5rem);"
           :class="resultados.economiaPositiva ? 'text-primary' : 'text-gray-300'"
         >
           {{ resultados.economiaMensalFmt }}
@@ -44,21 +45,19 @@
 
     <!-- ── Comparação de custo mensal ── -->
     <div class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
-      <p class="font-body text-xs uppercase tracking-widest text-gray-400 mb-4">
-        Custo mensal estimado
-      </p>
+      <p class="text-mono-label text-gray-400 mb-4">Custo mensal estimado</p>
 
       <div class="flex flex-col gap-4">
         <!-- Atual (combustão) -->
         <div>
           <div class="flex justify-between items-center mb-2">
-            <span class="font-body text-sm text-gray-200">Veículo atual</span>
-            <span class="font-heading font-bold text-sm text-off-white">{{ resultados.custoAtualFmt }}</span>
+            <span class="font-body text-sm text-gray-400">Veículo atual</span>
+            <span class="font-mono-feature font-bold text-sm text-off-white">{{ resultados.custoAtualFmt }}</span>
           </div>
-          <div class="h-3 w-full rounded-full bg-surface2 overflow-hidden">
+          <div class="h-2 w-full rounded-full bg-surface2 overflow-hidden">
             <div
               class="h-full rounded-full transition-all duration-700 ease-out"
-              :style="{ width: barraAtualPct + '%', background: 'linear-gradient(90deg,#6b7280,#9ca3af)' }"
+              :style="{ width: barraAtualPct + '%', background: 'linear-gradient(90deg,#4b5563aa,#6b7280)' }"
             />
           </div>
         </div>
@@ -66,13 +65,13 @@
         <!-- Novo -->
         <div>
           <div class="flex justify-between items-center mb-2">
-            <span class="font-body text-sm text-gray-200">{{ labelNovo }}</span>
-            <span class="font-heading font-bold text-sm text-primary">{{ resultados.custoNovoFmt }}</span>
+            <span class="font-body text-sm text-gray-400">{{ labelNovo }}</span>
+            <span class="font-mono-feature font-bold text-sm text-primary">{{ resultados.custoNovoFmt }}</span>
           </div>
-          <div class="h-3 w-full rounded-full bg-surface2 overflow-hidden">
+          <div class="h-2 w-full rounded-full bg-surface2 overflow-hidden">
             <div
               class="h-full rounded-full transition-all duration-700 ease-out"
-              :style="{ width: barraNovoaPct + '%', background: 'linear-gradient(90deg,#7ecb35,#8CC63F)' }"
+              :style="{ width: barraNovoaPct + '%', background: 'linear-gradient(90deg,#A3E63555,#A3E635)' }"
             />
           </div>
         </div>
@@ -96,7 +95,7 @@
       <!-- Cabeçalho com tooltip fixo -->
       <div class="flex items-start justify-between mb-4">
         <div>
-          <p class="font-body text-xs uppercase tracking-widest text-gray-400">Economia acumulada</p>
+          <p class="text-mono-label text-gray-400">Economia acumulada</p>
           <p class="font-body text-xs text-gray-500 mt-0.5">Passe o mouse no gráfico</p>
         </div>
         <div class="bg-dark border border-surface3 rounded-xl px-3 py-2 text-right min-w-[100px] transition-all duration-150">
@@ -120,10 +119,10 @@
           <defs>
             <linearGradient :id="gradId" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%"
-                :stop-color="resultados.economiaPositiva ? '#8CC63F' : '#9ca3af'"
+                :stop-color="resultados.economiaPositiva ? '#A3E635' : '#9ca3af'"
                 stop-opacity="0.3"/>
               <stop offset="100%"
-                :stop-color="resultados.economiaPositiva ? '#8CC63F' : '#9ca3af'"
+                :stop-color="resultados.economiaPositiva ? '#A3E635' : '#9ca3af'"
                 stop-opacity="0.02"/>
             </linearGradient>
           </defs>
@@ -133,13 +132,13 @@
             v-for="(gl, i) in aGridLinhas"
             :key="'ag' + i"
             :x1="APL" :y1="gl.y" :x2="AW - APR" :y2="gl.y"
-            stroke="#222" stroke-width="1"
+            stroke="#323A29" stroke-width="1"
           />
           <text
             v-for="(gl, i) in aGridLinhas"
             :key="'agl' + i"
             :x="APL - 4" :y="gl.y + 3"
-            text-anchor="end" font-size="8" fill="#555" font-family="sans-serif"
+            text-anchor="end" font-size="8" fill="#6b7280" font-family="'JetBrains Mono', monospace"
           >{{ gl.label }}</text>
 
           <!-- Área preenchida -->
@@ -149,7 +148,7 @@
           <path
             :d="aPathLinha"
             fill="none"
-            :stroke="resultados.economiaPositiva ? '#8CC63F' : '#9ca3af'"
+            :stroke="resultados.economiaPositiva ? '#A3E635' : '#9ca3af'"
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -160,29 +159,29 @@
             <line
               :x1="aPontos[m.idx].x" :y1="aPontos[m.idx].y"
               :x2="aPontos[m.idx].x" :y2="aYZero"
-              stroke="#333" stroke-width="1" stroke-dasharray="3,3"
+              stroke="#323A29" stroke-width="1" stroke-dasharray="3,3"
             />
             <circle
               :cx="aPontos[m.idx].x" :cy="aPontos[m.idx].y"
               r="4"
-              :fill="resultados.economiaPositiva ? '#8CC63F' : '#9ca3af'"
+              :fill="resultados.economiaPositiva ? '#A3E635' : '#9ca3af'"
               stroke="#0d0d0d" stroke-width="2"
             />
             <rect
               :x="aPontos[m.idx].x - 22"
               :y="aPontos[m.idx].y - 20"
               width="44" height="14" rx="3"
-              :fill="resultados.economiaPositiva ? 'rgba(140,198,63,0.18)' : 'rgba(156,163,175,0.15)'"
+              :fill="resultados.economiaPositiva ? 'rgba(163,230,53,0.15)' : 'rgba(156,163,175,0.15)'"
             />
             <text
               :x="aPontos[m.idx].x" :y="aPontos[m.idx].y - 9"
               text-anchor="middle" font-size="8" font-weight="700"
-              :fill="resultados.economiaPositiva ? '#8CC63F' : '#9ca3af'"
+              :fill="resultados.economiaPositiva ? '#A3E635' : '#9ca3af'"
               font-family="sans-serif"
             >{{ m.valorAbrev }}</text>
             <text
               :x="aPontos[m.idx].x" :y="AH - 1"
-              text-anchor="middle" font-size="8" fill="#666" font-family="sans-serif"
+              text-anchor="middle" font-size="8" fill="#6b7280" font-family="'JetBrains Mono', monospace"
             >{{ m.label }}</text>
           </g>
 
@@ -191,13 +190,13 @@
             v-if="aHoverIdx !== null"
             :x1="aPontos[aHoverIdx].x" :y1="ATP"
             :x2="aPontos[aHoverIdx].x" :y2="aYZero"
-            stroke="#555" stroke-width="1" stroke-dasharray="2,2"
+            stroke="#323A29" stroke-width="1" stroke-dasharray="2,2"
           />
           <circle
             v-if="aHoverIdx !== null"
             :cx="aPontos[aHoverIdx].x" :cy="aPontos[aHoverIdx].y"
             r="5"
-            :fill="resultados.economiaPositiva ? '#8CC63F' : '#9ca3af'"
+            :fill="resultados.economiaPositiva ? '#A3E635' : '#9ca3af'"
             stroke="#0d0d0d" stroke-width="2"
           />
 
@@ -219,18 +218,18 @@
 
     <!-- ── Comparativo anual ── -->
     <div class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
-      <p class="font-body text-xs uppercase tracking-widest text-gray-400 mb-4">
+      <p class="text-mono-label text-gray-400 mb-4">
         Comparativo anual
       </p>
 
       <div class="flex flex-col gap-3">
         <div class="flex justify-between items-center py-2 border-b border-surface3">
           <span class="font-body text-sm text-gray-200">Gasto anual — veículo atual</span>
-          <span class="font-heading font-bold text-sm text-off-white">{{ custoAnualAtualFmt }}</span>
+          <span class="font-mono-feature font-bold text-sm text-off-white">{{ custoAnualAtualFmt }}</span>
         </div>
         <div class="flex justify-between items-center py-2 border-b border-surface3">
           <span class="font-body text-sm text-gray-200">Gasto anual — {{ labelNovo }}</span>
-          <span class="font-heading font-bold text-sm text-primary">{{ custoAnualNovoFmt }}</span>
+          <span class="font-mono-feature font-bold text-sm text-primary">{{ custoAnualNovoFmt }}</span>
         </div>
         <div class="flex justify-between items-center pt-1">
           <span class="font-body text-sm font-semibold"
@@ -248,21 +247,21 @@
     <!-- ── Custo por 100km e parâmetros ── -->
     <div class="grid grid-cols-2 gap-3 md:gap-4">
       <div class="bg-surface rounded-2xl border border-surface3 p-4 flex flex-col gap-2">
-        <p class="font-body text-xs uppercase tracking-widest text-gray-400">Custo / 100km</p>
+        <p class="text-mono-label text-gray-400">Custo / 100km</p>
         <div class="flex flex-col gap-1.5 mt-1">
           <div class="flex justify-between items-center">
             <span class="font-body text-xs text-gray-300">Atual</span>
-            <span class="font-heading font-bold text-sm text-off-white">{{ custoPor100AtualFmt }}</span>
+            <span class="font-mono-feature font-bold text-sm text-off-white">{{ custoPor100AtualFmt }}</span>
           </div>
           <div class="flex justify-between items-center">
             <span class="font-body text-xs text-gray-300">Elétrico</span>
-            <span class="font-heading font-bold text-sm text-primary">{{ custoPor100NovoFmt }}</span>
+            <span class="font-mono-feature font-bold text-sm text-primary">{{ custoPor100NovoFmt }}</span>
           </div>
         </div>
       </div>
 
       <div class="bg-surface rounded-2xl border border-surface3 p-4 flex flex-col gap-1">
-        <p class="font-body text-xs uppercase tracking-widest text-gray-400">Parâmetros</p>
+        <p class="text-mono-label text-gray-400">Parâmetros</p>
         <div class="flex flex-col gap-1.5 mt-1">
           <div class="flex justify-between items-center">
             <span class="font-body text-xs text-gray-300">km/mês</span>

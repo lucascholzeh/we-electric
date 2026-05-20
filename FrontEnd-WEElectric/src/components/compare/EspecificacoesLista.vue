@@ -5,9 +5,9 @@
       <span
         v-for="chip in chips"
         :key="chip.label"
-        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
                bg-surface2 border border-surface3
-               font-body text-[11px] text-gray-300"
+               font-body text-sm text-gray-300"
       >
         <span class="text-gray-500">{{ chip.label }}:</span>
         <span class="text-off-white font-medium">{{ chip.valor }}</span>
@@ -19,16 +19,16 @@
       class="rounded-xl border border-primary/30 bg-primary/5 p-3"
       aria-labelledby="sec-consumo"
     >
-      <div class="flex items-center gap-2 mb-2 pl-2 border-l-2 border-primary">
+      <div class="flex items-center gap-2 mb-2.5 pl-2 border-l-2 border-primary">
         <h3
           id="sec-consumo"
-          class="font-heading font-bold text-xs uppercase tracking-wider text-primary"
+          class="font-heading font-bold text-sm uppercase tracking-wider text-primary"
         >
           Consumo
         </h3>
       </div>
 
-      <ul class="space-y-1.5">
+      <ul class="space-y-2">
         <li
           v-for="linha in linhasDeConsumo"
           :key="linha.chave"
@@ -36,15 +36,15 @@
         >
           <div class="flex items-center gap-2 min-w-0">
             <span
-              class="inline-block w-1.5 h-1.5 rounded-full shrink-0"
+              class="inline-block w-2 h-2 rounded-full shrink-0"
               :class="linha.fonte === 'eletrico' ? 'bg-primary' : 'bg-amber-400'"
               :title="linha.fonte === 'eletrico' ? 'Elétrico' : 'Combustão'"
             />
-            <span class="font-body text-[11px] text-gray-400 truncate">
+            <span class="font-body text-sm text-gray-300 truncate">
               {{ linha.label }}
             </span>
           </div>
-          <span class="font-heading font-bold text-sm text-off-white whitespace-nowrap">
+          <span class="font-mono-feature font-bold text-base text-off-white whitespace-nowrap">
             {{ linha.valor }}
           </span>
         </li>
@@ -86,7 +86,7 @@
 
     <!-- Sobre -->
     <SecaoEspec v-if="modelo.descricao" titulo="Sobre">
-      <p class="font-body text-xs text-gray-300 leading-relaxed line-clamp-4">
+      <p class="font-body text-sm text-gray-300 leading-relaxed line-clamp-4">
         {{ modelo.descricao }}
       </p>
     </SecaoEspec>
@@ -121,36 +121,25 @@ const SecaoEspec = (sectionProps, { slots }) =>
         'h3',
         {
           class:
-            'font-heading font-bold text-xs uppercase tracking-wider text-gray-400 mb-2 pl-2 border-l-2 border-surface3',
+            'font-heading font-bold text-sm uppercase tracking-wider text-gray-300 mb-2.5 pl-2 border-l-2 border-surface3',
         },
         sectionProps.titulo,
       ),
-      h('ul', { class: 'space-y-1.5' }, slots.default?.()),
+      h('ul', { class: 'space-y-2' }, slots.default?.()),
     ],
   )
 SecaoEspec.props = ['titulo']
 
 const ItemEspec = (itemProps) => {
   const valorClass = itemProps.destaque
-    ? 'font-heading font-bold text-base text-off-white'
-    : 'font-heading font-bold text-sm text-off-white'
-
-  if (itemProps.multilinha || itemProps.destaque) {
-    return h(
-      'li',
-      { class: 'flex flex-col gap-0.5' },
-      [
-        h('span', { class: 'font-body text-[11px] text-gray-400' }, itemProps.label),
-        h('span', { class: `${valorClass} break-words` }, itemProps.valor),
-      ],
-    )
-  }
+    ? 'font-heading font-bold text-lg text-off-white tabular-nums'
+    : 'font-heading font-bold text-base text-off-white tabular-nums'
 
   return h(
     'li',
     { class: 'flex flex-col gap-0.5' },
     [
-      h('span', { class: 'font-body text-[11px] text-gray-400' }, itemProps.label),
+      h('span', { class: 'font-body text-sm text-gray-400' }, itemProps.label),
       h('span', { class: `${valorClass} break-words` }, itemProps.valor),
     ],
   )

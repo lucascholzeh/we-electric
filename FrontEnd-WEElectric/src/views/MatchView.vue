@@ -1,36 +1,59 @@
 <template>
   <DefaultLayout>
     <section
-      class="min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)]
-             bg-dark px-4 md:px-10 py-8 md:py-12"
+      class="relative min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)]
+             bg-dark px-4 md:px-10 py-10 md:py-16 overflow-hidden"
     >
-      <!-- Header -->
-      <header class="max-w-5xl mx-auto text-center mb-8">
-        <span
-          class="inline-block font-body text-[10px] md:text-xs uppercase tracking-[0.25em] text-primary mb-2"
+      <!-- Background mesh + grid sutil -->
+      <div class="absolute inset-0 bg-mesh-primary opacity-30 pointer-events-none" aria-hidden="true" />
+      <div
+        class="absolute inset-0 opacity-30 pointer-events-none"
+        aria-hidden="true"
+        style="background-image:
+          linear-gradient(rgba(247,244,236,0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(247,244,236,0.035) 1px, transparent 1px);
+          background-size: 64px 64px;
+          mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 30%, transparent 80%);
+          -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 30%, transparent 80%);"
+      />
+
+      <!-- Header editorial -->
+      <header class="relative max-w-4xl mx-auto mb-10 md:mb-14 text-center">
+        <div class="flex items-center justify-center gap-2.5 mb-5">
+          <span class="block w-8 h-px bg-primary" />
+          <span class="text-mono-label text-primary">Match · Recomendação personalizada</span>
+          <span class="block w-8 h-px bg-primary" />
+        </div>
+        <h1
+          class="font-heading font-extrabold text-off-white leading-[1] tracking-[-0.035em] mb-4"
+          style="font-size: clamp(1.85rem, 6.5vw, 4.5rem); overflow-wrap: break-word;"
         >
-          Recomendação personalizada
-        </span>
-        <h1 class="font-heading font-extrabold text-3xl sm:text-4xl md:text-6xl text-off-white mb-3 leading-tight">
-          Encontre o veículo ideal
+          Encontre o
+          <span class="italic font-medium text-off-white/55">veículo</span>
+          ideal.
         </h1>
-        <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
-          Responda algumas perguntas e descubra os veículos mais compatíveis com o perfil desejado.
+        <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          Em 7 perguntas, o sistema cruza orçamento, perfil de uso e prioridade —
+          e devolve o top 3 com justificativa por dimensão.
         </p>
       </header>
 
-      <div class="max-w-4xl mx-auto">
+      <div class="relative max-w-4xl mx-auto">
         <!-- Formulário -->
         <form @submit.prevent="calcularMatch" class="space-y-6 mb-8">
 
           <!-- Uso -->
           <fieldset class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
-            <legend class="font-heading font-bold text-base text-off-white">Sobre seu uso</legend>
+            <legend class="mb-5 flex items-center gap-3">
+              <span class="font-heading font-extrabold text-2xl text-primary leading-none tracking-[-0.04em]">01</span>
+              <span class="block w-8 h-px bg-surface-line" />
+              <span class="font-heading font-semibold text-sm md:text-base text-off-white tracking-[-0.01em]">Sobre seu uso</span>
+            </legend>
 
             <div class="space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="relative overflow-hidden">
-                  <label for="m-uso" class="block font-body text-sm text-gray-300 mb-1.5">Uso principal do veículo</label>
+                  <label for="m-uso" class="block text-mono-label text-gray-400 mb-2">Uso principal do veículo</label>
                   <select id="m-uso" v-model="form.uso_principal" :class="selectCls(erros.uso_principal)">
                     <option value="" disabled>Selecione</option>
                     <option value="trabalho">Trabalho</option>
@@ -43,7 +66,7 @@
                 </div>
 
                 <div class="relative overflow-hidden">
-                  <label for="m-possui" class="block font-body text-sm text-gray-300 mb-1.5">Possui carro hoje?</label>
+                  <label for="m-possui" class="block text-mono-label text-gray-400 mb-2">Possui carro hoje?</label>
                   <select id="m-possui" v-model="form.possui_carro" :class="selectCls()">
                     <option value="" disabled>Selecione</option>
                     <option value="sim">Sim</option>
@@ -57,11 +80,15 @@
 
           <!-- Deslocamento -->
           <fieldset class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
-            <legend class="font-heading font-bold text-base text-off-white">Deslocamento</legend>
+            <legend class="mb-5 flex items-center gap-3">
+              <span class="font-heading font-extrabold text-2xl text-primary leading-none tracking-[-0.04em]">02</span>
+              <span class="block w-8 h-px bg-surface-line" />
+              <span class="font-heading font-semibold text-sm md:text-base text-off-white tracking-[-0.01em]">Deslocamento</span>
+            </legend>
 
             <div class="space-y-4">
               <div class="relative overflow-hidden">
-                <label for="m-desloc" class="block font-body text-sm text-gray-300 mb-1.5">Como é seu deslocamento diário?</label>
+                <label for="m-desloc" class="block text-mono-label text-gray-400 mb-2">Como é seu deslocamento diário?</label>
                 <select id="m-desloc" v-model="form.perfil_deslocamento" :class="selectCls(erros.perfil_deslocamento)">
                   <option value="" disabled>Selecione</option>
                   <option value="cidade_curta">Cidade — curtas distâncias (~20km)</option>
@@ -75,7 +102,7 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="m-km" class="block font-body text-sm text-gray-300 mb-1.5">Km rodados por mês</label>
+                  <label for="m-km" class="block text-mono-label text-gray-400 mb-2">Km rodados por mês</label>
                   <input
                     id="m-km"
                     v-model.number="form.km_mensal_medio"
@@ -88,7 +115,7 @@
                 </div>
 
                 <div class="relative overflow-hidden">
-                  <label for="m-freq" class="block font-body text-sm text-gray-300 mb-1.5">Viagens longas (300km+)</label>
+                  <label for="m-freq" class="block text-mono-label text-gray-400 mb-2">Viagens longas (300km+)</label>
                   <select id="m-freq" v-model="form.frequencia_viagens_longas" :class="selectCls(erros.frequencia_viagens_longas)">
                     <option value="" disabled>Selecione</option>
                     <option value="nunca">Não faço</option>
@@ -105,12 +132,16 @@
 
           <!-- Preferências -->
           <fieldset class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
-            <legend class="font-heading font-bold text-base text-off-white">Preferências</legend>
+            <legend class="mb-5 flex items-center gap-3">
+              <span class="font-heading font-extrabold text-2xl text-primary leading-none tracking-[-0.04em]">03</span>
+              <span class="block w-8 h-px bg-surface-line" />
+              <span class="font-heading font-semibold text-sm md:text-base text-off-white tracking-[-0.01em]">Preferências</span>
+            </legend>
 
             <div class="space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="m-pass" class="block font-body text-sm text-gray-300 mb-1.5">Passageiros frequentes (incluindo você)</label>
+                  <label for="m-pass" class="block text-mono-label text-gray-400 mb-2">Passageiros frequentes (incluindo você)</label>
                   <input
                     id="m-pass"
                     v-model.number="form.passageiros_frequentes"
@@ -124,7 +155,7 @@
                 </div>
 
                 <div class="relative overflow-hidden">
-                  <label for="m-prio" class="block font-body text-sm text-gray-300 mb-1.5">Prioridade no veículo</label>
+                  <label for="m-prio" class="block text-mono-label text-gray-400 mb-2">Prioridade no veículo</label>
                   <select id="m-prio" v-model="form.prioridade" :class="selectCls(erros.prioridade)">
                     <option value="" disabled>Selecione</option>
                     <option value="economia">Economia</option>
@@ -138,7 +169,7 @@
               </div>
 
               <div class="relative overflow-hidden">
-                <label for="m-inv" class="block font-body text-sm text-gray-300 mb-1.5">Orçamento disponível</label>
+                <label for="m-inv" class="block text-mono-label text-gray-400 mb-2">Orçamento disponível</label>
                 <select id="m-inv" v-model="form.faixa_investimento" :class="selectCls(erros.faixa_investimento)">
                   <option value="" disabled>Selecione</option>
                   <option value="nao_definido">Não definido</option>
@@ -194,27 +225,31 @@
 
         <!-- Results -->
         <Transition name="fade-up">
-          <div v-if="resultados && resultados.length" ref="resultadosRef" class="space-y-6">
-            <div class="w-12 h-0.5 bg-surface3 mx-auto" />
+          <div v-if="resultados && resultados.length" ref="resultadosRef" class="space-y-8">
+            <div class="flex items-center gap-4 max-w-3xl mx-auto">
+              <span class="flex-1 h-px bg-surface3" />
+              <span class="text-mono-label text-primary shrink-0">— Resultado</span>
+              <span class="flex-1 h-px bg-surface3" />
+            </div>
 
-            <header class="text-center space-y-2">
-              <span class="inline-block font-body text-[10px] uppercase tracking-[0.25em] text-primary">
-                Resultado personalizado
-              </span>
-              <h2 class="font-heading font-extrabold text-2xl md:text-3xl text-off-white">
-                Top 3 veículos para você
+            <header class="text-center space-y-3">
+              <h2 class="font-heading font-extrabold text-3xl md:text-5xl text-off-white tracking-[-0.035em] leading-tight">
+                Top 3
+                <span class="italic font-medium text-primary">veículos</span>
+                para o perfil
               </h2>
-              <p class="font-body text-sm text-gray-400 max-w-xl mx-auto">
-                Ranking por compatibilidade — cada card mostra o match em 5 dimensões e a eficiência do modelo.
+              <p class="font-body text-sm md:text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
+                Ranking por compatibilidade — cada card detalha o match em 5 dimensões + eficiência.
               </p>
             </header>
 
             <div class="grid grid-cols-1 gap-6 md:gap-8 max-w-5xl mx-auto">
               <MatchVeiculoCard
                 v-for="(item, i) in resultados"
-                :key="item.veiculo.id"
+                :key="familiaKey(item.veiculo)"
                 :veiculo="item.veiculo"
                 :score="item.score"
+                :variantes="item.variantes"
                 :ranking="i + 1"
                 :max-valores="maxValoresEficiencia"
               />
@@ -259,7 +294,10 @@ import { computed, nextTick, onMounted, ref } from 'vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import { useMatch } from '@/composables/useMatch.js'
 import { custoPor100Km } from '@/utils/custos.js'
+import { familiaModelo } from '@/utils/matchScoring.js'
 import MatchVeiculoCard from '@/components/match/MatchVeiculoCard.vue'
+
+const familiaKey = (veiculo) => familiaModelo(veiculo)
 
 const resultadosRef = ref(null)
 
@@ -288,7 +326,9 @@ function scrollToResultado(el) {
   window.scrollTo({ top, behavior: 'smooth' })
 }
 
-// Normaliza as barras de eficiência entre os 3 cards usando o pior valor + folga.
+// Normaliza as barras de eficiência considerando o item principal de cada card
+// e todas as variantes selecionáveis dentro dele, para que a troca de versão/ano
+// dentro do card mantenha proporção visual consistente.
 const maxValoresEficiencia = computed(() => {
   const itens = resultados.value || []
   if (!itens.length) return { custo: 25, autonomia: 700, eficiencia: 10 }
@@ -297,7 +337,15 @@ const maxValoresEficiencia = computed(() => {
   let maxAutonomia = 0
   let maxEficiencia = 0
 
-  for (const { veiculo } of itens) {
+  const veiculosParaNormalizar = []
+  for (const item of itens) {
+    veiculosParaNormalizar.push(item.veiculo)
+    if (item.variantes?.length) {
+      for (const v of item.variantes) veiculosParaNormalizar.push(v.veiculo)
+    }
+  }
+
+  for (const veiculo of veiculosParaNormalizar) {
     const specs = veiculo.specs || {}
 
     const custos = [
