@@ -2,7 +2,7 @@
   <DefaultLayout>
     <section
       class="relative min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)]
-             bg-dark px-4 md:px-10 py-10 md:py-16 overflow-hidden"
+             bg-dark px-4 md:px-10 py-12 md:py-20 overflow-hidden"
     >
       <!-- Background mesh + grid sutil -->
       <div class="absolute inset-0 bg-mesh-primary opacity-30 pointer-events-none" aria-hidden="true" />
@@ -17,43 +17,38 @@
           -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 30%, transparent 80%);"
       />
 
-      <!-- Header editorial -->
-      <header class="relative max-w-4xl mx-auto mb-10 md:mb-14 text-center">
-        <div class="flex items-center justify-center gap-2.5 mb-5">
-          <span class="block w-8 h-px bg-primary" />
-          <span class="text-mono-label text-primary">Match · Recomendação personalizada</span>
-          <span class="block w-8 h-px bg-primary" />
-        </div>
+      <!-- Header -->
+      <header class="relative max-w-3xl mx-auto mb-12 md:mb-16 text-center">
+        <p class="text-mono-label text-primary mb-5">Match</p>
+
         <h1
-          class="font-heading font-extrabold text-off-white leading-[1] tracking-[-0.035em] mb-4"
-          style="font-size: clamp(1.85rem, 6.5vw, 4.5rem); overflow-wrap: break-word;"
+          class="font-heading font-extrabold text-off-white leading-[0.95] tracking-[-0.035em] mb-5"
+          style="font-size: clamp(2rem, 6vw, 4rem); overflow-wrap: break-word;"
         >
-          Encontre o
-          <span class="italic font-medium text-off-white/55">veículo</span>
-          ideal.
+          Encontre
+          <span class="italic font-medium text-off-white/60">o veículo</span>
+          que combina com você.
         </h1>
-        <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-          Em 7 perguntas, o sistema cruza orçamento, perfil de uso e prioridade —
-          e devolve o top 3 com justificativa por dimensão.
+
+        <p class="font-body text-gray-400 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+          Sete perguntas. Cruzamos seu perfil com nossa base e devolvemos o top 3 com justificativa.
         </p>
       </header>
 
-      <div class="relative max-w-4xl mx-auto">
+      <div class="relative max-w-2xl mx-auto">
         <!-- Formulário -->
-        <form @submit.prevent="calcularMatch" class="space-y-6 mb-8">
+        <form @submit.prevent="calcularMatch" class="mb-10 space-y-10">
 
-          <!-- Uso -->
-          <fieldset class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
-            <legend class="mb-5 flex items-center gap-3">
-              <span class="font-heading font-extrabold text-2xl text-primary leading-none tracking-[-0.04em]">01</span>
-              <span class="block w-8 h-px bg-surface-line" />
-              <span class="font-heading font-semibold text-sm md:text-base text-off-white tracking-[-0.01em]">Sobre seu uso</span>
+          <!-- Sobre seu uso -->
+          <fieldset>
+            <legend class="font-heading font-semibold text-off-white text-lg tracking-[-0.015em] mb-5 pb-3 border-b border-surface3 w-full">
+              Sobre seu uso
             </legend>
 
-            <div class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="relative overflow-hidden">
-                  <label for="m-uso" class="block text-mono-label text-gray-400 mb-2">Uso principal do veículo</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="m-uso" class="block text-mono-label text-gray-400 mb-2">Uso principal</label>
+                <div class="relative">
                   <select id="m-uso" v-model="form.uso_principal" :class="selectCls(erros.uso_principal)">
                     <option value="" disabled>Selecione</option>
                     <option value="trabalho">Trabalho</option>
@@ -61,48 +56,50 @@
                     <option value="familia">Família</option>
                     <option value="misto">Misto</option>
                   </select>
-                  <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
-                  <p v-if="erros.uso_principal" class="text-red-400 text-xs mt-1 font-body">{{ erros.uso_principal }}</p>
+                  <span class="select-chevron" aria-hidden="true" />
                 </div>
+                <p v-if="erros.uso_principal" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.uso_principal }}</p>
+              </div>
 
-                <div class="relative overflow-hidden">
-                  <label for="m-possui" class="block text-mono-label text-gray-400 mb-2">Possui carro hoje?</label>
+              <div>
+                <label for="m-possui" class="block text-mono-label text-gray-400 mb-2">Possui carro hoje?</label>
+                <div class="relative">
                   <select id="m-possui" v-model="form.possui_carro" :class="selectCls()">
                     <option value="" disabled>Selecione</option>
                     <option value="sim">Sim</option>
                     <option value="nao">Não</option>
                   </select>
-                  <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
+                  <span class="select-chevron" aria-hidden="true" />
                 </div>
               </div>
             </div>
           </fieldset>
 
           <!-- Deslocamento -->
-          <fieldset class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
-            <legend class="mb-5 flex items-center gap-3">
-              <span class="font-heading font-extrabold text-2xl text-primary leading-none tracking-[-0.04em]">02</span>
-              <span class="block w-8 h-px bg-surface-line" />
-              <span class="font-heading font-semibold text-sm md:text-base text-off-white tracking-[-0.01em]">Deslocamento</span>
+          <fieldset>
+            <legend class="font-heading font-semibold text-off-white text-lg tracking-[-0.015em] mb-5 pb-3 border-b border-surface3 w-full">
+              Deslocamento
             </legend>
 
-            <div class="space-y-4">
-              <div class="relative overflow-hidden">
-                <label for="m-desloc" class="block text-mono-label text-gray-400 mb-2">Como é seu deslocamento diário?</label>
-                <select id="m-desloc" v-model="form.perfil_deslocamento" :class="selectCls(erros.perfil_deslocamento)">
-                  <option value="" disabled>Selecione</option>
-                  <option value="cidade_curta">Cidade — curtas distâncias (~20km)</option>
-                  <option value="cidade_longa">Cidade — longas distâncias (~70km)</option>
-                  <option value="estrada_curta">Estrada — cidades próximas (~60km)</option>
-                  <option value="estrada_longa">Estrada — longas distâncias (100km+)</option>
-                </select>
-                <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
-                <p v-if="erros.perfil_deslocamento" class="text-red-400 text-xs mt-1 font-body">{{ erros.perfil_deslocamento }}</p>
+            <div class="space-y-5">
+              <div>
+                <label for="m-desloc" class="block text-mono-label text-gray-400 mb-2">Deslocamento diário</label>
+                <div class="relative">
+                  <select id="m-desloc" v-model="form.perfil_deslocamento" :class="selectCls(erros.perfil_deslocamento)">
+                    <option value="" disabled>Selecione</option>
+                    <option value="cidade_curta">Cidade — curtas distâncias (~20km)</option>
+                    <option value="cidade_longa">Cidade — longas distâncias (~70km)</option>
+                    <option value="estrada_curta">Estrada — cidades próximas (~60km)</option>
+                    <option value="estrada_longa">Estrada — longas distâncias (100km+)</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true" />
+                </div>
+                <p v-if="erros.perfil_deslocamento" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.perfil_deslocamento }}</p>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label for="m-km" class="block text-mono-label text-gray-400 mb-2">Km rodados por mês</label>
+                  <label for="m-km" class="block text-mono-label text-gray-400 mb-2">Km por mês</label>
                   <input
                     id="m-km"
                     v-model.number="form.km_mensal_medio"
@@ -111,37 +108,37 @@
                     placeholder="Ex: 1500"
                     :class="inputCls(erros.km_mensal_medio)"
                   />
-                  <p v-if="erros.km_mensal_medio" class="text-red-400 text-xs mt-1 font-body">{{ erros.km_mensal_medio }}</p>
+                  <p v-if="erros.km_mensal_medio" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.km_mensal_medio }}</p>
                 </div>
 
-                <div class="relative overflow-hidden">
+                <div>
                   <label for="m-freq" class="block text-mono-label text-gray-400 mb-2">Viagens longas (300km+)</label>
-                  <select id="m-freq" v-model="form.frequencia_viagens_longas" :class="selectCls(erros.frequencia_viagens_longas)">
-                    <option value="" disabled>Selecione</option>
-                    <option value="nunca">Não faço</option>
-                    <option value="ate_3_mes">1 a 3 por mês</option>
-                    <option value="ate_10_mes">3 a 10 por mês</option>
-                    <option value="mais_10_mes">Mais de 10 por mês</option>
-                  </select>
-                  <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
-                  <p v-if="erros.frequencia_viagens_longas" class="text-red-400 text-xs mt-1 font-body">{{ erros.frequencia_viagens_longas }}</p>
+                  <div class="relative">
+                    <select id="m-freq" v-model="form.frequencia_viagens_longas" :class="selectCls(erros.frequencia_viagens_longas)">
+                      <option value="" disabled>Selecione</option>
+                      <option value="nunca">Não faço</option>
+                      <option value="ate_3_mes">1 a 3 por mês</option>
+                      <option value="ate_10_mes">3 a 10 por mês</option>
+                      <option value="mais_10_mes">Mais de 10 por mês</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true" />
+                  </div>
+                  <p v-if="erros.frequencia_viagens_longas" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.frequencia_viagens_longas }}</p>
                 </div>
               </div>
             </div>
           </fieldset>
 
           <!-- Preferências -->
-          <fieldset class="bg-surface rounded-2xl border border-surface3 p-5 md:p-6">
-            <legend class="mb-5 flex items-center gap-3">
-              <span class="font-heading font-extrabold text-2xl text-primary leading-none tracking-[-0.04em]">03</span>
-              <span class="block w-8 h-px bg-surface-line" />
-              <span class="font-heading font-semibold text-sm md:text-base text-off-white tracking-[-0.01em]">Preferências</span>
+          <fieldset>
+            <legend class="font-heading font-semibold text-off-white text-lg tracking-[-0.015em] mb-5 pb-3 border-b border-surface3 w-full">
+              Preferências
             </legend>
 
-            <div class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label for="m-pass" class="block text-mono-label text-gray-400 mb-2">Passageiros frequentes (incluindo você)</label>
+                  <label for="m-pass" class="block text-mono-label text-gray-400 mb-2">Passageiros (incluindo você)</label>
                   <input
                     id="m-pass"
                     v-model.number="form.passageiros_frequentes"
@@ -151,66 +148,66 @@
                     placeholder="Ex: 2"
                     :class="inputCls(erros.passageiros_frequentes)"
                   />
-                  <p v-if="erros.passageiros_frequentes" class="text-red-400 text-xs mt-1 font-body">{{ erros.passageiros_frequentes }}</p>
+                  <p v-if="erros.passageiros_frequentes" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.passageiros_frequentes }}</p>
                 </div>
 
-                <div class="relative overflow-hidden">
-                  <label for="m-prio" class="block text-mono-label text-gray-400 mb-2">Prioridade no veículo</label>
-                  <select id="m-prio" v-model="form.prioridade" :class="selectCls(erros.prioridade)">
-                    <option value="" disabled>Selecione</option>
-                    <option value="economia">Economia</option>
-                    <option value="conforto">Conforto</option>
-                    <option value="performance">Performance</option>
-                    <option value="sustentabilidade">Sustentabilidade</option>
-                  </select>
-                  <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
-                  <p v-if="erros.prioridade" class="text-red-400 text-xs mt-1 font-body">{{ erros.prioridade }}</p>
+                <div>
+                  <label for="m-prio" class="block text-mono-label text-gray-400 mb-2">Prioridade</label>
+                  <div class="relative">
+                    <select id="m-prio" v-model="form.prioridade" :class="selectCls(erros.prioridade)">
+                      <option value="" disabled>Selecione</option>
+                      <option value="economia">Economia</option>
+                      <option value="conforto">Conforto</option>
+                      <option value="performance">Performance</option>
+                      <option value="sustentabilidade">Sustentabilidade</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true" />
+                  </div>
+                  <p v-if="erros.prioridade" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.prioridade }}</p>
                 </div>
               </div>
 
-              <div class="relative overflow-hidden">
+              <div>
                 <label for="m-inv" class="block text-mono-label text-gray-400 mb-2">Orçamento disponível</label>
-                <select id="m-inv" v-model="form.faixa_investimento" :class="selectCls(erros.faixa_investimento)">
-                  <option value="" disabled>Selecione</option>
-                  <option value="nao_definido">Não definido</option>
-                  <option value="ate_80k">Até R$ 80 mil</option>
-                  <option value="80k_150k">R$ 80 mil – R$ 150 mil</option>
-                  <option value="150k_250k">R$ 150 mil – R$ 250 mil</option>
-                  <option value="250k_mais">Acima de R$ 250 mil</option>
-                </select>
-                <div class="pointer-events-none absolute right-4 bottom-3 text-gray-400 text-xs">▼</div>
-                <p v-if="erros.faixa_investimento" class="text-red-400 text-xs mt-1 font-body">{{ erros.faixa_investimento }}</p>
+                <div class="relative">
+                  <select id="m-inv" v-model="form.faixa_investimento" :class="selectCls(erros.faixa_investimento)">
+                    <option value="" disabled>Selecione</option>
+                    <option value="nao_definido">Não definido</option>
+                    <option value="ate_80k">Até R$ 80 mil</option>
+                    <option value="80k_150k">R$ 80 mil – R$ 150 mil</option>
+                    <option value="150k_250k">R$ 150 mil – R$ 250 mil</option>
+                    <option value="250k_mais">Acima de R$ 250 mil</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true" />
+                </div>
+                <p v-if="erros.faixa_investimento" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.faixa_investimento }}</p>
               </div>
             </div>
           </fieldset>
 
           <!-- CTA -->
-          <div class="text-center">
+          <div class="pt-2">
             <button
               type="submit"
               :disabled="carregando"
-              class="inline-flex items-center justify-center gap-2
+              class="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5
                      bg-primary text-dark font-heading font-bold
-                     text-sm md:text-base px-8 py-3.5 rounded-xl
-                     min-h-[44px] transition-colors duration-200
+                     text-sm md:text-[15px] px-8 py-3.5 rounded-lg
+                     min-h-[48px] transition-colors duration-200
                      hover:bg-primary-dark
-                     disabled:opacity-50 disabled:cursor-not-allowed"
+                     disabled:opacity-50 disabled:cursor-not-allowed
+                     focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 focus:ring-offset-dark"
             >
               <svg
                 v-if="carregando"
-                class="w-5 h-5 animate-spin"
+                class="w-4 h-4 animate-spin"
                 fill="none" viewBox="0 0 24 24"
               >
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
               </svg>
-              <svg v-else class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                />
-              </svg>
-              {{ resultados ? 'Recalcular Match' : 'Encontrar meu Match' }}
+              <span>{{ resultados ? 'Recalcular match' : 'Encontrar meu match' }}</span>
+              <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
             </button>
           </div>
         </form>
@@ -383,21 +380,19 @@ function exportarPDF() {
 
 function selectCls(hasError) {
   return [
-    'w-full px-4 py-3 pr-10 rounded-lg bg-surface2 border text-off-white',
-    'font-body text-sm focus:outline-none focus:border-primary',
-    'focus:ring-1 focus:ring-primary/30 transition-colors duration-200',
+    'field-editorial w-full pl-4 pr-10 py-3 rounded-lg bg-surface2/60 border text-off-white',
+    'font-body text-sm focus:outline-none focus:border-primary/70 transition-colors duration-200',
     'appearance-none box-border min-h-[44px] cursor-pointer',
-    hasError ? 'border-red-500/60' : 'border-surface3',
+    hasError ? 'border-red-500/60' : 'border-surface3 hover:border-surface-line',
   ].join(' ')
 }
 
 function inputCls(hasError) {
   return [
-    'w-full px-4 py-3 rounded-lg bg-surface2 border text-off-white',
-    'font-body text-sm placeholder-gray-500 focus:outline-none focus:border-primary',
-    'focus:ring-1 focus:ring-primary/30 transition-colors duration-200',
+    'field-editorial w-full px-4 py-3 rounded-lg bg-surface2/60 border text-off-white',
+    'font-body text-sm placeholder-gray-500 focus:outline-none focus:border-primary/70 transition-colors duration-200',
     'appearance-none box-border min-h-[44px]',
-    hasError ? 'border-red-500/60' : 'border-surface3',
+    hasError ? 'border-red-500/60' : 'border-surface3 hover:border-surface-line',
   ].join(' ')
 }
 </script>
@@ -416,6 +411,36 @@ function inputCls(hasError) {
 .fade-up-leave-to {
   opacity: 0;
   transform: translateY(-10px);
+}
+
+/* ── Chevron customizado para selects ── */
+.select-chevron {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid rgba(247, 244, 236, 0.5);
+  border-bottom: 1.5px solid rgba(247, 244, 236, 0.5);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+  transition: border-color 0.2s ease;
+}
+.field-editorial:focus + .select-chevron,
+.field-editorial:hover + .select-chevron {
+  border-color: rgba(163, 230, 53, 0.85);
+}
+
+/* ── Esconder spinner do number input ── */
+.field-editorial::-webkit-outer-spin-button,
+.field-editorial::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+.field-editorial[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 /* ── Print ── */

@@ -18,7 +18,6 @@
       />
       <span class="hidden md:flex flex-col leading-none border-l border-surface3 pl-3">
         <span class="font-mono text-[10px] tracking-[0.25em] text-primary/80 uppercase">WE — Electric</span>
-        <span class="font-mono text-[9px] tracking-[0.2em] text-off-white/40 uppercase mt-1">Sales Toolkit · BR</span>
       </span>
     </router-link>
 
@@ -156,7 +155,7 @@ const linksNavegacao = [
   { to: '/match', label: 'Match' },
   { to: '/compare-modelos', label: 'Compare Modelos' },
   { to: '/calculadora', label: 'Calculadora de Economia' },
-  { to: '/area-condutor', label: 'Área do Condutor' },
+  // { to: '/area-condutor', label: 'Área do Condutor' },
 ]
 
 const menuAberto = ref(false)

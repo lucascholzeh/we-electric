@@ -36,16 +36,16 @@
             :to="card.rota"
             class="block p-7 md:p-9 lg:p-10 h-full transition-colors duration-300 focus:outline-none focus:bg-surface2 hover:bg-surface2"
           >
-            <!-- Número grande tipográfico -->
+            <!-- Número tipográfico -->
             <span
-              class="font-heading font-extrabold text-7xl md:text-8xl lg:text-9xl
-                     text-surface3 leading-none tracking-[-0.06em] block mb-6
-                     group-hover:text-primary/30 transition-colors duration-300"
+              class="font-heading font-extrabold text-4xl md:text-5xl
+                     text-off-white/25 leading-none tracking-[-0.04em] block mb-6
+                     group-hover:text-primary/50 transition-colors duration-300"
             >
               {{ String(i + 1).padStart(2, '0') }}
             </span>
 
-            <p class="text-mono-label text-primary/80 mb-3">{{ card.tag }}</p>
+            <p class="text-mono-label text-primary/80 text-sm md:text-base tracking-[0.22em] mb-3">{{ card.tag }}</p>
 
             <h3 class="font-heading font-extrabold text-2xl md:text-3xl text-off-white leading-tight tracking-[-0.02em] mb-3">
               {{ card.titulo }}
