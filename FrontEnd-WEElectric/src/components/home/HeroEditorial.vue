@@ -10,18 +10,21 @@
 
     <!-- Eletricidade atravessando o fundo: fios + pulsos + raios -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none z-[1]" aria-hidden="true">
-      <!-- 5 fios horizontais, lentos -->
-      <span class="laser-wire wire-bright" style="top: 18%; animation-duration: 22s; animation-delay: -3s;" />
-      <span class="laser-wire"             style="top: 34%; animation-duration: 28s; animation-delay: -12s; opacity: 0.55;" />
-      <span class="laser-wire wire-bright" style="top: 50%; animation-duration: 20s; animation-delay: -6s;" />
-      <span class="laser-wire"             style="top: 66%; animation-duration: 30s; animation-delay: -15s; opacity: 0.55;" />
-      <span class="laser-wire wire-bright" style="top: 82%; animation-duration: 24s; animation-delay: -9s;" />
+      <!-- Fios horizontais: posicionados FORA da zona de texto (~38%–68%).
+           Delays calculados para escalonar as FASES do ciclo (0%, 25%, 50%, 75%)
+           de modo que sempre haja um fio entrando enquanto outro sai. -->
+      <span class="laser-wire wire-bright" style="top: 6%;  animation-duration: 22s; animation-delay: 0s;" />
+      <span class="laser-wire"             style="top: 20%; animation-duration: 28s; animation-delay: -7s;  opacity: 0.55;" />
+      <span class="laser-wire"             style="top: 78%; animation-duration: 30s; animation-delay: -15s; opacity: 0.55;" />
+      <span class="laser-wire wire-bright" style="top: 90%; animation-duration: 24s; animation-delay: -18s;" />
 
-      <!-- Nós elétricos: pulsos brilhantes correndo nos fios -->
-      <span class="energy-node" style="top: 50%; animation-duration: 12s; animation-delay: -3s;" />
-      <span class="energy-node" style="top: 82%; animation-duration: 14s; animation-delay: -7s;" />
+      <!-- Nós elétricos: fases defasadas (≈0% e 50% do ciclo) para alternarem
+           na tela. Em alturas distintas das anteriores para não cruzarem textos. -->
+      <span class="energy-node" style="top: 13%; animation-duration: 12s; animation-delay: 0s;" />
+      <span class="energy-node" style="top: 85%; animation-duration: 14s; animation-delay: -7s;" />
 
       <!-- Raios verticais distantes: flashes muito sutis ao fundo -->
+      <!--
       <svg class="lightning lightning-1" viewBox="0 0 100 400" preserveAspectRatio="none">
         <path d="M 50 0 L 38 80 L 60 110 L 42 200 L 65 240 L 48 320 L 55 400"
               stroke="rgba(163, 230, 53, 0.9)" stroke-width="1.2" fill="none"
@@ -37,6 +40,7 @@
               stroke="rgba(163, 230, 53, 0.8)" stroke-width="1" fill="none"
               stroke-linecap="round" stroke-linejoin="round" />
       </svg>
+      -->
 
       <!-- Aura ambiente verde pulsando suavemente -->
       <span class="electric-aura" aria-hidden="true" />
@@ -69,80 +73,31 @@
       <span class="block w-2 h-2 border border-primary/60 rounded-full" />
     </div>
 
-    <div class="relative w-full max-w-7xl mx-auto px-4 md:px-10 py-16 md:py-24 z-10">
-      <div class="grid grid-cols-12 gap-4 md:gap-8 items-center">
-        <!-- Coluna esquerda: tipografia editorial -->
-        <div class="col-span-12 lg:col-span-7">
-          <p class="text-mono-label text-primary mb-6 flex items-center gap-2.5">
-            <span class="block w-8 h-px bg-primary" />
-            Plataforma
-          </p>
+    <div class="relative w-full max-w-4xl mx-auto px-4 md:px-10 py-16 md:py-24 z-10">
+      <div class="flex flex-col items-center text-center gap-6">
+        <p class="text-mono-label text-primary flex items-center gap-2.5">
+          <span class="block w-8 h-px bg-primary" />
+          Plataforma
+          <span class="block w-8 h-px bg-primary" />
+        </p>
 
-          <h1
-            class="font-heading font-extrabold text-off-white
-                   leading-[0.95] tracking-[-0.035em] mb-6"
-            style="font-size: clamp(2rem, 6.5vw, 5rem); overflow-wrap: break-word;"
-          >
-            Decida com dados.
-            <br class="hidden sm:inline" />
-            Escolha <span class="text-primary">o elétrico certo</span>.
-          </h1>
+        <h1
+          class="font-heading font-extrabold text-off-white
+                 leading-[0.95] tracking-[-0.035em]"
+          style="font-size: clamp(1.75rem, 4.5vw, 3.5rem); overflow-wrap: break-word;"
+        >
+          Decida com dados.
+          <br class="hidden sm:inline" />
+          Escolha <span class="text-primary">o elétrico certo</span>.
+        </h1>
 
-          <p
-            class="font-body text-base md:text-lg text-gray-300 max-w-lg leading-relaxed"
-            style="overflow-wrap: anywhere; hyphens: auto;"
-            lang="pt-BR"
-          >
-            Compare modelos, simule economia e encontre o veículo ideal em segundos.
-          </p>
-
-        </div>
-
-        <!-- Coluna direita: módulos em destaque -->
-        <div class="col-span-12 lg:col-span-5 hidden lg:flex flex-col gap-3">
-          <p class="text-mono-label text-primary/70 mb-1 flex items-center gap-2.5">
-            <span class="block w-6 h-px bg-primary/50" />
-            Módulos
-          </p>
-
-          <ul class="flex flex-col gap-3">
-            <li v-for="(item, i) in highlights" :key="item.titulo">
-              <router-link
-                :to="item.rota"
-                :aria-label="`Ir para ${item.titulo}`"
-                class="group relative block rounded-2xl border border-surface-line bg-surface/60 backdrop-blur-sm
-                       p-6 overflow-hidden
-                       transition-all duration-200
-                       hover:border-primary hover:bg-surface/80 hover:-translate-y-0.5
-                       focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-dark"
-              >
-                <span
-                  aria-hidden="true"
-                  class="absolute top-0 left-0 right-0 h-[2px] bg-primary scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"
-                />
-                <div class="flex items-start gap-5">
-                  <span
-                    class="font-heading font-extrabold text-3xl text-primary leading-none tracking-[-0.04em] shrink-0 mt-0.5"
-                  >
-                    {{ String(i + 1).padStart(2, '0') }}
-                  </span>
-                  <div class="flex-1 min-w-0">
-                    <p class="font-heading font-extrabold text-off-white text-xl tracking-[-0.02em] leading-tight group-hover:text-primary transition-colors">
-                      {{ item.titulo }}
-                    </p>
-                    <p class="font-body text-sm text-gray-400 leading-relaxed mt-1.5">
-                      {{ item.descricao }}
-                    </p>
-                    <span class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-off-white/60 group-hover:text-primary transition-colors mt-3">
-                      Abrir
-                      <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
-                    </span>
-                  </div>
-                </div>
-              </router-link>
-            </li>
-          </ul>
-        </div>
+        <p
+          class="font-body text-base md:text-lg text-gray-400 max-w-xl leading-relaxed"
+          style="overflow-wrap: anywhere; hyphens: auto;"
+          lang="pt-BR"
+        >
+          Compare modelos, simule economia e encontre o veículo ideal em segundos.
+        </p>
       </div>
     </div>
 
@@ -157,12 +112,6 @@
 
 <script setup>
 const ano = new Date().getFullYear()
-
-const highlights = [
-  { titulo: 'Match Inteligente', descricao: 'Responda 7 perguntas e veja o top 3 recomendado para o seu perfil.', rota: '/match' },
-  { titulo: 'Compare Modelos', descricao: 'Lado a lado: ficha, custo e performance.', rota: '/compare-modelos' },
-  { titulo: 'Calculadora', descricao: 'Quanto você economiza migrando para um EV ou híbrido.', rota: '/calculadora' },
-]
 </script>
 
 <style scoped>
