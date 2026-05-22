@@ -13,6 +13,7 @@ Thumbs.db
 *.swo
 .claude/
 CLAUDE.md
+.playwright-mcp
 
 # AI coding tools (geradas automaticamente, não versionadas)
 .adal/
