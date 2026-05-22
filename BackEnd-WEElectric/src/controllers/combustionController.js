@@ -49,6 +49,23 @@ export async function listarModelos(req, res, next) {
   }
 }
 
+export async function listarModelosBanco(req, res, next) {
+  try {
+    const marca = String(req.query.marca || '').trim()
+    if (!marca) {
+      return res.status(400).json({ success: false, error: 'Informe a marca.' })
+    }
+    const limit = Math.min(Number(req.query.limit) || 50, 100)
+    const modelos = await combustionService.listarModelosPorMarcaBanco(marca, limit)
+    res.status(200).json({ success: true, data: modelos })
+  } catch (err) {
+    if (err.status) {
+      return res.status(err.status).json({ success: false, error: err.message })
+    }
+    next(err)
+  }
+}
+
 export async function seedMarcas(req, res, next) {
   try {
     const resultado = await combustionService.seedMarcas()

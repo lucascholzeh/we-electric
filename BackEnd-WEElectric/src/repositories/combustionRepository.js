@@ -176,12 +176,20 @@ export async function salvarMarcasBrand(marcas) {
 }
 
 export async function listarModelosPorMarca(marca) {
+  // Retorna TODOS os registros da marca (todos os anos, todas as variantes
+  // por nome). O frontend agrupa por nome de modelo e oferece o seletor de ano.
+  //
+  // O `nome` é apresentado com a marca CANÔNICA prefixada (e.g. "Fiat 500 Sport"),
+  // independentemente de como foi gravado (alguns registros têm marca embutida,
+  // outros não). `modelo_limpo` é o nome sem prefixo, usado como chave de
+  // agrupamento por modelo no front (mesmo modelo, vários anos → 1 grupo).
   const { rows } = await query(
     `SELECT
        id,
-       CONCAT(marca, ' ', nome) AS nome,
-       marca,
-       'combustao'::text AS combustivel,
+       CONCAT($1::text, ' ', regexp_replace(nome, '^' || marca || '\\s+', '', 'i')) AS nome,
+       regexp_replace(nome, '^' || marca || '\\s+', '', 'i')                        AS modelo_limpo,
+       $1::text                          AS marca,
+       'combustao'::text                 AS combustivel,
        consumo,
        consumo_cidade,
        consumo_estrada,
@@ -190,7 +198,7 @@ export async function listarModelosPorMarca(marca) {
        ano
      FROM combustion_vehicles
      WHERE lower(marca) = lower($1)
-     ORDER BY nome, ano DESC`,
+     ORDER BY modelo_limpo, ano DESC NULLS LAST`,
     [marca]
   )
   return rows
@@ -200,9 +208,10 @@ export async function buscarModelosPorMarcaETexto(marca, textoModelo) {
   const { rows } = await query(
     `SELECT
        id,
-       CONCAT(marca, ' ', nome) AS nome,
-       marca,
-       'combustao'::text AS combustivel,
+       CONCAT($1::text, ' ', regexp_replace(nome, '^' || marca || '\\s+', '', 'i')) AS nome,
+       regexp_replace(nome, '^' || marca || '\\s+', '', 'i')                        AS modelo_limpo,
+       $1::text                          AS marca,
+       'combustao'::text                 AS combustivel,
        consumo,
        consumo_cidade,
        consumo_estrada,
@@ -212,8 +221,8 @@ export async function buscarModelosPorMarcaETexto(marca, textoModelo) {
      FROM combustion_vehicles
      WHERE lower(marca) = lower($1)
        AND ($2 = '' OR lower(nome) LIKE lower('%' || $2 || '%'))
-     ORDER BY nome, ano DESC
-     LIMIT 20`,
+     ORDER BY modelo_limpo, ano DESC NULLS LAST
+     LIMIT 50`,
     [marca, textoModelo || '']
   )
   return rows

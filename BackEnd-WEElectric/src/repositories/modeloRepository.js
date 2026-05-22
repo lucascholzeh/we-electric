@@ -138,6 +138,7 @@ export async function listarVeiculosCalculadora() {
          c.id,
          CONCAT(b.nome, ' ', c.modelo) AS nome,
          b.nome        AS marca,
+         c.ano,
          c.combustivel,
          s.consumo_cidade_eletrico AS "consumoKwh",
          CASE
@@ -168,12 +169,13 @@ export async function listarVeiculosCalculadora() {
          id,
          CONCAT(marca, ' ', nome) AS nome,
          marca,
+         ano,
          'combustao'::text AS combustivel,
          consumo,
          NULL::numeric    AS "consumoKwh",
          NULL::numeric    AS "consumoL"
        FROM combustion_vehicles
-       ORDER BY marca, nome`
+       ORDER BY marca, nome, ano DESC`
     )
     resultados.push(...rows)
   }

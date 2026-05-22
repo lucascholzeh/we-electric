@@ -1,16 +1,34 @@
 import * as combustionRepo from '../repositories/combustionRepository.js'
 import * as autodata from './autodataService.js'
 
+let _seedEmAndamento = null
+
+/**
+ * Garante que o catálogo de marcas foi populado, disparando o seed em background
+ * apenas uma vez (debounce via promise compartilhada). Não bloqueia o caller.
+ */
+function garantirSeedEmBackground() {
+  if (_seedEmAndamento) return
+  _seedEmAndamento = seedMarcas()
+    .catch((err) => {
+      console.error('[combustionService] seed em background falhou:', err?.message ?? err)
+    })
+    .finally(() => {
+      _seedEmAndamento = null
+    })
+}
+
 /**
  * Lista marcas da tabela combustion_brands (populada via seedMarcas).
- * Fallback para a tabela combustion_vehicles se o seed ainda não foi executado.
+ * Se a tabela estiver vazia, dispara o seed em background (não bloqueante) e
+ * cai no fallback de marcas distintas em combustion_vehicles para a resposta atual.
  */
 export async function listarMarcas(filtro = '') {
   const total = await combustionRepo.contarMarcasBrand()
   if (total > 0) {
     return combustionRepo.listarMarcasDaBrand(filtro)
   }
-  // Fallback enquanto o seed não foi rodado
+  garantirSeedEmBackground()
   return combustionRepo.listarMarcas(filtro)
 }
 
@@ -23,6 +41,15 @@ export async function seedMarcas() {
   const marcas = await autodata.listarTodasMarcasCompleto()
   const inseridas = await combustionRepo.salvarMarcasBrand(marcas)
   return { total: marcas.length, inseridas }
+}
+
+/**
+ * Lista todos os modelos de uma marca existentes no banco (sem AutoData).
+ * Usado para pré-popular o dropdown ao escolher a marca na calculadora.
+ */
+export async function listarModelosPorMarcaBanco(marca, limit = 50) {
+  const modelos = await combustionRepo.listarModelosPorMarca(marca)
+  return modelos.slice(0, limit)
 }
 
 /**
