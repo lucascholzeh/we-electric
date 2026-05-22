@@ -28,7 +28,7 @@
           style="font-size: clamp(1.85rem, 6.5vw, 4.5rem); overflow-wrap: break-word;"
         >
           Compare
-          <span class="italic font-medium text-off-white/55">modelos</span>
+          <span class="text-primary">modelos</span>
           lado a lado.
         </h1>
         <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
@@ -46,7 +46,7 @@
 
       <div class="relative max-w-6xl mx-auto">
         <div
-          class="grid grid-cols-2 gap-3
+          class="grid grid-cols-1 gap-3
                  md:flex md:gap-6 md:items-stretch"
         >
           <ColunaComparacao

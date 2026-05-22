@@ -30,42 +30,43 @@
         <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-primary/[0.06] to-transparent pointer-events-none" />
 
         <div class="p-4 md:p-5">
-          <p class="text-mono-label text-primary/70 mb-3">Comparar a partir de</p>
-
-          <!-- Seletor de modelo base -->
-          <div
-            role="tablist"
-            aria-label="Modelo de referência para comparação"
-            class="flex gap-2 mb-4 w-full"
-          >
-            <button
-              v-for="opt in opcoesBase"
-              :key="opt.indice"
-              type="button"
-              role="tab"
-              :aria-selected="opt.indice === indiceSelecionado"
-              class="flex-1 min-w-0 inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-lg
-                     font-body text-sm md:text-base font-semibold transition-all duration-150
-                     border focus:outline-none focus:ring-2 focus:ring-primary/60"
-              :class="opt.indice === indiceSelecionado
-                ? 'bg-surface border-primary/70 text-off-white shadow-[0_0_0_1px_rgba(140,198,63,0.35)]'
-                : 'bg-surface/40 border-surface3 text-gray-400 hover:border-primary/40 hover:text-off-white/90'"
-              @click="selecionarBase(opt.indice)"
+          <!-- Seletor de modelo base — só exibido com 3+ modelos -->
+          <template v-if="opcoesBase.length >= 3">
+            <p class="text-mono-label text-primary/70 mb-3">Comparar a partir de</p>
+            <div
+              role="tablist"
+              aria-label="Modelo de referência para comparação"
+              class="flex gap-2 mb-4 w-full"
             >
-              <span
-                class="w-2.5 h-2.5 rounded-full shrink-0"
-                :style="{ background: MODELO_CORES[opt.indice % MODELO_CORES.length] }"
-              />
-              <span class="truncate">
-                {{ opt.modelo.marca }} {{ opt.modelo.modelo }}
-              </span>
-              <span
-                v-if="opt.ehMaisEconomico"
-                class="font-heading font-bold text-xs text-primary shrink-0"
-                aria-label="Modelo mais econômico"
-              >★</span>
-            </button>
-          </div>
+              <button
+                v-for="opt in opcoesBase"
+                :key="opt.indice"
+                type="button"
+                role="tab"
+                :aria-selected="opt.indice === indiceSelecionado"
+                class="flex-1 min-w-0 inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-lg
+                       font-body text-sm md:text-base font-semibold transition-all duration-150
+                       border focus:outline-none focus:ring-2 focus:ring-primary/60"
+                :class="opt.indice === indiceSelecionado
+                  ? 'bg-surface border-primary/70 text-off-white shadow-[0_0_0_1px_rgba(140,198,63,0.35)]'
+                  : 'bg-surface/40 border-surface3 text-gray-400 hover:border-primary/40 hover:text-off-white/90'"
+                @click="selecionarBase(opt.indice)"
+              >
+                <span
+                  class="w-2.5 h-2.5 rounded-full shrink-0"
+                  :style="{ background: MODELO_CORES[opt.indice % MODELO_CORES.length] }"
+                />
+                <span class="truncate">
+                  {{ opt.modelo.marca }} {{ opt.modelo.modelo }}
+                </span>
+                <span
+                  v-if="opt.ehMaisEconomico"
+                  class="font-heading font-bold text-xs text-primary shrink-0"
+                  aria-label="Modelo mais econômico"
+                >★</span>
+              </button>
+            </div>
+          </template>
 
           <!-- Número principal com animação -->
           <div v-if="economiaTotal5Anos != null" class="flex items-end gap-3 flex-wrap mb-3">
@@ -97,10 +98,42 @@
             </div>
           </div>
 
-          <!-- Comparações vs cada outro modelo -->
-          <div v-if="comparacoes.length" class="space-y-2 pt-3 border-t border-surface3/50">
+          <!-- Com 2 modelos: comparação direta clara -->
+          <div
+            v-if="opcoesBase.length === 2 && comparacoes.length === 1"
+            class="pt-3 border-t border-surface3/50"
+          >
+            <div class="grid grid-cols-2 gap-3">
+              <div
+                v-for="(ds, i) in opcoesBase"
+                :key="ds.indice"
+                class="bg-surface/60 rounded-lg border border-surface3 p-3 flex flex-col gap-1"
+              >
+                <span
+                  class="w-2 h-2 rounded-full mb-0.5"
+                  :style="{ background: MODELO_CORES[ds.indice % MODELO_CORES.length] }"
+                />
+                <p
+                  class="font-body text-xs text-gray-400 truncate"
+                  :title="`${ds.modelo.marca} ${ds.modelo.modelo}`"
+                >
+                  {{ ds.modelo.marca }} {{ ds.modelo.modelo }}
+                </p>
+                <p
+                  class="font-heading font-bold text-base md:text-lg tabular-nums"
+                  :style="{ color: MODELO_CORES[ds.indice % MODELO_CORES.length] }"
+                >
+                  {{ formatarMoedaInteira(datasetsNoGrafico.find(d => d.indice === ds.indice)?.serie[60] ?? 0) }}
+                </p>
+                <p class="font-body text-[10px] text-gray-500">custo em 5 anos</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Com 3+ modelos: lista vs demais -->
+          <div v-else-if="comparacoes.length" class="space-y-2 pt-3 border-t border-surface3/50">
             <p class="text-mono-label text-gray-400 mb-2.5">
-              vs demais modelos (5 anos)
+              em relação aos demais (5 anos)
             </p>
             <div
               v-for="item in comparacoes"

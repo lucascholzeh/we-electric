@@ -10,20 +10,36 @@
         <span class="flex-1 h-px bg-surface-line" />
       </div>
 
-      <ul class="space-y-2.5">
+      <ul class="space-y-4">
         <li
           v-for="(item, idx) in linhasMetrica(metrica)"
           :key="idx"
-          class="grid grid-cols-[minmax(80px,30%)_1fr_auto] items-center gap-2 md:gap-3"
+          class="flex flex-col gap-1.5"
         >
-          <span
-            class="font-body text-[11px] md:text-xs text-gray-300 truncate"
-            :title="item.modeloNome"
-          >
-            {{ item.modeloNome }}
-          </span>
+          <div class="flex items-center justify-between gap-2">
+            <span
+              class="font-body text-xs md:text-sm text-gray-300 truncate min-w-0"
+              :title="item.modeloNome"
+            >
+              {{ item.modeloNome }}
+            </span>
+            <div class="text-right whitespace-nowrap shrink-0">
+              <span
+                class="font-mono-feature font-bold text-sm md:text-base"
+                :class="item.melhor ? 'text-primary' : 'text-off-white'"
+              >
+                {{ item.valor != null ? item.label : '—' }}
+              </span>
+              <span
+                v-if="item.legenda"
+                class="block font-body text-[10px] text-gray-500"
+              >
+                {{ item.legenda }}
+              </span>
+            </div>
+          </div>
 
-          <div class="relative h-2 bg-surface2/80 rounded-full overflow-hidden">
+          <div class="relative h-2.5 bg-surface2/80 rounded-full overflow-hidden">
             <div
               v-if="item.percentual != null"
               class="absolute inset-y-0 left-0 rounded-full transition-all duration-700 ease-out"
@@ -34,21 +50,6 @@
                   : 'linear-gradient(90deg, #ffffff18, #ffffff44)',
               }"
             />
-          </div>
-
-          <div class="text-right whitespace-nowrap min-w-[72px]">
-            <span
-              class="font-mono-feature font-bold text-xs md:text-sm"
-              :class="item.melhor ? 'text-primary' : 'text-off-white'"
-            >
-              {{ item.valor != null ? item.label : '—' }}
-            </span>
-            <span
-              v-if="item.legenda"
-              class="block font-body text-[10px] text-gray-500 truncate"
-            >
-              {{ item.legenda }}
-            </span>
           </div>
         </li>
       </ul>

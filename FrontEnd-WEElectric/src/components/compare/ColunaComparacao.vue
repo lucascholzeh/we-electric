@@ -27,13 +27,9 @@
     <header class="flex items-center justify-between gap-2 h-7">
       <div class="flex items-center gap-2.5 min-w-0">
         <span
-          class="font-mono text-[10px] tracking-[0.22em] text-primary/80 uppercase"
+          class="font-mono text-base tracking-[0.22em] text-primary/80 uppercase"
         >
-          {{ slotLabel }}
-        </span>
-        <span class="block w-1 h-1 rounded-full bg-primary/50" aria-hidden="true" />
-        <span class="font-mono text-[10px] tracking-[0.22em] text-gray-500 uppercase">
-          {{ String(indice + 1).padStart(2, '0') }}
+          Modelo {{ String(indice + 1).padStart(2, '0') }}
         </span>
       </div>
       <button
@@ -98,44 +94,12 @@
       <div class="relative rounded-xl bg-surface2 border border-surface-line p-4 md:p-5 overflow-hidden flex flex-col">
         <!-- Padrão geométrico decorativo -->
         <div
-          class="absolute -top-6 -right-6 w-24 h-24 opacity-40 pointer-events-none"
+          class="absolute -top-4 -right-4 w-14 h-14 md:-top-6 md:-right-6 md:w-24 md:h-24 opacity-40 pointer-events-none"
           style="background-image: radial-gradient(rgba(163,230,53,0.4) 1px, transparent 1px);
                  background-size: 8px 8px;"
         />
 
-        <!-- Tooltip de origem dos dados (apenas combustão / AutoData) -->
-        <div
-          v-if="modeloDetalhe.combustivel === 'combustao'"
-          class="absolute top-2 right-2 group/info z-10"
-        >
-          <button
-            type="button"
-            aria-label="Origem dos dados"
-            class="w-5 h-5 grid place-items-center rounded-full
-                   text-gray-500 hover:text-primary
-                   focus:outline-none focus:ring-2 focus:ring-primary/40"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="16" x2="12" y2="12" />
-              <line x1="12" y1="8" x2="12.01" y2="8" />
-            </svg>
-          </button>
-          <div
-            role="tooltip"
-            class="pointer-events-none absolute right-0 top-full mt-1.5
-                   w-56 px-3 py-2 rounded-md bg-dark border border-surface3
-                   shadow-lg font-body text-[11px] text-gray-300 leading-relaxed
-                   opacity-0 translate-y-1 transition-all duration-150
-                   group-hover/info:opacity-100 group-hover/info:translate-y-0
-                   group-focus-within/info:opacity-100 group-focus-within/info:translate-y-0
-                   z-20"
-          >
-            Dados de consumo obtidos via AutoData. Especificações completas não disponíveis para veículos a combustão.
-          </div>
-        </div>
-
-        <span class="block text-mono-label text-primary/70 mb-1.5 pr-6">
+        <span class="block text-mono-label text-primary/70 mb-1.5">
           {{ combustivelLabel(modeloDetalhe) }}
         </span>
         <h3 class="font-heading font-extrabold text-xl md:text-2xl text-off-white leading-[1.05] tracking-[-0.02em] truncate">
@@ -151,12 +115,47 @@
           class="absolute left-0 top-4 bottom-4 w-[2px] bg-primary"
         />
       </div>
+
+      <!-- Ícone AutoData fora do overflow-hidden, posicionado sobre o canto do card -->
+      <div
+        v-if="modeloDetalhe.combustivel === 'combustao'"
+        class="absolute bottom-5 right-5 md:bottom-8 md:right-8 z-50"
+        aria-label="Origem dos dados"
+        @touchstart.prevent="tooltipAutodata = true"
+        @touchend.prevent="tooltipAutodata = false"
+        @touchcancel="tooltipAutodata = false"
+        @mouseenter="tooltipAutodata = true"
+        @mouseleave="tooltipAutodata = false"
+      >
+        <span
+          class="w-5 h-5 grid place-items-center rounded-full cursor-default select-none
+                 bg-surface3 text-gray-400 transition-colors duration-150"
+          :class="tooltipAutodata ? 'text-primary bg-surface2' : ''"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 4a1 1 0 110 2 1 1 0 010-2zm-1 4a1 1 0 012 0v6a1 1 0 11-2 0v-6z"/>
+          </svg>
+        </span>
+        <div
+          role="tooltip"
+          class="pointer-events-none absolute right-0 bottom-full mb-1.5
+                 w-56 px-3 py-2 rounded-md bg-dark border border-surface3
+                 shadow-lg font-body text-[11px] text-gray-300 leading-relaxed
+                 transition-all duration-150 z-50"
+          :class="tooltipAutodata
+            ? 'opacity-100 translate-y-0'
+            : 'opacity-0 -translate-y-1'"
+        >
+          Dados de consumo obtidos via AutoData. Especificações completas não disponíveis para veículos a combustão.
+        </div>
+      </div>
     </template>
   </article>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import FiltrosModelo from './FiltrosModelo.vue'
 import AutocompleteModelo from './AutocompleteModelo.vue'
 import AutocompleteVeiculo from '@/components/AutocompleteVeiculo.vue'
@@ -172,12 +171,9 @@ const props = defineProps({
   mostrarDetalhes: { type: Boolean, default: false },
 })
 
-const slotLabel = computed(() => {
-  const map = ['Slot A', 'Slot B', 'Slot C']
-  return map[props.indice] ?? `Slot ${props.indice + 1}`
-})
-
 const emit = defineEmits(['atualizar-filtro', 'selecionar-modelo', 'selecionar-combustao', 'remover'])
+
+const tooltipAutodata = ref(false)
 
 // Estado local para busca on-demand de combustão
 const combustaoSelecionado = ref(null)
