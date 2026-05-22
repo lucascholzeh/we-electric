@@ -12,12 +12,11 @@
       aria-label="WE Electric — Página inicial"
     >
       <img
-        src="/we-electric-logo.png"
+        src="/we-electric-logo.png?v=2"
         alt="Logo WE Electric"
-        class="h-10 md:h-12 w-auto object-contain"
+        class="h-12 w-12 md:h-14 md:w-14 object-contain"
       />
-      <span class="hidden md:flex flex-col leading-none border-l border-surface3 pl-3">
-        <span class="font-mono text-[10px] tracking-[0.25em] text-primary/80 uppercase">WE — Electric</span>
+      <span class="flex flex-col leading-none border-l border-surface3 pl-3"> 
       </span>
     </router-link>
 
