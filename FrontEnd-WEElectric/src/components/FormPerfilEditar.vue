@@ -18,22 +18,9 @@
       <p v-if="erros.nome_completo" class="text-red-400 text-xs mt-1 font-body">{{ erros.nome_completo }}</p>
     </div>
 
-    <div class="relative overflow-hidden">
-      <label for="pe-sexo" class="block font-body text-sm text-gray-300 mb-1.5">Sexo</label>
-      <select
-        id="pe-sexo"
-        v-model="form.sexo"
-        class="w-full px-4 pr-10 py-3 rounded-lg bg-surface2 border border-surface3 text-off-white
-               font-body text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30
-               transition-colors duration-200 appearance-none box-border"
-      >
-        <option value="" disabled>Selecione</option>
-        <option value="masculino">Masculino</option>
-        <option value="feminino">Feminino</option>
-        <option value="outro">Outro</option>
-        <option value="prefiro_nao_dizer">Prefiro não dizer</option>
-      </select>
-      <div class="pointer-events-none absolute right-4 top-1/2 mt-3 -translate-y-1/2 text-gray-400 text-xs">▼</div>
+    <div>
+      <label class="block font-body text-sm text-gray-300 mb-1.5">Sexo</label>
+      <SelectCustom v-model="form.sexo" :opcoes="OPCOES_SEXO" />
     </div>
 
     <div>
@@ -123,6 +110,14 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { useAuthStore } from '@/stores/authStore.js'
+import SelectCustom from '@/components/shared/SelectCustom.vue'
+
+const OPCOES_SEXO = [
+  { value: 'masculino', label: 'Masculino' },
+  { value: 'feminino', label: 'Feminino' },
+  { value: 'outro', label: 'Outro' },
+  { value: 'prefiro_nao_dizer', label: 'Prefiro não dizer' },
+]
 
 const props = defineProps({
   usuario: { type: Object, required: true },

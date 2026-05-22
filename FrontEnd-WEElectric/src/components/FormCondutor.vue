@@ -8,27 +8,15 @@
     <fieldset class="space-y-4">
       <legend class="font-heading font-bold text-base text-off-white mb-2">Uso atual</legend>
 
-      <div class="relative overflow-hidden">
-        <label for="fc-possui" class="block font-body text-sm text-gray-300 mb-1.5">Você possui um carro hoje?</label>
-        <select id="fc-possui" v-model="form.possui_carro" :class="inputCls">
-          <option value="" disabled>Selecione</option>
-          <option value="sim">Sim</option>
-          <option value="nao">Não, não tenho carro</option>
-        </select>
-        <div class="pointer-events-none absolute right-4 top-1/2 mt-3 -translate-y-1/2 text-gray-400 text-xs">▼</div>
+      <div>
+        <label class="block font-body text-sm text-gray-300 mb-1.5">Você possui um carro hoje?</label>
+        <SelectCustom v-model="form.possui_carro" :opcoes="OPCOES_POSSUI" :has-error="!!erros.possui_carro" />
         <p v-if="erros.possui_carro" class="text-red-400 text-xs mt-1 font-body">{{ erros.possui_carro }}</p>
       </div>
 
-      <div class="relative overflow-hidden">
-        <label for="fc-uso" class="block font-body text-sm text-gray-300 mb-1.5">Qual o uso principal do veículo?</label>
-        <select id="fc-uso" v-model="form.uso_principal" :class="inputCls">
-          <option value="" disabled>Selecione</option>
-          <option value="trabalho">Trabalho</option>
-          <option value="lazer">Lazer</option>
-          <option value="familia">Família</option>
-          <option value="misto">Misto</option>
-        </select>
-        <div class="pointer-events-none absolute right-4 top-1/2 mt-3 -translate-y-1/2 text-gray-400 text-xs">▼</div>
+      <div>
+        <label class="block font-body text-sm text-gray-300 mb-1.5">Qual o uso principal do veículo?</label>
+        <SelectCustom v-model="form.uso_principal" :opcoes="OPCOES_USO" :has-error="!!erros.uso_principal" />
         <p v-if="erros.uso_principal" class="text-red-400 text-xs mt-1 font-body">{{ erros.uso_principal }}</p>
       </div>
     </fieldset>
@@ -37,16 +25,9 @@
     <fieldset class="space-y-4">
       <legend class="font-heading font-bold text-base text-off-white mb-2">Deslocamento</legend>
 
-      <div class="relative overflow-hidden">
-        <label for="fc-deslocamento" class="block font-body text-sm text-gray-300 mb-1.5">Como é seu deslocamento diário?</label>
-        <select id="fc-deslocamento" v-model="form.perfil_deslocamento" :class="inputCls">
-          <option value="" disabled>Selecione</option>
-          <option value="cidade_curta">Cidade — curtas distâncias (~20km)</option>
-          <option value="cidade_longa">Cidade — longas distâncias (~70km)</option>
-          <option value="estrada_curta">Estrada — cidades próximas (~60km)</option>
-          <option value="estrada_longa">Estrada — longas distâncias (100km+)</option>
-        </select>
-        <div class="pointer-events-none absolute right-4 top-1/2 mt-3 -translate-y-1/2 text-gray-400 text-xs">▼</div>
+      <div>
+        <label class="block font-body text-sm text-gray-300 mb-1.5">Como é seu deslocamento diário?</label>
+        <SelectCustom v-model="form.perfil_deslocamento" :opcoes="OPCOES_DESLOCAMENTO" :has-error="!!erros.perfil_deslocamento" />
         <p v-if="erros.perfil_deslocamento" class="text-red-400 text-xs mt-1 font-body">{{ erros.perfil_deslocamento }}</p>
       </div>
 
@@ -63,16 +44,9 @@
         <p v-if="erros.km_mensal_medio" class="text-red-400 text-xs mt-1 font-body">{{ erros.km_mensal_medio }}</p>
       </div>
 
-      <div class="relative overflow-hidden">
-        <label for="fc-freq" class="block font-body text-sm text-gray-300 mb-1.5">Com que frequência você faz viagens de 300km+?</label>
-        <select id="fc-freq" v-model="form.frequencia_viagens_longas" :class="inputCls">
-          <option value="" disabled>Selecione</option>
-          <option value="nunca">Não faço</option>
-          <option value="ate_3_mes">1 a 3 por mês</option>
-          <option value="ate_10_mes">3 a 10 por mês</option>
-          <option value="mais_10_mes">Mais de 10 por mês</option>
-        </select>
-        <div class="pointer-events-none absolute right-4 top-1/2 mt-3 -translate-y-1/2 text-gray-400 text-xs">▼</div>
+      <div>
+        <label class="block font-body text-sm text-gray-300 mb-1.5">Com que frequência você faz viagens de 300km+?</label>
+        <SelectCustom v-model="form.frequencia_viagens_longas" :opcoes="OPCOES_VIAGENS" :has-error="!!erros.frequencia_viagens_longas" />
         <p v-if="erros.frequencia_viagens_longas" class="text-red-400 text-xs mt-1 font-body">{{ erros.frequencia_viagens_longas }}</p>
       </div>
     </fieldset>
@@ -95,16 +69,9 @@
         <p v-if="erros.passageiros_frequentes" class="text-red-400 text-xs mt-1 font-body">{{ erros.passageiros_frequentes }}</p>
       </div>
 
-      <div class="relative overflow-hidden">
-        <label for="fc-prio" class="block font-body text-sm text-gray-300 mb-1.5">Qual sua prioridade no veículo?</label>
-        <select id="fc-prio" v-model="form.prioridade" :class="inputCls">
-          <option value="" disabled>Selecione</option>
-          <option value="economia">Economia</option>
-          <option value="conforto">Conforto</option>
-          <option value="performance">Performance</option>
-          <option value="sustentabilidade">Sustentabilidade</option>
-        </select>
-        <div class="pointer-events-none absolute right-4 top-1/2 mt-3 -translate-y-1/2 text-gray-400 text-xs">▼</div>
+      <div>
+        <label class="block font-body text-sm text-gray-300 mb-1.5">Qual sua prioridade no veículo?</label>
+        <SelectCustom v-model="form.prioridade" :opcoes="OPCOES_PRIORIDADE" :has-error="!!erros.prioridade" />
         <p v-if="erros.prioridade" class="text-red-400 text-xs mt-1 font-body">{{ erros.prioridade }}</p>
       </div>
     </fieldset>
@@ -113,17 +80,9 @@
     <fieldset class="space-y-4">
       <legend class="font-heading font-bold text-base text-off-white mb-2">Investimento</legend>
 
-      <div class="relative overflow-hidden">
-        <label for="fc-inv" class="block font-body text-sm text-gray-300 mb-1.5">Orçamento disponível para o veículo</label>
-        <select id="fc-inv" v-model="form.faixa_investimento" :class="inputCls">
-          <option value="" disabled>Selecione</option>
-          <option value="nao_definido">Não definido</option>
-          <option value="ate_80k">Até R$ 80 mil</option>
-          <option value="80k_150k">R$ 80 mil – R$ 150 mil</option>
-          <option value="150k_250k">R$ 150 mil – R$ 250 mil</option>
-          <option value="250k_mais">Acima de R$ 250 mil</option>
-        </select>
-        <div class="pointer-events-none absolute right-4 top-1/2 mt-3 -translate-y-1/2 text-gray-400 text-xs">▼</div>
+      <div>
+        <label class="block font-body text-sm text-gray-300 mb-1.5">Orçamento disponível para o veículo</label>
+        <SelectCustom v-model="form.faixa_investimento" :opcoes="OPCOES_INVESTIMENTO" :has-error="!!erros.faixa_investimento" />
         <p v-if="erros.faixa_investimento" class="text-red-400 text-xs mt-1 font-body">{{ erros.faixa_investimento }}</p>
       </div>
     </fieldset>
@@ -151,6 +110,43 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { useCondutorStore } from '@/stores/condutorStore.js'
+import SelectCustom from '@/components/shared/SelectCustom.vue'
+
+const OPCOES_POSSUI = [
+  { value: 'sim', label: 'Sim' },
+  { value: 'nao', label: 'Não, não tenho carro' },
+]
+const OPCOES_USO = [
+  { value: 'trabalho', label: 'Trabalho' },
+  { value: 'lazer', label: 'Lazer' },
+  { value: 'familia', label: 'Família' },
+  { value: 'misto', label: 'Misto' },
+]
+const OPCOES_DESLOCAMENTO = [
+  { value: 'cidade_curta', label: 'Cidade — curtas distâncias (~20km)' },
+  { value: 'cidade_longa', label: 'Cidade — longas distâncias (~70km)' },
+  { value: 'estrada_curta', label: 'Estrada — cidades próximas (~60km)' },
+  { value: 'estrada_longa', label: 'Estrada — longas distâncias (100km+)' },
+]
+const OPCOES_VIAGENS = [
+  { value: 'nunca', label: 'Não faço' },
+  { value: 'ate_3_mes', label: '1 a 3 por mês' },
+  { value: 'ate_10_mes', label: '3 a 10 por mês' },
+  { value: 'mais_10_mes', label: 'Mais de 10 por mês' },
+]
+const OPCOES_PRIORIDADE = [
+  { value: 'economia', label: 'Economia' },
+  { value: 'conforto', label: 'Conforto' },
+  { value: 'performance', label: 'Performance' },
+  { value: 'sustentabilidade', label: 'Sustentabilidade' },
+]
+const OPCOES_INVESTIMENTO = [
+  { value: 'nao_definido', label: 'Não definido' },
+  { value: 'ate_80k', label: 'Até R$ 80 mil' },
+  { value: '80k_150k', label: 'R$ 80 mil – R$ 150 mil' },
+  { value: '150k_250k', label: 'R$ 150 mil – R$ 250 mil' },
+  { value: '250k_mais', label: 'Acima de R$ 250 mil' },
+]
 
 const props = defineProps({
   valoresIniciais: { type: Object, default: null },

@@ -57,29 +57,27 @@
       </ul>
     </div>
 
-    <label class="min-w-0 relative">
+    <div class="min-w-0">
       <span class="sr-only">Tipo de combustível</span>
-      <select
-        :value="filtros.combustivel"
-        @change="emitirFiltro('combustivel', $event.target.value)"
-        class="select-custom w-full min-h-[44px] pl-2 pr-8 md:pl-3 md:pr-9 rounded-lg bg-surface2 border border-surface3
-               text-off-white font-body text-xs md:text-sm
-               focus:outline-none focus:ring-2 focus:ring-primary"
-      >
-        <option value="">{{ isDesktop ? 'Tipo combustível' : 'Tipo comb.' }}</option>
-        <option value="eletrico">Elétrico</option>
-        <option value="combustao">Combustão</option>
-        <option value="hibrido">Híbrido</option>
-      </select>
-      <svg class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
-        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
-      </svg>
-    </label>
+      <SelectCustom
+        :model-value="filtros.combustivel"
+        :opcoes="OPCOES_COMBUSTIVEL"
+        :placeholder="isDesktop ? 'Tipo combustível' : 'Tipo comb.'"
+        @update:model-value="emitirFiltro('combustivel', $event)"
+      />
+    </div>
   </div>
 </template>
 
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import SelectCustom from '@/components/shared/SelectCustom.vue'
+
+const OPCOES_COMBUSTIVEL = [
+  { value: 'eletrico', label: 'Elétrico' },
+  { value: 'combustao', label: 'Combustão' },
+  { value: 'hibrido', label: 'Híbrido' },
+]
 
 defineProps({
   filtros: { type: Object, required: true },
@@ -119,11 +117,3 @@ function emitirFiltro(campo, valor) {
 }
 </script>
 
-<style scoped>
-.select-custom {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  cursor: pointer;
-}
-</style>

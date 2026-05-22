@@ -19,14 +19,18 @@
 
       <!-- Header -->
       <header class="relative max-w-3xl mx-auto mb-12 md:mb-16 text-center">
-        <p class="text-mono-label text-primary mb-5">Match</p>
+        <div class="flex items-center justify-center gap-2.5 mb-5">
+          <span class="block w-8 h-px bg-primary" />
+          <span class="text-mono-label text-primary">Match · Perfil & recomendação</span>
+          <span class="block w-8 h-px bg-primary" />
+        </div>
 
         <h1
           class="font-heading font-extrabold text-off-white leading-[0.95] tracking-[-0.035em] mb-5"
           style="font-size: clamp(2rem, 6vw, 4rem); overflow-wrap: break-word;"
         >
-          Encontre
-          <span class="italic font-medium text-off-white/60">o veículo</span>
+          Encontre o
+          <span class="text-primary"> veículo</span>
           que combina com você.
         </h1>
 
@@ -47,30 +51,21 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label for="m-uso" class="block text-mono-label text-gray-400 mb-2">Uso principal</label>
-                <div class="relative">
-                  <select id="m-uso" v-model="form.uso_principal" :class="selectCls(erros.uso_principal)">
-                    <option value="" disabled>Selecione</option>
-                    <option value="trabalho">Trabalho</option>
-                    <option value="lazer">Lazer</option>
-                    <option value="familia">Família</option>
-                    <option value="misto">Misto</option>
-                  </select>
-                  <span class="select-chevron" aria-hidden="true" />
-                </div>
+                <label class="block text-mono-label text-gray-400 mb-2">Uso principal</label>
+                <SelectCustom
+                  v-model="form.uso_principal"
+                  :opcoes="OPCOES_USO"
+                  :has-error="!!erros.uso_principal"
+                />
                 <p v-if="erros.uso_principal" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.uso_principal }}</p>
               </div>
 
               <div>
-                <label for="m-possui" class="block text-mono-label text-gray-400 mb-2">Possui carro hoje?</label>
-                <div class="relative">
-                  <select id="m-possui" v-model="form.possui_carro" :class="selectCls()">
-                    <option value="" disabled>Selecione</option>
-                    <option value="sim">Sim</option>
-                    <option value="nao">Não</option>
-                  </select>
-                  <span class="select-chevron" aria-hidden="true" />
-                </div>
+                <label class="block text-mono-label text-gray-400 mb-2">Possui carro hoje?</label>
+                <SelectCustom
+                  v-model="form.possui_carro"
+                  :opcoes="OPCOES_POSSUI"
+                />
               </div>
             </div>
           </fieldset>
@@ -83,17 +78,12 @@
 
             <div class="space-y-5">
               <div>
-                <label for="m-desloc" class="block text-mono-label text-gray-400 mb-2">Deslocamento diário</label>
-                <div class="relative">
-                  <select id="m-desloc" v-model="form.perfil_deslocamento" :class="selectCls(erros.perfil_deslocamento)">
-                    <option value="" disabled>Selecione</option>
-                    <option value="cidade_curta">Cidade — curtas distâncias (~20km)</option>
-                    <option value="cidade_longa">Cidade — longas distâncias (~70km)</option>
-                    <option value="estrada_curta">Estrada — cidades próximas (~60km)</option>
-                    <option value="estrada_longa">Estrada — longas distâncias (100km+)</option>
-                  </select>
-                  <span class="select-chevron" aria-hidden="true" />
-                </div>
+                <label class="block text-mono-label text-gray-400 mb-2">Deslocamento diário</label>
+                <SelectCustom
+                  v-model="form.perfil_deslocamento"
+                  :opcoes="OPCOES_DESLOCAMENTO"
+                  :has-error="!!erros.perfil_deslocamento"
+                />
                 <p v-if="erros.perfil_deslocamento" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.perfil_deslocamento }}</p>
               </div>
 
@@ -112,17 +102,12 @@
                 </div>
 
                 <div>
-                  <label for="m-freq" class="block text-mono-label text-gray-400 mb-2">Viagens longas (300km+)</label>
-                  <div class="relative">
-                    <select id="m-freq" v-model="form.frequencia_viagens_longas" :class="selectCls(erros.frequencia_viagens_longas)">
-                      <option value="" disabled>Selecione</option>
-                      <option value="nunca">Não faço</option>
-                      <option value="ate_3_mes">1 a 3 por mês</option>
-                      <option value="ate_10_mes">3 a 10 por mês</option>
-                      <option value="mais_10_mes">Mais de 10 por mês</option>
-                    </select>
-                    <span class="select-chevron" aria-hidden="true" />
-                  </div>
+                  <label class="block text-mono-label text-gray-400 mb-2">Viagens longas (300km+)</label>
+                  <SelectCustom
+                    v-model="form.frequencia_viagens_longas"
+                    :opcoes="OPCOES_VIAGENS"
+                    :has-error="!!erros.frequencia_viagens_longas"
+                  />
                   <p v-if="erros.frequencia_viagens_longas" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.frequencia_viagens_longas }}</p>
                 </div>
               </div>
@@ -152,34 +137,23 @@
                 </div>
 
                 <div>
-                  <label for="m-prio" class="block text-mono-label text-gray-400 mb-2">Prioridade</label>
-                  <div class="relative">
-                    <select id="m-prio" v-model="form.prioridade" :class="selectCls(erros.prioridade)">
-                      <option value="" disabled>Selecione</option>
-                      <option value="economia">Economia</option>
-                      <option value="conforto">Conforto</option>
-                      <option value="performance">Performance</option>
-                      <option value="sustentabilidade">Sustentabilidade</option>
-                    </select>
-                    <span class="select-chevron" aria-hidden="true" />
-                  </div>
+                  <label class="block text-mono-label text-gray-400 mb-2">Prioridade</label>
+                  <SelectCustom
+                    v-model="form.prioridade"
+                    :opcoes="OPCOES_PRIORIDADE"
+                    :has-error="!!erros.prioridade"
+                  />
                   <p v-if="erros.prioridade" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.prioridade }}</p>
                 </div>
               </div>
 
               <div>
-                <label for="m-inv" class="block text-mono-label text-gray-400 mb-2">Orçamento disponível</label>
-                <div class="relative">
-                  <select id="m-inv" v-model="form.faixa_investimento" :class="selectCls(erros.faixa_investimento)">
-                    <option value="" disabled>Selecione</option>
-                    <option value="nao_definido">Não definido</option>
-                    <option value="ate_80k">Até R$ 80 mil</option>
-                    <option value="80k_150k">R$ 80 mil – R$ 150 mil</option>
-                    <option value="150k_250k">R$ 150 mil – R$ 250 mil</option>
-                    <option value="250k_mais">Acima de R$ 250 mil</option>
-                  </select>
-                  <span class="select-chevron" aria-hidden="true" />
-                </div>
+                <label class="block text-mono-label text-gray-400 mb-2">Orçamento disponível</label>
+                <SelectCustom
+                  v-model="form.faixa_investimento"
+                  :opcoes="OPCOES_INVESTIMENTO"
+                  :has-error="!!erros.faixa_investimento"
+                />
                 <p v-if="erros.faixa_investimento" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.faixa_investimento }}</p>
               </div>
             </div>
@@ -293,6 +267,43 @@ import { useMatch } from '@/composables/useMatch.js'
 import { custoPor100Km } from '@/utils/custos.js'
 import { familiaModelo } from '@/utils/matchScoring.js'
 import MatchVeiculoCard from '@/components/match/MatchVeiculoCard.vue'
+import SelectCustom from '@/components/shared/SelectCustom.vue'
+
+const OPCOES_USO = [
+  { value: 'trabalho', label: 'Trabalho' },
+  { value: 'lazer', label: 'Lazer' },
+  { value: 'familia', label: 'Família' },
+  { value: 'misto', label: 'Misto' },
+]
+const OPCOES_POSSUI = [
+  { value: 'sim', label: 'Sim' },
+  { value: 'nao', label: 'Não' },
+]
+const OPCOES_DESLOCAMENTO = [
+  { value: 'cidade_curta', label: 'Cidade — curtas distâncias (~20km)' },
+  { value: 'cidade_longa', label: 'Cidade — longas distâncias (~70km)' },
+  { value: 'estrada_curta', label: 'Estrada — cidades próximas (~60km)' },
+  { value: 'estrada_longa', label: 'Estrada — longas distâncias (100km+)' },
+]
+const OPCOES_VIAGENS = [
+  { value: 'nunca', label: 'Não faço' },
+  { value: 'ate_3_mes', label: '1 a 3 por mês' },
+  { value: 'ate_10_mes', label: '3 a 10 por mês' },
+  { value: 'mais_10_mes', label: 'Mais de 10 por mês' },
+]
+const OPCOES_PRIORIDADE = [
+  { value: 'economia', label: 'Economia' },
+  { value: 'conforto', label: 'Conforto' },
+  { value: 'performance', label: 'Performance' },
+  { value: 'sustentabilidade', label: 'Sustentabilidade' },
+]
+const OPCOES_INVESTIMENTO = [
+  { value: 'nao_definido', label: 'Não definido' },
+  { value: 'ate_80k', label: 'Até R$ 80 mil' },
+  { value: '80k_150k', label: 'R$ 80 mil – R$ 150 mil' },
+  { value: '150k_250k', label: 'R$ 150 mil – R$ 250 mil' },
+  { value: '250k_mais', label: 'Acima de R$ 250 mil' },
+]
 
 const familiaKey = (veiculo) => familiaModelo(veiculo)
 
@@ -378,15 +389,6 @@ function exportarPDF() {
   window.print()
 }
 
-function selectCls(hasError) {
-  return [
-    'field-editorial w-full pl-4 pr-10 py-3 rounded-lg bg-surface2/60 border text-off-white',
-    'font-body text-sm focus:outline-none focus:border-primary/70 transition-colors duration-200',
-    'appearance-none box-border min-h-[44px] cursor-pointer',
-    hasError ? 'border-red-500/60' : 'border-surface3 hover:border-surface-line',
-  ].join(' ')
-}
-
 function inputCls(hasError) {
   return [
     'field-editorial w-full px-4 py-3 rounded-lg bg-surface2/60 border text-off-white',
@@ -411,24 +413,6 @@ function inputCls(hasError) {
 .fade-up-leave-to {
   opacity: 0;
   transform: translateY(-10px);
-}
-
-/* ── Chevron customizado para selects ── */
-.select-chevron {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  border-right: 1.5px solid rgba(247, 244, 236, 0.5);
-  border-bottom: 1.5px solid rgba(247, 244, 236, 0.5);
-  transform: translateY(-65%) rotate(45deg);
-  pointer-events: none;
-  transition: border-color 0.2s ease;
-}
-.field-editorial:focus + .select-chevron,
-.field-editorial:hover + .select-chevron {
-  border-color: rgba(163, 230, 53, 0.85);
 }
 
 /* ── Esconder spinner do number input ── */

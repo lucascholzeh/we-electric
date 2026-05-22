@@ -85,54 +85,25 @@
             v-if="temMultiplasVariantes"
             class="mt-5 w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5"
           >
-            <div v-if="variantesDisponiveis.length > 1" class="relative">
-              <label
-                :for="`variant-${cardId}`"
-                class="block font-mono text-[9px] uppercase tracking-[0.18em] text-gray-500 mb-1"
-              >
+            <div v-if="variantesDisponiveis.length > 1">
+              <label class="block font-mono text-[9px] uppercase tracking-[0.18em] text-gray-500 mb-1">
                 Versão
               </label>
-              <select
-                :id="`variant-${cardId}`"
+              <SelectCustom
                 v-model="variantSelecionada"
-                class="w-full appearance-none bg-surface2 border border-surface3
-                       rounded-lg px-3 py-2 pr-8 font-body text-sm text-off-white
-                       focus:outline-none focus:border-primary
-                       focus:ring-1 focus:ring-primary/30 transition-colors duration-200
-                       min-h-[40px] cursor-pointer"
-              >
-                <option
-                  v-for="v in variantesDisponiveis"
-                  :key="v"
-                  :value="v"
-                >
-                  {{ v }}
-                </option>
-              </select>
-              <span class="pointer-events-none absolute right-3 bottom-2.5 text-gray-400 text-xs">▼</span>
+                :opcoes="variantesDisponiveis.map(v => ({ value: v, label: v }))"
+              />
             </div>
 
-            <div v-if="anosDisponiveis.length > 1" class="relative">
-              <label
-                :for="`ano-${cardId}`"
-                class="block font-mono text-[9px] uppercase tracking-[0.18em] text-gray-500 mb-1"
-              >
+            <div v-if="anosDisponiveis.length > 1">
+              <label class="block font-mono text-[9px] uppercase tracking-[0.18em] text-gray-500 mb-1">
                 Ano
               </label>
-              <select
-                :id="`ano-${cardId}`"
-                v-model.number="anoSelecionado"
-                class="w-full appearance-none bg-surface2 border border-surface3
-                       rounded-lg px-3 py-2 pr-8 font-body text-sm text-off-white
-                       focus:outline-none focus:border-primary
-                       focus:ring-1 focus:ring-primary/30 transition-colors duration-200
-                       min-h-[40px] cursor-pointer"
-              >
-                <option v-for="a in anosDisponiveis" :key="a" :value="a">
-                  {{ a }}
-                </option>
-              </select>
-              <span class="pointer-events-none absolute right-3 bottom-2.5 text-gray-400 text-xs">▼</span>
+              <SelectCustom
+                :model-value="String(anoSelecionado)"
+                :opcoes="anosDisponiveis.map(a => ({ value: String(a), label: String(a) }))"
+                @update:model-value="anoSelecionado = Number($event)"
+              />
             </div>
           </div>
         </div>
@@ -212,6 +183,7 @@ import {
 import MatchScoreRing from './MatchScoreRing.vue'
 import MatchRadarChart from './MatchRadarChart.vue'
 import MatchEficienciaChart from './MatchEficienciaChart.vue'
+import SelectCustom from '@/components/shared/SelectCustom.vue'
 
 const props = defineProps({
   veiculo: { type: Object, required: true },
