@@ -1,39 +1,35 @@
 <template>
-  <div class="bg-surface rounded-2xl border border-surface3 p-4 md:p-6 flex flex-col gap-4">
-    <header class="flex items-center gap-3 pb-3 border-b border-surface3/60">
+  <div class="relative bg-surface rounded-2xl border border-surface3 p-5 md:p-7 flex flex-col gap-5 w-full md:self-start">
+    <!-- Acento lateral colorido (reflete categoria do veículo) -->
+    <span
+      aria-hidden="true"
+      class="absolute left-0 top-7 bottom-7 w-[3px] rounded-r transition-colors duration-300"
+      :class="acentoLateralClass"
+    />
+
+    <!-- Header editorial: nome do veículo (chip mono) · linha · selo do tipo -->
+    <header class="flex items-center gap-3 pb-4 border-b border-surface3/60">
       <span
-        v-if="numero"
-        class="font-heading font-extrabold text-2xl text-primary leading-none tracking-[-0.04em] shrink-0"
+        class="font-mono text-sm md:text-base tracking-[0.22em] uppercase shrink-0 transition-colors duration-300"
+        :class="chipNumeroClass"
       >
-        {{ numero }}
+        {{ chipLabel }}
       </span>
-      <span v-if="numero" class="block w-6 h-px bg-surface-line shrink-0" />
-
-      <div
-        class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-        :class="icone === 'fuel'
-          ? 'bg-orange-500/10 text-orange-400 border border-orange-500/20'
-          : 'bg-primary/10 text-primary border border-primary/20'"
-      >
-        <svg v-if="icone === 'fuel'" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-            d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-        </svg>
-        <svg v-else class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      </div>
-
-      <div class="min-w-0">
-        <p class="text-mono-label" :class="icone === 'fuel' ? 'text-orange-400/70' : 'text-primary/70'">
-          {{ icone === 'fuel' ? 'Veículo atual' : 'Novo veículo' }}
-        </p>
-        <h2 class="font-heading font-bold text-sm text-off-white leading-tight">
-          {{ titulo }}
-        </h2>
-      </div>
+      <span class="flex-1 h-px bg-surface3/60" aria-hidden="true" />
+      <Transition name="fade">
+        <span
+          v-if="categoria"
+          class="inline-flex items-center gap-1.5 font-mono-feature text-[10px] tracking-[0.18em] uppercase shrink-0"
+          :class="categoriaTextClass"
+          :title="categoriaLabel"
+        >
+          <span class="w-1.5 h-1.5 rounded-full" :class="categoriaDotClass" aria-hidden="true" />
+          {{ categoriaLabel }}
+        </span>
+      </Transition>
     </header>
 
+    <!-- Slot de conteúdo -->
     <div class="flex flex-col gap-4">
       <slot />
     </div>
@@ -41,9 +37,62 @@
 </template>
 
 <script setup>
-defineProps({
-  titulo: { type: String, required: true },
-  icone: { type: String, default: 'fuel', validator: (v) => ['fuel', 'bolt'].includes(v) },
+import { computed } from 'vue'
+
+const props = defineProps({
   numero: { type: String, default: '' },
+  // Nome editorial do card (opcional). Ex: "Veículo atual" / "Novo veículo".
+  // Se omitido, cai para "Veículo {{ numero }}".
+  titulo: { type: String, default: '' },
+  // Categoria detectada do veículo selecionado: 'eletrico' | 'hibrido' | 'combustao' | '' (vazio = nenhum)
+  categoria: { type: String, default: '' },
+  // Cor de identidade do card (visual): 'lime' | 'laranja' | 'amarelo'
+  cor: { type: String, default: 'lime', validator: (v) => ['lime', 'laranja', 'amarelo'].includes(v) },
+})
+
+const chipLabel = computed(() => props.titulo || `Veículo ${props.numero}`)
+
+const categoriaLabel = computed(() => {
+  const map = { eletrico: 'ELÉT', hibrido: 'HÍBR', combustao: 'COMB' }
+  return map[props.categoria] ?? ''
+})
+
+const categoriaTextClass = computed(() => {
+  if (props.categoria === 'eletrico') return 'text-primary/80'
+  if (props.categoria === 'hibrido') return 'text-yellow-300/80'
+  if (props.categoria === 'combustao') return 'text-orange-400/80'
+  return 'text-gray-500'
+})
+
+const categoriaDotClass = computed(() => {
+  if (props.categoria === 'eletrico') return 'bg-primary/90'
+  if (props.categoria === 'hibrido') return 'bg-yellow-300/90'
+  if (props.categoria === 'combustao') return 'bg-orange-400/90'
+  return 'bg-gray-500'
+})
+
+// Cor de identidade do card (independente da categoria detectada).
+// Diferencia visualmente Veículo 01 do Veículo 02.
+const acentoLateralClass = computed(() => {
+  if (props.cor === 'laranja') return 'bg-orange-500/70'
+  if (props.cor === 'amarelo') return 'bg-yellow-300/70'
+  return 'bg-primary/70'
+})
+
+const chipNumeroClass = computed(() => {
+  if (props.cor === 'laranja') return 'text-orange-400/90'
+  if (props.cor === 'amarelo') return 'text-yellow-300/90'
+  return 'text-primary/80'
 })
 </script>
+
+<style scoped>
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+</style>

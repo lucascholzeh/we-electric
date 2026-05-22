@@ -29,253 +29,339 @@
           style="font-size: clamp(1.85rem, 6.5vw, 4.5rem); overflow-wrap: break-word;"
         >
           Quanto você
-          <span class="italic font-medium text-off-white/55">economiza</span>
+          <span class="text-primary">economiza</span>
           ao trocar?
         </h1>
         <p class="font-body text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-          Combustão atual <span class="text-off-white">×</span> EV/Híbrido escolhido. Veja em segundos
-          quanto deixa de gastar com combustível por mês.
+          Compare o veículo atual do cliente com o EV/Híbrido que você está oferecendo
+          e veja em segundos quanto deixa de gastar por mês.
         </p>
       </header>
 
       <div class="relative max-w-4xl mx-auto">
         <!-- Mode Toggle — desktop only (above cards) -->
-        <div class="hidden md:block mb-6">
-          <p class="text-center font-body text-xs text-gray-500 mb-2">Tipo do novo veículo</p>
+        <div class="hidden md:block mb-8">
+          <p class="text-center text-mono-label text-gray-500 mb-2.5">Tipo do novo veículo</p>
           <SeletorModo
             :model-value="modoVeiculo"
             @update:model-value="aoMudarModo"
           />
         </div>
 
-        <!-- Vehicle Blocks -->
-        <div class="flex flex-col md:grid md:grid-cols-2 gap-4 md:gap-6 mb-6">
+        <!-- Vehicle Blocks (grid sem conector "VS", cards com altura independente) -->
+        <div class="relative">
+          <div class="flex flex-col md:grid md:grid-cols-2 md:items-start gap-4 md:gap-6 mb-8">
 
-          <!-- ========== COMBUSTION CARD ========== -->
-          <BlocoVeiculo titulo="Seu carro atual" icone="fuel" numero="01" class="md:order-none">
-            <!-- Seletor marca → modelo -->
-            <SeletorVeiculoCombustao
-              :model-value="combustaoModelo"
-              :erro="erros.combustaoModelo"
-              @update:model-value="selecionarCombustao"
-              @limpar="limparCombustao"
-            />
+            <!-- ========== VEHICLE A (Atual) ========== -->
+            <BlocoVeiculo
+              numero="01"
+              cor="laranja"
+              titulo="Veículo atual"
+              :categoria="atualCategoria"
+            >
+              <!-- Seletor marca → modelo (qualquer tipo) -->
+              <SeletorVeiculoAtual
+                :model-value="atualModelo"
+                :veiculos="veiculosTodos"
+                :erro="erros.combustaoModelo"
+                @update:model-value="selecionarAtual"
+              />
 
-            <!-- Specs (read-only, preenchidas após seleção) -->
-            <Transition name="fade">
-              <div v-if="combustaoModelo" class="bg-surface2/50 rounded-lg p-3 flex flex-col gap-2">
-                <div v-if="combustaoModelo.consumo_cidade" class="flex justify-between items-center">
-                  <span class="font-body text-xs text-gray-500">Consumo cidade</span>
-                  <span class="font-body text-sm text-primary font-medium">{{ combustaoModelo.consumo_cidade }} km/L</span>
-                </div>
-                <div v-if="combustaoModelo.consumo_estrada" class="flex justify-between items-center">
-                  <span class="font-body text-xs text-gray-500">Consumo estrada</span>
-                  <span class="font-body text-sm text-primary font-medium">{{ combustaoModelo.consumo_estrada }} km/L</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="font-body text-xs text-gray-500">Consumo médio</span>
-                  <span class="font-body text-sm text-orange-400 font-medium">{{ combustaoModelo.consumo }} km/L</span>
-                </div>
-              </div>
-            </Transition>
-
-            <!-- Editable: fuel price -->
-            <CampoEntrada
-              id="comb-preco"
-              label="Preço do combustível"
-              v-model="combustaoPrecoCombustivel"
-              inputmode="decimal"
-              placeholder="Ex: 6,50"
-              prefix="R$"
-              suffix="/litro"
-              hint="Preço médio na sua região"
-              :erro="erros.combustaoPreco"
-            />
-          </BlocoVeiculo>
-
-          <!-- Mode Toggle — mobile only (between cards) -->
-          <div class="md:hidden">
-            <p class="text-center font-body text-xs text-gray-500 mb-2">Tipo do novo veículo</p>
-            <SeletorModo
-              :model-value="modoVeiculo"
-              @update:model-value="aoMudarModo"
-            />
-          </div>
-
-          <!-- ========== NEW VEHICLE CARD ========== -->
-          <BlocoVeiculo titulo="Novo veículo" icone="bolt" numero="02">
-            <!-- Model select -->
-            <div>
-              <label for="novo-modelo" class="block font-body text-sm text-gray-300 mb-1.5">
-                Selecione o veículo
-              </label>
-              <div class="relative">
-                <select
-                  id="novo-modelo"
-                  v-model="novoModeloId"
-                  class="w-full px-4 py-3 pr-10 rounded-lg bg-surface2 border text-off-white
-                         font-body text-sm focus:outline-none focus:border-primary
-                         focus:ring-1 focus:ring-primary/30 transition-colors duration-200
-                         appearance-none box-border min-h-[44px] cursor-pointer"
-                  :class="erros.novoModelo ? 'border-red-500/60' : 'border-surface3'"
+              <!-- Specs do veículo selecionado (mostra conforme tipo) -->
+              <Transition name="fade">
+                <div
+                  v-if="atualModelo"
+                  class="bg-surface2/40 rounded-xl border border-surface3/70 p-3.5 flex flex-col gap-2"
                 >
-                  <option value="" disabled>Escolha um modelo</option>
-                  <option
-                    v-for="v in modelosNovo"
-                    :key="v.id"
-                    :value="v.id"
-                  >
-                    {{ v.marca }} — {{ v.nome }}
-                  </option>
-                </select>
-                <div class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                  </svg>
+                  <p class="text-mono-label mb-0.5"
+                     :class="atualCategoria === 'eletrico' ? 'text-primary/80' : (atualCategoria === 'hibrido' ? 'text-yellow-300/80' : 'text-orange-400/80')">
+                    Dados do veículo · {{ labelCategoria }}
+                  </p>
+                  <!-- Consumo combustão (km/L) — se for combustão ou híbrido -->
+                  <div v-if="atualModelo.consumoL" class="flex justify-between items-center">
+                    <span class="font-body text-xs text-gray-400">Consumo combustão</span>
+                    <span class="font-mono-feature text-sm font-bold tabular-nums text-orange-400">
+                      {{ Number(atualModelo.consumoL).toFixed(1) }} km/L
+                    </span>
+                  </div>
+                  <!-- Consumo elétrico (km/kWh) — se for elétrico ou híbrido -->
+                  <div v-if="atualModelo.consumoKwh" class="flex justify-between items-center">
+                    <span class="font-body text-xs text-gray-400">Consumo elétrico</span>
+                    <span class="font-mono-feature text-sm font-bold tabular-nums text-primary">
+                      {{ Number(atualModelo.consumoKwh).toFixed(1) }} km/kWh
+                    </span>
+                  </div>
+                  <!-- Sem dados (defensivo) -->
+                  <div v-if="!atualModelo.consumoL && !atualModelo.consumoKwh"
+                       class="flex justify-between items-center">
+                    <span class="font-body text-xs text-gray-400">Consumo</span>
+                    <span class="font-mono-feature text-sm text-gray-500">—</span>
+                  </div>
                 </div>
-              </div>
-              <p v-if="erros.novoModelo" class="text-red-400 text-xs mt-1 font-body">{{ erros.novoModelo }}</p>
+              </Transition>
+
+              <!-- Campos de preço — condicionais por tipo do veículo atual -->
+              <!-- Combustão pura ou híbrido → preço do combustível -->
+              <CampoEntrada
+                v-if="atualCategoria === 'combustao' || atualCategoria === 'hibrido'"
+                id="atual-preco-comb"
+                label="Preço do combustível"
+                v-model="combustaoPrecoCombustivel"
+                inputmode="decimal"
+                placeholder="Ex: 6,50"
+                prefix="R$"
+                suffix="/litro"
+                hint="Preço médio na sua região"
+                :erro="erros.combustaoPreco"
+              />
+
+              <!-- Elétrico ou híbrido → preço da energia -->
+              <template v-if="atualCategoria === 'eletrico' || atualCategoria === 'hibrido'">
+                <div>
+                  <label class="block text-mono-label text-gray-400 mb-2">Tipo de recarga</label>
+                  <div class="flex rounded-lg bg-surface2 border border-surface3 p-1">
+                    <button
+                      type="button"
+                      class="flex-1 min-h-[40px] px-3 py-1.5 rounded-md font-body text-sm font-medium
+                             transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/60"
+                      :class="atualTipoEnergia === 'residencial'
+                        ? 'bg-primary text-dark shadow-sm'
+                        : 'text-gray-400 hover:text-off-white'"
+                      @click="atualTipoEnergia = 'residencial'"
+                    >
+                      Residencial
+                    </button>
+                    <button
+                      type="button"
+                      class="flex-1 min-h-[40px] px-3 py-1.5 rounded-md font-body text-sm font-medium
+                             transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/60"
+                      :class="atualTipoEnergia === 'posto'
+                        ? 'bg-primary text-dark shadow-sm'
+                        : 'text-gray-400 hover:text-off-white'"
+                      @click="atualTipoEnergia = 'posto'"
+                    >
+                      Posto de recarga
+                    </button>
+                  </div>
+                </div>
+
+                <CampoEntrada
+                  id="atual-preco-energia"
+                  label="Preço da energia"
+                  v-model="atualPrecoEnergia"
+                  inputmode="decimal"
+                  placeholder="Ex: 0,85"
+                  prefix="R$"
+                  suffix="/kWh"
+                  hint="Ajuste conforme sua tarifa"
+                  :erro="erros.atualPrecoEnergia"
+                />
+              </template>
+            </BlocoVeiculo>
+
+            <!-- Mode Toggle — mobile only (between cards) -->
+            <div class="md:hidden">
+              <p class="text-center text-mono-label text-gray-500 mb-2">Tipo do novo veículo</p>
+              <SeletorModo
+                :model-value="modoVeiculo"
+                @update:model-value="aoMudarModo"
+              />
             </div>
 
-            <!-- Specs (read-only) -->
-            <Transition name="fade">
-              <div v-if="novoModelo" class="bg-surface2/50 rounded-lg p-3 flex flex-col gap-2">
-                <div class="flex justify-between items-center">
-                  <span class="font-body text-xs text-gray-500">Modelo</span>
-                  <span class="font-body text-sm text-off-white font-medium">{{ novoModelo.nome }}</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="font-body text-xs text-gray-500">Consumo elétrico</span>
-                  <span class="font-body text-sm text-primary font-medium">{{ novoModelo.consumoKwh }} km/kWh</span>
-                </div>
-                <div v-if="modoVeiculo === 'hibrido'" class="flex justify-between items-center">
-                  <span class="font-body text-xs text-gray-500">Consumo combustão</span>
-                  <span class="font-body text-sm text-orange-400 font-medium">{{ novoModelo.consumoL }} km/L</span>
-                </div>
-              </div>
-            </Transition>
+            <!-- ========== VEHICLE B (Novo) ========== -->
+            <BlocoVeiculo
+              numero="02"
+              :cor="modoVeiculo === 'hibrido' ? 'amarelo' : 'lime'"
+              titulo="Novo veículo"
+              :categoria="modoVeiculo === 'hibrido' ? 'hibrido' : 'eletrico'"
+            >
+              <!-- Seletor marca → modelo -->
+              <SelectModeloNovo
+                :marca="novoMarca"
+                :modelo-id="novoModeloId"
+                :marcas="marcasNovo"
+                :modelos="modelosNovoPorMarca"
+                :erro="erros.novoModelo"
+                @update:marca="(v) => novoMarca = v"
+                @update:modelo-id="(v) => novoModeloId = v"
+              />
 
-            <!-- Energy type toggle -->
-            <div>
-              <label class="block font-body text-sm text-gray-300 mb-1.5">Tipo de recarga</label>
-              <div class="flex rounded-lg bg-surface2 border border-surface3 p-1">
-                <button
-                  type="button"
-                  class="flex-1 min-h-[40px] px-3 py-1.5 rounded-md font-body text-sm font-medium
-                         transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary"
-                  :class="tipoEnergia === 'residencial'
-                    ? 'bg-primary text-dark'
-                    : 'text-gray-400 hover:text-off-white'"
-                  @click="tipoEnergia = 'residencial'"
+              <!-- Specs do veículo selecionado -->
+              <Transition name="fade">
+                <div
+                  v-if="novoModelo"
+                  class="bg-surface2/40 rounded-xl border border-surface3/70 p-3.5 flex flex-col gap-2"
                 >
-                  Residencial
-                </button>
-                <button
-                  type="button"
-                  class="flex-1 min-h-[40px] px-3 py-1.5 rounded-md font-body text-sm font-medium
-                         transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary"
-                  :class="tipoEnergia === 'posto'
-                    ? 'bg-primary text-dark'
-                    : 'text-gray-400 hover:text-off-white'"
-                  @click="tipoEnergia = 'posto'"
-                >
-                  Posto de recarga
-                </button>
-              </div>
-              <p class="text-gray-500 text-xs mt-1 font-body">
-                {{ tipoEnergia === 'residencial' ? 'Carregamento em casa, na tomada' : 'Eletropostos e estações de recarga' }}
-              </p>
-            </div>
+                  <p class="text-mono-label text-primary/80 mb-0.5">Dados do veículo</p>
+                  <div class="flex justify-between items-center">
+                    <span class="font-body text-xs text-gray-400">Modelo</span>
+                    <span class="font-body text-sm text-off-white font-medium truncate ml-2">
+                      {{ novoModelo.nome }}
+                    </span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="font-body text-xs text-gray-400">Consumo elétrico</span>
+                    <span class="font-mono-feature text-sm text-primary font-bold tabular-nums">
+                      {{ novoModelo.consumoKwh }} km/kWh
+                    </span>
+                  </div>
+                  <div v-if="modoVeiculo === 'hibrido'" class="flex justify-between items-center pt-1.5 mt-0.5 border-t border-surface3/60">
+                    <span class="font-body text-xs text-gray-400">Consumo combustão</span>
+                    <span class="font-mono-feature text-sm text-orange-400 font-bold tabular-nums">
+                      {{ novoModelo.consumoL }} km/L
+                    </span>
+                  </div>
+                </div>
+              </Transition>
 
-            <!-- Editable: energy price -->
-            <CampoEntrada
-              id="elet-preco"
-              label="Preço da energia"
-              v-model="novoPrecoEnergia"
-              inputmode="decimal"
-              placeholder="Ex: 0,85"
-              prefix="R$"
-              suffix="/kWh"
-              hint="Ajuste conforme sua tarifa"
-              :erro="erros.novoPrecoEnergia"
-            />
+              <!-- Tipo de recarga + Preço da energia (só após selecionar modelo) -->
+              <template v-if="novoModelo">
+                <div>
+                  <label class="block text-mono-label text-gray-400 mb-2">Tipo de recarga</label>
+                  <div class="flex rounded-lg bg-surface2 border border-surface3 p-1">
+                    <button
+                      type="button"
+                      class="flex-1 min-h-[40px] px-3 py-1.5 rounded-md font-body text-sm font-medium
+                             transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/60"
+                      :class="tipoEnergia === 'residencial'
+                        ? 'bg-primary text-dark shadow-sm'
+                        : 'text-gray-400 hover:text-off-white'"
+                      @click="tipoEnergia = 'residencial'"
+                    >
+                      Residencial
+                    </button>
+                    <button
+                      type="button"
+                      class="flex-1 min-h-[40px] px-3 py-1.5 rounded-md font-body text-sm font-medium
+                             transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/60"
+                      :class="tipoEnergia === 'posto'
+                        ? 'bg-primary text-dark shadow-sm'
+                        : 'text-gray-400 hover:text-off-white'"
+                      @click="tipoEnergia = 'posto'"
+                    >
+                      Posto de recarga
+                    </button>
+                  </div>
+                  <p class="text-gray-500 text-xs mt-1.5 font-body leading-relaxed">
+                    {{ tipoEnergia === 'residencial' ? 'Carregamento em casa, na tomada' : 'Eletropostos e estações de recarga' }}
+                  </p>
+                </div>
 
-            <!-- Hybrid-only fields -->
-            <template v-if="modoVeiculo === 'hibrido'">
-              <div class="border-t border-surface3 pt-4 mt-1">
-                <p class="font-body text-xs text-gray-500 mb-3 uppercase tracking-wider">
-                  Motor a combustão (híbrido)
-                </p>
-                <div class="flex flex-col gap-4">
-                  <CampoEntrada
-                    id="hib-preco"
-                    label="Preço do combustível"
-                    v-model="novoPrecoCombustivelHib"
-                    inputmode="decimal"
-                    placeholder="Ex: 6,50"
-                    prefix="R$"
-                    suffix="/litro"
-                    hint="Preço médio na sua região"
-                    :erro="erros.novoPrecoCombHib"
-                  />
+                <!-- Preço da energia -->
+                <CampoEntrada
+                  id="elet-preco"
+                  label="Preço da energia"
+                  v-model="novoPrecoEnergia"
+                  inputmode="decimal"
+                  placeholder="Ex: 0,85"
+                  prefix="R$"
+                  suffix="/kWh"
+                  hint="Ajuste conforme sua tarifa"
+                  :erro="erros.novoPrecoEnergia"
+                />
+              </template>
 
-                  <!-- Electric usage slider -->
-                  <div>
-                    <label for="hib-pct" class="block font-body text-sm text-gray-300 mb-1.5">
-                      Uso no modo elétrico: <span class="text-primary font-bold">{{ percentualEletrico }}%</span>
-                    </label>
-                    <input
-                      id="hib-pct"
-                      type="range"
-                      min="0"
-                      max="100"
-                      step="5"
-                      v-model.number="percentualEletrico"
-                      class="w-full h-2 rounded-full appearance-none cursor-pointer
-                             bg-surface3 accent-primary"
+              <!-- Campos específicos do híbrido (só com modelo selecionado) -->
+              <template v-if="novoModelo && modoVeiculo === 'hibrido'">
+                <div class="border-t border-surface3 pt-4 mt-1">
+                  <p class="text-mono-label text-gray-500 mb-3">
+                    Motor a combustão (híbrido)
+                  </p>
+                  <div class="flex flex-col gap-4">
+                    <CampoEntrada
+                      id="hib-preco"
+                      label="Preço do combustível"
+                      v-model="novoPrecoCombustivelHib"
+                      inputmode="decimal"
+                      placeholder="Ex: 6,50"
+                      prefix="R$"
+                      suffix="/litro"
+                      hint="Preço médio na sua região"
+                      :erro="erros.novoPrecoCombHib"
                     />
-                    <div class="flex justify-between font-body text-xs text-gray-500 mt-1">
-                      <span>100% combustão</span>
-                      <span>100% elétrico</span>
+
+                    <div>
+                      <label for="hib-pct" class="flex items-center justify-between font-body text-sm text-gray-300 mb-2">
+                        <span>Uso no modo elétrico</span>
+                        <span class="font-mono-feature font-bold text-primary text-base tabular-nums">{{ percentualEletrico }}%</span>
+                      </label>
+                      <input
+                        id="hib-pct"
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="5"
+                        v-model.number="percentualEletrico"
+                        class="w-full h-2 rounded-full appearance-none cursor-pointer
+                               bg-surface3 accent-primary"
+                      />
+                      <div class="flex justify-between font-mono-feature text-[10px] text-gray-500 mt-1.5 tracking-wider">
+                        <span>100% COMBUSTÃO</span>
+                        <span>100% ELÉTRICO</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </template>
-          </BlocoVeiculo>
+              </template>
+            </BlocoVeiculo>
+          </div>
         </div>
 
-        <!-- Monthly KM -->
-        <div class="max-w-sm mx-auto mb-8">
-          <div class="mb-4 flex items-center justify-center gap-3">
-            <span class="font-heading font-extrabold text-2xl text-primary leading-none tracking-[-0.04em]">03</span>
-            <span class="block w-8 h-px bg-surface-line" />
-            <span class="font-heading font-semibold text-sm md:text-base text-off-white tracking-[-0.01em]">Quilometragem mensal</span>
+        <!-- Etapa 03 — bloco editorial compacto e centralizado -->
+        <div class="relative mb-10 md:mb-12 max-w-md mx-auto text-center">
+          <!-- chip editorial entre dois traços -->
+          <div class="flex items-center justify-center gap-2.5 mb-4">
+            <span class="block w-8 h-px bg-primary/60" aria-hidden="true" />
+            <span class="font-mono text-base text-primary/80 tracking-[0.22em] uppercase">
+              Etapa 03
+            </span>
+            <span class="block w-8 h-px bg-primary/60" aria-hidden="true" />
           </div>
-          <CampoEntrada
-            id="km-mensal"
-            label="Quilometragem mensal"
-            v-model="kmMensal"
-            inputmode="numeric"
-            placeholder="Ex: 1500"
-            suffix="km/mês"
-            hint="Quantos km você roda por mês em média"
-            :erro="erros.kmMensal"
-          />
+
+          <h2 class="font-heading font-extrabold text-xl md:text-2xl text-off-white tracking-[-0.02em] leading-tight">
+            Quilometragem mensal
+          </h2>
+          <p class="font-body text-xs md:text-sm text-gray-500 mt-1 mb-4 leading-relaxed">
+            Quantos km, em média, são rodados por mês.
+          </p>
+
+          <div class="max-w-xs mx-auto text-left">
+            <CampoEntrada
+              id="km-mensal"
+              label=""
+              v-model="kmMensal"
+              inputmode="numeric"
+              placeholder="Ex: 1500"
+              suffix="km/mês"
+              :erro="erros.kmMensal"
+            />
+          </div>
         </div>
 
         <!-- Calculate Button -->
-        <div class="flex justify-center mb-8">
+        <div class="flex justify-center mb-10">
           <button
             type="button"
-            class="w-full max-w-sm min-h-[52px] px-8 rounded-xl
+            class="group relative w-full max-w-sm min-h-[56px] px-8 rounded-xl
                    bg-primary text-dark font-heading font-bold text-base md:text-lg
                    hover:bg-primary-dark transition-all duration-200
                    focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-dark
-                   active:scale-[0.98]"
+                   active:scale-[0.98] overflow-hidden
+                   shadow-[0_0_30px_rgba(163,230,53,0.18)]"
             @click="calcular"
           >
-            Calcular economia
+            <span class="relative z-10 flex items-center justify-center gap-2">
+              Calcular economia
+              <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </span>
+            <span
+              aria-hidden="true"
+              class="absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent
+                     -skew-x-12 group-hover:translate-x-[300%] transition-transform duration-1000"
+            />
           </button>
         </div>
 
@@ -308,26 +394,34 @@
 </template>
 
 <script setup>
-import { nextTick, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import SeletorModo from '@/components/calculadora/SeletorModo.vue'
 import BlocoVeiculo from '@/components/calculadora/BlocoVeiculo.vue'
 import CampoEntrada from '@/components/calculadora/CampoEntrada.vue'
 import PainelResultados from '@/components/calculadora/PainelResultados.vue'
-import SeletorVeiculoCombustao from '@/components/calculadora/SeletorVeiculoCombustao.vue'
+import SeletorVeiculoAtual from '@/components/calculadora/SeletorVeiculoAtual.vue'
+import SelectModeloNovo from '@/components/calculadora/SelectModeloNovo.vue'
 import { useCalculadora } from '@/composables/useCalculadora.js'
 
 const resultadosRef = ref(null)
 
 const {
   modoVeiculo,
-  combustaoModelo,
-  selecionarCombustao,
-  limparCombustao,
+  // Atual (any type)
+  atualModelo,
+  atualCategoria,
+  selecionarAtual,
+  atualPrecoEnergia,
+  atualTipoEnergia,
   combustaoPrecoCombustivel,
+  veiculosTodos,
+  // New
+  novoMarca,
   novoModeloId,
   novoModelo,
-  modelosNovo,
+  marcasNovo,
+  modelosNovoPorMarca,
   tipoEnergia,
   novoPrecoEnergia,
   novoPrecoCombustivelHib,
@@ -338,6 +432,11 @@ const {
   calcular: calcularBase,
   limparResultados,
 } = useCalculadora()
+
+const labelCategoria = computed(() => {
+  const map = { eletrico: 'Elétrico', hibrido: 'Híbrido', combustao: 'Combustão' }
+  return map[atualCategoria.value] ?? '—'
+})
 
 async function calcular() {
   calcularBase()
@@ -388,21 +487,26 @@ function aoMudarModo(novoModo) {
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: #A3E635;
   cursor: pointer;
-  border: 2px solid #0a0a0a;
+  border: 3px solid #0a0a0a;
+  box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
+}
+input[type="range"]:hover::-webkit-slider-thumb,
+input[type="range"]:focus::-webkit-slider-thumb {
+  transform: scale(1.1);
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: #A3E635;
   cursor: pointer;
-  border: 2px solid #0a0a0a;
+  border: 3px solid #0a0a0a;
 }
-
 </style>

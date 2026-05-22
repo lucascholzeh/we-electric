@@ -41,6 +41,15 @@ export async function buscarModelosCombustao(marca, modelo) {
 }
 
 /**
+ * Lista modelos de uma marca apenas do banco (sem chamar AutoData).
+ * Usado para pré-popular o dropdown ao escolher a marca.
+ */
+export async function listarModelosCombustaoBanco(marca, limit = 50) {
+  const { data } = await api.get('/v1/combustion/modelos-banco', { params: { marca, limit } })
+  return data?.data ?? []
+}
+
+/**
  * Seleciona um veículo pelo autodata_id.
  * Salva no banco se ainda não existir. Retorna registro completo com consumo.
  */
