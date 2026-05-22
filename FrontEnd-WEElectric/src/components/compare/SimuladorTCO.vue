@@ -68,110 +68,185 @@
             </div>
           </template>
 
-          <!-- Número principal com animação -->
-          <div v-if="economiaTotal5Anos != null" class="flex items-end gap-3 flex-wrap mb-3">
-            <span
-              class="font-heading font-black text-4xl md:text-5xl leading-none font-mono-feature"
+          <!-- ┌──────────────────────────────────────────────────────────┐ -->
+          <!-- │  BLOCO 1 — QUEM ECONOMIZA (sujeito + valor ancorado)     │ -->
+          <!-- └──────────────────────────────────────────────────────────┘ -->
+          <div v-if="economiaTotal5Anos != null && datasetSelecionado">
+            <!-- Label estrutural: diz exatamente o que esse bloco significa -->
+            <p class="text-mono-label text-primary/70 mb-2">
+              {{ economiaTotal5Anos >= 0 ? 'Economia em 5 anos' : 'Gasto extra em 5 anos' }}
+            </p>
+
+            <!-- Identidade do modelo: nome em destaque + bolinha como ancoragem -->
+            <div class="flex items-center gap-2 mb-1 min-w-0">
+              <span
+                class="w-2.5 h-2.5 rounded-full shrink-0"
+                :style="{ background: MODELO_CORES[datasetSelecionado.indice % MODELO_CORES.length] }"
+                aria-hidden="true"
+              />
+              <span
+                class="font-heading font-bold text-sm md:text-base text-off-white/90 truncate"
+                :title="`${datasetSelecionado.modelo.marca} ${datasetSelecionado.modelo.modelo}`"
+              >
+                {{ datasetSelecionado.modelo.marca }} {{ datasetSelecionado.modelo.modelo }}
+              </span>
+            </div>
+
+            <!-- Número grande: ancorado visualmente sob o nome -->
+            <p
+              class="font-heading font-black text-4xl md:text-5xl leading-none font-mono-feature mb-3"
               :class="economiaTotal5Anos >= 0 ? 'text-primary' : 'text-red-400'"
             >
               {{ formatarMoedaInteira(Math.abs(economiaExibida)) }}
-            </span>
-            <span class="font-body text-sm md:text-base text-gray-400 mb-1">
-              {{ economiaTotal5Anos >= 0 ? 'economiza em 5 anos' : 'gasta a mais em 5 anos' }}
-            </span>
-          </div>
+            </p>
 
-          <!-- Stats secundários -->
-          <div v-if="economiaMensal != null" class="flex items-center gap-3 flex-wrap mb-4">
-            <div class="flex items-baseline gap-1">
-              <span class="font-heading font-bold text-base md:text-lg text-off-white/80 tabular-nums">
-                {{ formatarMoedaInteira(Math.abs(economiaMensal)) }}
-              </span>
-              <span class="font-body text-sm text-gray-400">/mês</span>
-            </div>
-            <span class="text-surface3 text-sm select-none">·</span>
-            <div v-if="economiaAnual != null" class="flex items-baseline gap-1">
-              <span class="font-heading font-bold text-base md:text-lg text-off-white/80 tabular-nums">
-                {{ formatarMoedaInteira(Math.abs(economiaAnual)) }}
-              </span>
-              <span class="font-body text-sm text-gray-400">/ano</span>
-            </div>
-          </div>
-
-          <!-- Com 2 modelos: comparação direta clara -->
-          <div
-            v-if="opcoesBase.length === 2 && comparacoes.length === 1"
-            class="pt-3 border-t border-surface3/50"
-          >
-            <div class="grid grid-cols-2 gap-3">
-              <div
-                v-for="(ds, i) in opcoesBase"
-                :key="ds.indice"
-                class="bg-surface/60 rounded-lg border border-surface3 p-3 flex flex-col gap-1"
-              >
-                <span
-                  class="w-2 h-2 rounded-full mb-0.5"
-                  :style="{ background: MODELO_CORES[ds.indice % MODELO_CORES.length] }"
-                />
-                <p
-                  class="font-body text-xs text-gray-400 truncate"
-                  :title="`${ds.modelo.marca} ${ds.modelo.modelo}`"
-                >
-                  {{ ds.modelo.marca }} {{ ds.modelo.modelo }}
-                </p>
-                <p
-                  class="font-heading font-bold text-base md:text-lg tabular-nums"
-                  :style="{ color: MODELO_CORES[ds.indice % MODELO_CORES.length] }"
-                >
-                  {{ formatarMoedaInteira(datasetsNoGrafico.find(d => d.indice === ds.indice)?.serie[60] ?? 0) }}
-                </p>
-                <p class="font-body text-[10px] text-gray-500">custo em 5 anos</p>
+            <!-- Decomposição mensal/anual: tabular, monospace -->
+            <div
+              v-if="economiaMensal != null"
+              class="flex items-baseline gap-3 flex-wrap font-mono-feature"
+            >
+              <div class="flex items-baseline gap-1">
+                <span class="font-heading font-bold text-sm md:text-base text-off-white/75 tabular-nums">
+                  {{ formatarMoedaInteira(Math.abs(economiaMensal)) }}
+                </span>
+                <span class="font-body text-xs text-gray-500">/mês</span>
+              </div>
+              <span class="text-surface3 text-xs select-none" aria-hidden="true">·</span>
+              <div v-if="economiaAnual != null" class="flex items-baseline gap-1">
+                <span class="font-heading font-bold text-sm md:text-base text-off-white/75 tabular-nums">
+                  {{ formatarMoedaInteira(Math.abs(economiaAnual)) }}
+                </span>
+                <span class="font-body text-xs text-gray-500">/ano</span>
               </div>
             </div>
           </div>
 
-          <!-- Com 3+ modelos: lista vs demais -->
-          <div v-else-if="comparacoes.length" class="space-y-2 pt-3 border-t border-surface3/50">
-            <p class="text-mono-label text-gray-400 mb-2.5">
-              em relação aos demais (5 anos)
+          <!-- Divisor editorial: traço fino, primary suave -->
+          <div
+            v-if="economiaTotal5Anos != null && referenciaHero"
+            class="my-4 h-px bg-gradient-to-r from-primary/30 via-surface-line to-transparent"
+            aria-hidden="true"
+          />
+
+          <!-- ┌──────────────────────────────────────────────────────────┐ -->
+          <!-- │  BLOCO 2 — Custo total dos dois lado a lado              │ -->
+          <!-- │  (mostra os custos absolutos para deixar claro que a     │ -->
+          <!-- │   economia é apenas a DIFERENÇA entre eles)              │ -->
+          <!-- └──────────────────────────────────────────────────────────┘ -->
+          <div
+            v-if="economiaTotal5Anos != null && referenciaHero && datasetSelecionado"
+          >
+            <p class="text-mono-label text-gray-500 mb-2.5">
+              Custo total de combustível · 5 anos
             </p>
-            <div
-              v-for="item in comparacoes"
-              :key="item.indice"
-              class="flex items-center gap-2 flex-wrap"
-            >
-              <span
-                class="w-2 h-2 rounded-full shrink-0"
-                :style="{ background: MODELO_CORES[item.indice % MODELO_CORES.length] }"
-              />
-              <span
-                class="font-body text-sm font-semibold truncate min-w-0"
-                :style="{ color: MODELO_CORES[item.indice % MODELO_CORES.length] }"
-              >
-                {{ item.modelo.marca }} {{ item.modelo.modelo }}
-              </span>
-              <span class="font-body text-sm text-gray-400 tabular-nums">
-                {{ formatarMoedaInteira(item.custo5Anos) }}
-              </span>
-              <span
-                v-if="item.economia5Anos > 0"
-                class="font-body text-sm font-semibold text-primary tabular-nums"
-              >
-                ↓ economiza {{ formatarMoedaInteira(item.economia5Anos) }}
-              </span>
-              <span
-                v-else-if="item.economia5Anos < 0"
-                class="font-body text-sm font-semibold text-red-400 tabular-nums"
-              >
-                ↑ gasta {{ formatarMoedaInteira(Math.abs(item.economia5Anos)) }} a mais
-              </span>
-              <span
-                v-else
-                class="font-body text-sm text-gray-400"
-              >
-                custo equivalente
-              </span>
+            <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2 md:gap-3">
+              <!-- Lado A: modelo base (selecionado) -->
+              <div class="bg-surface/50 rounded-lg border border-surface-line p-2.5 md:p-3 min-w-0">
+                <div class="flex items-center gap-1.5 mb-1.5 min-w-0">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full shrink-0"
+                    :style="{ background: MODELO_CORES[datasetSelecionado.indice % MODELO_CORES.length] }"
+                    aria-hidden="true"
+                  />
+                  <span
+                    class="font-body text-[11px] md:text-xs text-gray-400 truncate"
+                    :title="`${datasetSelecionado.modelo.marca} ${datasetSelecionado.modelo.modelo}`"
+                  >
+                    {{ datasetSelecionado.modelo.marca }} {{ datasetSelecionado.modelo.modelo }}
+                  </span>
+                </div>
+                <p class="font-heading font-bold text-base md:text-lg tabular-nums font-mono-feature text-off-white">
+                  {{ formatarMoedaInteira(datasetSelecionado.serie[60]) }}
+                </p>
+              </div>
+
+              <!-- Separador central com a diferença em destaque -->
+              <div class="flex flex-col items-center justify-center px-1">
+                <span class="text-mono-label text-gray-500 mb-0.5 leading-none">dif.</span>
+                <span
+                  class="font-heading font-black text-sm md:text-base tabular-nums font-mono-feature leading-none"
+                  :class="economiaTotal5Anos >= 0 ? 'text-primary' : 'text-red-400'"
+                  :title="`Diferença entre os dois modelos em 5 anos`"
+                >
+                  {{ economiaTotal5Anos >= 0 ? '−' : '+' }}{{ formatarMoedaInteira(Math.abs(economiaTotal5Anos)) }}
+                </span>
+              </div>
+
+              <!-- Lado B: modelo de referência (oponente) -->
+              <div class="bg-surface/50 rounded-lg border border-surface-line p-2.5 md:p-3 min-w-0 text-right">
+                <div class="flex items-center justify-end gap-1.5 mb-1.5 min-w-0">
+                  <span
+                    class="font-body text-[11px] md:text-xs text-gray-400 truncate"
+                    :title="`${referenciaHero.modelo.marca} ${referenciaHero.modelo.modelo}`"
+                  >
+                    {{ referenciaHero.modelo.marca }} {{ referenciaHero.modelo.modelo }}
+                  </span>
+                  <span
+                    class="w-1.5 h-1.5 rounded-full shrink-0"
+                    :style="{ background: MODELO_CORES[referenciaHero.indice % MODELO_CORES.length] }"
+                    aria-hidden="true"
+                  />
+                </div>
+                <p class="font-heading font-bold text-base md:text-lg tabular-nums font-mono-feature text-off-white">
+                  {{ formatarMoedaInteira(referenciaHero.custo5Anos) }}
+                </p>
+              </div>
             </div>
+          </div>
+
+          <!-- ┌──────────────────────────────────────────────────────────┐ -->
+          <!-- │  BLOCO 3 (só 3+ modelos) — Demais comparativos           │ -->
+          <!-- └──────────────────────────────────────────────────────────┘ -->
+          <div
+            v-if="comparacoes.length >= 2 && datasetSelecionado"
+            class="mt-4 pt-4 border-t border-surface-line"
+          >
+            <p class="text-mono-label text-gray-500 mb-3">Demais comparativos · 5 anos</p>
+            <ul class="space-y-2.5">
+              <li
+                v-for="item in comparacoes"
+                :key="item.indice"
+                class="flex items-center justify-between gap-3 min-w-0"
+              >
+                <!-- Nome do outro modelo, com cor ancorada -->
+                <div class="flex items-center gap-2 min-w-0">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full shrink-0"
+                    :style="{ background: MODELO_CORES[item.indice % MODELO_CORES.length] }"
+                    aria-hidden="true"
+                  />
+                  <span
+                    class="font-body text-sm font-semibold text-off-white/80 truncate"
+                    :title="`${item.modelo.marca} ${item.modelo.modelo}`"
+                  >
+                    {{ item.modelo.marca }} {{ item.modelo.modelo }}
+                  </span>
+                </div>
+                <!-- Custo + diferença vs base, lado direito -->
+                <div class="flex items-baseline gap-2 shrink-0 font-mono-feature">
+                  <span class="font-body text-xs text-gray-500 tabular-nums">
+                    {{ formatarMoedaInteira(item.custo5Anos) }}
+                  </span>
+                  <!-- economia5Anos = custo(item) - custo(base).
+                       Positivo: item custa MAIS que base ⇒ outro é pior. -->
+                  <span
+                    v-if="item.economia5Anos > 0"
+                    class="font-heading font-bold text-xs text-red-400 tabular-nums"
+                    :title="`${item.modelo.marca} ${item.modelo.modelo} custa ${formatarMoedaInteira(item.economia5Anos)} a mais que ${datasetSelecionado.modelo.marca} ${datasetSelecionado.modelo.modelo}`"
+                  >
+                    +{{ formatarMoedaInteira(item.economia5Anos) }}
+                  </span>
+                  <span
+                    v-else-if="item.economia5Anos < 0"
+                    class="font-heading font-bold text-xs text-primary tabular-nums"
+                    :title="`${item.modelo.marca} ${item.modelo.modelo} custa ${formatarMoedaInteira(Math.abs(item.economia5Anos))} a menos que ${datasetSelecionado.modelo.marca} ${datasetSelecionado.modelo.modelo}`"
+                  >
+                    −{{ formatarMoedaInteira(Math.abs(item.economia5Anos)) }}
+                  </span>
+                  <span v-else class="font-body text-xs text-gray-500">—</span>
+                </div>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -474,18 +549,23 @@ const comparacoes = computed(() => {
 
 // Hero: economia máxima do selecionado vs o mais caro dos demais.
 // Quando o selecionado já é o mais caro, vira "gasto extra" (valor negativo).
-const economiaTotal5Anos = computed(() => {
+// referenciaHero = o "outro" modelo que aparece como contraponto no hero (o mais caro dos demais).
+const referenciaHero = computed(() => {
   const cmps = comparacoes.value
   if (!cmps.length) return null
-  const maiorEconomia = Math.max(...cmps.map((c) => c.economia5Anos))
-  return maiorEconomia !== 0 ? maiorEconomia : null
+  return cmps.reduce((a, b) => (a.economia5Anos > b.economia5Anos ? a : b))
+})
+
+const economiaTotal5Anos = computed(() => {
+  const ref = referenciaHero.value
+  if (!ref || ref.economia5Anos === 0) return null
+  return ref.economia5Anos
 })
 
 const economiaMensal = computed(() => {
-  const cmps = comparacoes.value
-  if (!cmps.length) return null
-  const maior = Math.max(...cmps.map((c) => c.economiaMes))
-  return maior !== 0 ? maior : null
+  const ref = referenciaHero.value
+  if (!ref || ref.economiaMes === 0) return null
+  return ref.economiaMes
 })
 
 const economiaAnual = computed(() => (economiaMensal.value ? economiaMensal.value * 12 : null))
