@@ -40,6 +40,8 @@ CREATE TABLE IF NOT EXISTS perfis_condutor (
     CHECK (prioridade IN ('economia','conforto','performance','sustentabilidade')),
   uso_principal             VARCHAR(20) NOT NULL
     CHECK (uso_principal IN ('trabalho','lazer','familia','misto')),
+  foco_viagem               VARCHAR(20)
+    CHECK (foco_viagem IN ('conforto_economia','performance','equilibrado')),
   criado_em                 TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   atualizado_em             TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

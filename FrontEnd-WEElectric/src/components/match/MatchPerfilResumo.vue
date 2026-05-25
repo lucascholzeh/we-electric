@@ -60,6 +60,14 @@ const LABELS = {
       '250k_mais': '+R$250k',
     },
   },
+  foco_viagem: {
+    label: 'Foco viagem',
+    map: {
+      conforto_economia: 'Conforto/economia',
+      performance: 'Performance',
+      equilibrado: 'Equilibrado',
+    },
+  },
 }
 
 const tags = computed(() => {

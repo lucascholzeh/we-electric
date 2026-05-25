@@ -26,6 +26,12 @@ export const perfilCondutorSchema = z.object({
     ['trabalho', 'lazer', 'familia', 'misto'],
     { errorMap: () => ({ message: 'Uso principal inválido' }) }
   ),
+  foco_viagem: z
+    .enum(['conforto_economia', 'performance', 'equilibrado'], {
+      errorMap: () => ({ message: 'Foco de viagem inválido' }),
+    })
+    .nullable()
+    .optional(),
 })
 
 export const perfilCondutorPatchSchema = perfilCondutorSchema.partial()

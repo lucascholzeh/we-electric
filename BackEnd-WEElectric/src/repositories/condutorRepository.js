@@ -9,6 +9,7 @@ const COLUMNS = [
   'passageiros_frequentes',
   'prioridade',
   'uso_principal',
+  'foco_viagem',
 ]
 
 const SELECT_COLS = `usuario_id, ${COLUMNS.join(', ')}, criado_em, atualizado_em`

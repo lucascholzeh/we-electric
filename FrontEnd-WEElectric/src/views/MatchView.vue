@@ -111,6 +111,16 @@
                   <p v-if="erros.frequencia_viagens_longas" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.frequencia_viagens_longas }}</p>
                 </div>
               </div>
+
+              <div v-if="exibirFocoViagem">
+                <label class="block text-mono-label text-gray-400 mb-2">Nas viagens longas, o que mais importa?</label>
+                <SelectCustom
+                  v-model="form.foco_viagem"
+                  :opcoes="OPCOES_FOCO_VIAGEM"
+                  :has-error="!!erros.foco_viagem"
+                />
+                <p v-if="erros.foco_viagem" class="text-red-400 text-xs mt-1.5 font-body">{{ erros.foco_viagem }}</p>
+              </div>
             </div>
           </fieldset>
 
@@ -304,6 +314,11 @@ const OPCOES_INVESTIMENTO = [
   { value: '150k_250k', label: 'R$ 150 mil – R$ 250 mil' },
   { value: '250k_mais', label: 'Acima de R$ 250 mil' },
 ]
+const OPCOES_FOCO_VIAGEM = [
+  { value: 'conforto_economia', label: 'Conforto e economia (rodar mais, gastar menos)' },
+  { value: 'performance', label: 'Performance (chegar rápido, retomadas fortes)' },
+  { value: 'equilibrado', label: 'Equilibrado' },
+]
 
 const familiaKey = (veiculo) => familiaModelo(veiculo)
 
@@ -315,6 +330,7 @@ const {
   resultados,
   carregando,
   erro,
+  exibirFocoViagem,
   calcularMatch: calcularMatchBase,
   tentarCarregarPerfil,
 } = useMatch()

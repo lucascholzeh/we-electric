@@ -207,6 +207,8 @@ const LABELS_DIM = {
   prioridade: 'Prioridade',
   passageiros: 'Espaço',
   usoPadrao: 'Uso',
+  economiaReal: 'Custo/mês',
+  focoViagem: 'Viagens',
 }
 
 const MEDALHAS = {

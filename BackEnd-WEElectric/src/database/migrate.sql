@@ -123,3 +123,9 @@ CREATE TABLE IF NOT EXISTS combustion_brands (
   criado_em  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_combustion_brands_nome ON combustion_brands(lower(nome));
+
+-- 9. foco_viagem em perfis_condutor (condicional: só preenchido quando o cliente
+-- faz 3+ viagens longas por mês). NULL para perfis antigos e para quem não viaja.
+ALTER TABLE perfis_condutor
+  ADD COLUMN IF NOT EXISTS foco_viagem VARCHAR(20)
+    CHECK (foco_viagem IN ('conforto_economia','performance','equilibrado'));

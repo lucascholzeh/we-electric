@@ -1,4 +1,4 @@
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useCondutorStore } from '@/stores/condutorStore.js'
 import { useAuthStore } from '@/stores/authStore.js'
 import { listarVeiculosMatch } from '@/services/veiculosService.js'
@@ -14,6 +14,12 @@ const CAMPOS_MATCH = [
   'faixa_investimento',
 ]
 
+const FREQUENCIAS_COM_FOCO = ['ate_10_mes', 'mais_10_mes']
+
+export function exigeFocoViagem(frequencia) {
+  return FREQUENCIAS_COM_FOCO.includes(frequencia)
+}
+
 export function useMatch() {
   const condutorStore = useCondutorStore()
   const authStore = useAuthStore()
@@ -28,6 +34,7 @@ export function useMatch() {
     passageiros_frequentes: null,
     prioridade: '',
     faixa_investimento: '',
+    foco_viagem: '',
   })
 
   const erros = reactive({})
@@ -51,11 +58,14 @@ export function useMatch() {
     }
   })
 
-  const formularioCompleto = computed(() =>
-    CAMPOS_MATCH.every((campo) =>
+  const formularioCompleto = computed(() => {
+    const camposBase = CAMPOS_MATCH.every((campo) =>
       form[campo] !== null && form[campo] !== undefined && form[campo] !== '',
-    ),
-  )
+    )
+    if (!camposBase) return false
+    if (exigeFocoViagem(form.frequencia_viagens_longas) && !form.foco_viagem) return false
+    return true
+  })
 
   function preencherDoPerfil() {
     const perfil = condutorStore.perfil
@@ -67,6 +77,15 @@ export function useMatch() {
     }
     return true
   }
+
+  // Quando a frequência muda para algo que não exige foco_viagem, zera o campo
+  // para evitar enviar valor obsoleto ao backend.
+  watch(
+    () => form.frequencia_viagens_longas,
+    (novo) => {
+      if (!exigeFocoViagem(novo)) form.foco_viagem = ''
+    },
+  )
 
   async function tentarCarregarPerfil() {
     if (!authStore.estaAutenticado) return
@@ -97,9 +116,14 @@ export function useMatch() {
     }
     if (!form.prioridade) { erros.prioridade = 'Obrigatório'; ok = false }
     if (!form.faixa_investimento) { erros.faixa_investimento = 'Obrigatório'; ok = false }
+    if (exigeFocoViagem(form.frequencia_viagens_longas) && !form.foco_viagem) {
+      erros.foco_viagem = 'Selecione um foco'; ok = false
+    }
 
     return ok
   }
+
+  const exibirFocoViagem = computed(() => exigeFocoViagem(form.frequencia_viagens_longas))
 
   function calcularMatch() {
     if (!validar()) return
@@ -135,6 +159,7 @@ export function useMatch() {
     carregando,
     erro,
     formularioCompleto,
+    exibirFocoViagem,
     tentarCarregarPerfil,
     calcularMatch,
     limpar,

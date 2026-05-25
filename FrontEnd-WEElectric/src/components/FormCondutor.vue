@@ -49,6 +49,12 @@
         <SelectCustom v-model="form.frequencia_viagens_longas" :opcoes="OPCOES_VIAGENS" :has-error="!!erros.frequencia_viagens_longas" />
         <p v-if="erros.frequencia_viagens_longas" class="text-red-400 text-xs mt-1 font-body">{{ erros.frequencia_viagens_longas }}</p>
       </div>
+
+      <div v-if="exibirFocoViagem">
+        <label class="block font-body text-sm text-gray-300 mb-1.5">Nas viagens longas, o que mais importa?</label>
+        <SelectCustom v-model="form.foco_viagem" :opcoes="OPCOES_FOCO_VIAGEM" :has-error="!!erros.foco_viagem" />
+        <p v-if="erros.foco_viagem" class="text-red-400 text-xs mt-1 font-body">{{ erros.foco_viagem }}</p>
+      </div>
     </fieldset>
 
     <!-- Capacidade e prioridade -->
@@ -108,9 +114,11 @@
 </template>
 
 <script setup>
-import { reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useCondutorStore } from '@/stores/condutorStore.js'
 import SelectCustom from '@/components/shared/SelectCustom.vue'
+
+const FREQUENCIAS_COM_FOCO = ['ate_10_mes', 'mais_10_mes']
 
 const OPCOES_POSSUI = [
   { value: 'sim', label: 'Sim' },
@@ -147,6 +155,11 @@ const OPCOES_INVESTIMENTO = [
   { value: '150k_250k', label: 'R$ 150 mil – R$ 250 mil' },
   { value: '250k_mais', label: 'Acima de R$ 250 mil' },
 ]
+const OPCOES_FOCO_VIAGEM = [
+  { value: 'conforto_economia', label: 'Conforto e economia (rodar mais, gastar menos)' },
+  { value: 'performance', label: 'Performance (chegar rápido, retomadas fortes)' },
+  { value: 'equilibrado', label: 'Equilibrado' },
+]
 
 const props = defineProps({
   valoresIniciais: { type: Object, default: null },
@@ -166,10 +179,20 @@ const form = reactive({
   passageiros_frequentes: props.valoresIniciais?.passageiros_frequentes ?? null,
   prioridade: props.valoresIniciais?.prioridade || '',
   uso_principal: props.valoresIniciais?.uso_principal || '',
+  foco_viagem: props.valoresIniciais?.foco_viagem || '',
 })
 
 const erros = reactive({})
 const erroGeral = ref('')
+
+const exibirFocoViagem = computed(() => FREQUENCIAS_COM_FOCO.includes(form.frequencia_viagens_longas))
+
+watch(
+  () => form.frequencia_viagens_longas,
+  (novo) => {
+    if (!FREQUENCIAS_COM_FOCO.includes(novo)) form.foco_viagem = ''
+  },
+)
 
 function validar() {
   Object.keys(erros).forEach(k => delete erros[k])
@@ -182,6 +205,7 @@ function validar() {
   if (form.passageiros_frequentes === null || form.passageiros_frequentes < 1 || form.passageiros_frequentes > 7) { erros.passageiros_frequentes = 'Entre 1 e 7'; ok = false }
   if (!form.prioridade) { erros.prioridade = 'Obrigatório'; ok = false }
   if (!form.uso_principal) { erros.uso_principal = 'Obrigatório'; ok = false }
+  if (exibirFocoViagem.value && !form.foco_viagem) { erros.foco_viagem = 'Selecione um foco'; ok = false }
   return ok
 }
 
@@ -189,7 +213,8 @@ async function handleSubmit() {
   erroGeral.value = ''
   if (!validar()) return
   try {
-    await condutorStore.salvarPerfil({ ...form })
+    const payload = { ...form, foco_viagem: form.foco_viagem || null }
+    await condutorStore.salvarPerfil(payload)
     emit('salvo')
   } catch (err) {
     erroGeral.value = err.response?.data?.error || 'Erro ao salvar. Tente novamente.'
