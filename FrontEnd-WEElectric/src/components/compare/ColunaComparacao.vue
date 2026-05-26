@@ -147,7 +147,7 @@
             ? 'opacity-100 translate-y-0'
             : 'opacity-0 -translate-y-1'"
         >
-          Dados de consumo obtidos via AutoData. Especificações completas não disponíveis para veículos a combustão.
+          Dados de consumo obtidos de fontes externas. Especificações completas não disponíveis para veículos a combustão.
         </div>
       </div>
     </template>

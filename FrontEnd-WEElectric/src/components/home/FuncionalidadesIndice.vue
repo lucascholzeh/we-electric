@@ -111,7 +111,7 @@ const cards = [
     tag: 'Prova',
     titulo: 'Calculadora',
     descricao: 'Simule quanto você economiza migrando do combustão atual para um EV/híbrido.',
-    bullets: ['Veículo atual via AutoData', 'Economia mensal e anual', 'Gráfico comparativo'],
+    bullets: ['Veículo atual do cliente', 'Economia mensal e anual', 'Gráfico comparativo'],
     rota: '/calculadora',
   },
 ]

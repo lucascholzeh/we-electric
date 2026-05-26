@@ -107,18 +107,18 @@
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
                   </svg>
-                  Buscando na AutoData...
+                  Buscando...
                 </li>
 
                 <li v-else-if="gruposFiltrados.length === 0 && modeloBusca.length >= 2"
                     class="px-4 py-3 font-body text-sm text-gray-500 text-center">
-                  Nenhum modelo encontrado no banco.
+                  Nenhum modelo encontrado.
                   <button
                     type="button"
                     class="block w-full mt-2 text-primary hover:underline font-body text-sm"
                     @mousedown.prevent="buscarNaAutoData"
                   >
-                    Buscar "{{ modeloBusca }}" na AutoData →
+                    Buscar "{{ modeloBusca }}" online →
                   </button>
                 </li>
 
@@ -142,7 +142,7 @@
                   <span
                     class="shrink-0 w-1.5 h-1.5 rounded-full"
                     :class="g.fonte === 'autodata' ? 'bg-orange-400/80' : badgeCorPorTipo(g.tipo)"
-                    :title="g.fonte === 'autodata' ? 'AutoData (online)' : `Tipo: ${g.tipo}`"
+                    :title="g.fonte === 'autodata' ? 'Resultado online' : `Tipo: ${g.tipo}`"
                   />
                   <span class="truncate flex-1">{{ g.nomeExibicao }}</span>
                   <span
@@ -201,7 +201,7 @@
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
       </svg>
-      <span class="font-body text-xs text-gray-500">Buscando dados de consumo na AutoData...</span>
+      <span class="font-body text-xs text-gray-500">Buscando dados de consumo...</span>
     </div>
 
     <p v-if="erroSelecao" class="font-body text-xs text-red-400">{{ erroSelecao }}</p>

@@ -121,7 +121,7 @@
                     class="block w-full mt-2 text-primary hover:underline font-body text-sm"
                     @mousedown.prevent="buscarNaAutoData"
                   >
-                    Buscar "{{ modeloBusca }}" na AutoData →
+                    Buscar "{{ modeloBusca }}" online →
                   </button>
                 </li>
 
@@ -145,7 +145,7 @@
                   <span
                     class="shrink-0 w-1.5 h-1.5 rounded-full"
                     :class="g.fonte === 'autodata' ? 'bg-orange-400/80' : 'bg-primary/80'"
-                    :title="g.fonte === 'autodata' ? 'AutoData (online)' : 'Cache local'"
+                    :title="g.fonte === 'autodata' ? 'Resultado online' : 'Cache local'"
                   />
                   <span class="truncate flex-1">{{ g.nomeExibicao }}</span>
                 </li>
@@ -193,7 +193,7 @@
         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
       </svg>
-      <span class="font-body text-xs text-gray-500">Buscando dados de consumo na AutoData...</span>
+      <span class="font-body text-xs text-gray-500">Buscando dados de consumo...</span>
     </div>
 
     <p v-if="erroSelecao" class="font-body text-xs text-red-400">{{ erroSelecao }}</p>
