@@ -37,6 +37,19 @@
         <p class="font-body text-gray-400 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
           Sete perguntas. Cruzamos seu perfil com nossa base e devolvemos o top 3 com justificativa.
         </p>
+
+        <!-- Confirma a prioridade escolhida no convite flutuante -->
+        <p
+          v-if="prioridadeConviteAtiva"
+          class="mt-6 inline-flex items-center gap-2.5 rounded-full border border-primary/40 bg-primary/10
+                 px-4 py-2 font-body text-sm text-off-white"
+        >
+          <span class="block w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+          <span>
+            Prioridade <strong class="font-semibold text-primary">{{ prioridadeDoConvite.label }}</strong>
+            já selecionada · faltam 6 perguntas
+          </span>
+        </p>
       </header>
 
       <div class="relative max-w-2xl mx-auto">
@@ -147,7 +160,12 @@
                 </div>
 
                 <div>
-                  <label class="block text-mono-label text-gray-400 mb-2">Prioridade</label>
+                  <label
+                    class="block text-mono-label mb-2"
+                    :class="prioridadeConviteAtiva ? 'text-primary' : 'text-gray-400'"
+                  >
+                    Prioridade<span v-if="prioridadeConviteAtiva"> · já selecionada</span>
+                  </label>
                   <SelectCustom
                     v-model="form.prioridade"
                     :opcoes="OPCOES_PRIORIDADE"
@@ -272,6 +290,7 @@
 
 <script setup>
 import { computed, nextTick, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import { useMatch } from '@/composables/useMatch.js'
 import { custoPor100Km } from '@/utils/custos.js'
@@ -321,6 +340,8 @@ const OPCOES_FOCO_VIAGEM = [
 ]
 
 const familiaKey = (veiculo) => familiaModelo(veiculo)
+
+const route = useRoute()
 
 const resultadosRef = ref(null)
 
@@ -396,9 +417,24 @@ const maxValoresEficiencia = computed(() => {
   }
 })
 
-// Se logado e tem perfil, preenche o form automaticamente
-onMounted(() => {
-  tentarCarregarPerfil()
+// Prioridade escolhida no convite flutuante (MatchConvite) chega via ?prioridade=
+const prioridadeDoConvite = ref(null)
+const prioridadeConviteAtiva = computed(
+  () => !!prioridadeDoConvite.value && form.prioridade === prioridadeDoConvite.value.value,
+)
+
+function aplicarPrioridadeDaQuery() {
+  const opcao = OPCOES_PRIORIDADE.find((o) => o.value === route.query.prioridade)
+  if (!opcao) return
+  form.prioridade = opcao.value
+  prioridadeDoConvite.value = opcao
+}
+
+// Se logado e tem perfil, preenche o form automaticamente.
+// A query vem depois para a escolha feita no convite prevalecer sobre o perfil salvo.
+onMounted(async () => {
+  await tentarCarregarPerfil()
+  aplicarPrioridadeDaQuery()
 })
 
 function exportarPDF() {

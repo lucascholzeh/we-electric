@@ -31,9 +31,12 @@
         </p>
       </div>
     </footer>
+
+    <MatchConvite />
   </div>
 </template>
 
 <script setup>
 import Navbar from '@/components/Navbar.vue'
+import MatchConvite from '@/components/match/MatchConvite.vue'
 </script>
