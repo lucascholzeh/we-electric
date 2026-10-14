@@ -42,7 +42,7 @@
     <div class="hidden md:flex items-center gap-3 shrink-0">
       <MenuUsuario v-if="authStore.estaAutenticado" />
       <router-link
-        v-else
+        v-else-if="EXIBIR_ENTRAR"
         to="/login"
         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-dark font-heading font-bold text-[13px] uppercase tracking-[0.1em]
                hover:bg-primary-dark transition-colors duration-200"
@@ -104,7 +104,7 @@
           </router-link>
         </li>
 
-        <li class="border-t border-surface3 mt-2 pt-2">
+        <li v-if="authStore.estaAutenticado || EXIBIR_ENTRAR" class="border-t border-surface3 mt-2 pt-2">
           <template v-if="authStore.estaAutenticado">
             <div class="px-6 py-2">
               <p class="font-body text-xs text-gray-400">Logado como</p>
@@ -143,6 +143,9 @@ import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import MenuUsuario from '@/components/MenuUsuario.vue'
 import { useAuthStore } from '@/stores/authStore.js'
+
+// Temporário: login ainda não está em uso. Trocar para true para reexibir "Entrar".
+const EXIBIR_ENTRAR = false
 
 const route = useRoute()
 const router = useRouter()
