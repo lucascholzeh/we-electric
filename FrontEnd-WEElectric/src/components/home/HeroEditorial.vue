@@ -1,7 +1,7 @@
 <template>
   <section
     class="relative overflow-hidden bg-dark
-           min-h-[calc(100vh-80px)] md:min-h-[calc(100vh-96px)]
+           min-h-[clamp(28rem,64svh,34rem)] md:min-h-[calc(100vh-96px)]
            flex items-center"
     aria-label="Apresentação da plataforma WE Electric"
   >
@@ -102,7 +102,7 @@
     </div>
 
     <!-- Footer editorial -->
-    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3 text-mono-label text-off-white/40 z-10">
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3 whitespace-nowrap text-mono-label text-off-white/40 z-10">
       <span class="block w-px h-4 bg-off-white/30" />
       <span>Role para explorar</span>
       <span class="block w-px h-4 bg-off-white/30" />
