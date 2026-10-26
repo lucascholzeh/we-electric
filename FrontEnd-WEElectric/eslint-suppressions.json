@@ -1,0 +1,45 @@
+{
+  "src/components/calculadora/PainelResultados.vue": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/components/compare/ColunaComparacao.vue": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/components/compare/EspecificacoesLista.vue": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/components/compare/SimuladorTCO.vue": {
+    "no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/components/compare/VantagensDestaque.vue": {
+    "vue/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/components/match/MatchEficienciaChart.vue": {
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "src/components/match/MatchVeiculoCard.vue": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/utils/custos.js": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  }
+}

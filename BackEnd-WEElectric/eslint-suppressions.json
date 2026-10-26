@@ -1,0 +1,7 @@
+{
+  "src/services/autodataService.js": {
+    "no-useless-assignment": {
+      "count": 4
+    }
+  }
+}

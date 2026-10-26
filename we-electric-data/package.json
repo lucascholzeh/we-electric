@@ -10,7 +10,10 @@
   "scripts": {
     "start": "node src/index.js",
     "ingest:byd": "node src/index.js",
-    "remerge:inmetro": "node src/remergeInmetro.js"
+    "remerge:inmetro": "node src/remergeInmetro.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@mendable/firecrawl-js": "^1.18.0",
@@ -21,5 +24,11 @@
     "pino-pretty": "^11.3.0",
     "xlsx": "^0.18.5",
     "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0",
+    "vitest": "^5.0.5"
   }
 }
