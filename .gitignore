@@ -11,9 +11,20 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
-.claude/
-CLAUDE.md
+coverage/
 .playwright-mcp
+
+# Claude Code — o Engineering Harness (.claude/ + CLAUDE.md) é versionado; o que é local/gerado, não.
+.claude/settings.local.json
+.claude/observability/logs/
+.claude/observability/state/
+.claude/observability/runs/
+# Skills de terceiros: symlinks locais para .agents/ (fontes para reinstalar: KI-008 em .claude/memory/issues.md)
+.claude/skills/brainstorming
+.claude/skills/frontend-design
+.claude/skills/supabase
+.claude/skills/supabase-postgres-best-practices
+.claude/skills/ui-ux-pro-max
 
 # AI coding tools (geradas automaticamente, não versionadas)
 .adal/
@@ -45,7 +56,7 @@ CLAUDE.md
 .vibe/
 .windsurf/
 .zencoder/
-skills/
+/skills/
 skills-lock.json
 
 # Python
