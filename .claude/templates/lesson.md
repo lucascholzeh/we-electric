@@ -1,0 +1,1 @@
+- **L-<nnn> (<AAAA-MM-DD>)** — <o que aconteceu, em uma frase>. <regra acionável para a próxima vez>.
