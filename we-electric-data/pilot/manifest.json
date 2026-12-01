@@ -1,0 +1,196 @@
+{
+  "format": "catalogo-pilot-manifest-v1",
+  "status": "documentary_classification_only",
+  "goldRevisionId": "73c4e4d6-0228-4d99-a506-ff03c39b8871",
+  "entries": [
+    {
+      "vehicleId": "87006576-d030-4c80-941d-ff46f6f17b9c",
+      "candidateId": "bd476349-66a0-4c6e-90a3-c9aa9cc080e1",
+      "identity": {
+        "brandName": "Toyota",
+        "familyName": "Corolla Cross",
+        "versionName": "XRX",
+        "modelYear": 2026,
+        "yearKind": "model_year",
+        "market": "BR",
+        "engineName": "2.0L Dual VVT-iE¹ 16V DOHC² Flex\n(Dynamic Force)",
+        "transmission": "Direct Shift (CVT³)\ncom modo sequencial de dez velocidades\n+ Paddle Shift no volante\n+ botão seletor de modo\nde condução Sport"
+      },
+      "classification": {
+        "status": "documentary_proposed",
+        "powertrain": "ICE",
+        "assertion": "combustion_only"
+      },
+      "source": {
+        "extractionArtifactId": "a127a02e-fe3f-47db-aacb-bf50a8e6726c",
+        "envelopeSha256": "fb29e19721fff0bd82b68cbe177c429cd0f22428ad6a15fa293a56914163215d",
+        "envelopeFile": ".catalogo-local/firecrawl-pdf-operation/result-envelope.json"
+      },
+      "references": {
+        "identity": [
+          "result.pages[2].items[82]",
+          "result.pages[8].items[16]",
+          "result.pages[8].items[27]",
+          "result.pages[2].items[20]",
+          "result.pages[2].items[22]"
+        ],
+        "modelYear": [
+          "result.pages[8].items[16]"
+        ],
+        "market": [
+          "result.pages[2].items[20]",
+          "result.pages[2].items[22]",
+          "result.pages[2].items[34]",
+          "result.pages[2].items[74]",
+          "result.pages[2].items[82]",
+          "result.pages[2].items[84]"
+        ],
+        "powertrain": [
+          "result.pages[8].items[23]",
+          "result.pages[8].items[27]",
+          "result.pages[8].items[39]",
+          "result.pages[8].items[41]",
+          "result.pages[8].items[77]"
+        ],
+        "engineName": [
+          "result.pages[8].items[39]",
+          "result.pages[8].items[41]"
+        ],
+        "transmission": [
+          "result.pages[8].items[87]",
+          "result.pages[8].items[89]",
+          "result.pages[8].items[91]",
+          "result.pages[8].items[93]",
+          "result.pages[8].items[95]"
+        ]
+      },
+      "decisionDocument": "docs/catalogo/etapa8-inventario-evidencias.md#primeiro-bloco-do-manifesto"
+    },
+    {
+      "vehicleId": "30a1936b-4428-4ab4-867b-644d50aafc70",
+      "candidateId": "848ccdc3-fc62-4c40-94e3-d9461fd86e15",
+      "identity": {
+        "brandName": "Toyota",
+        "familyName": "Corolla Cross",
+        "versionName": "XRE",
+        "modelYear": 2026,
+        "yearKind": "model_year",
+        "market": "BR",
+        "engineName": "2.0L Dual VVT-iE¹ 16V DOHC² Flex\n(Dynamic Force)",
+        "transmission": "Direct Shift (CVT³)\ncom modo sequencial de dez velocidades\n+ Paddle Shift no volante\n+ botão seletor de modo\nde condução Sport"
+      },
+      "classification": {
+        "status": "documentary_proposed",
+        "powertrain": "ICE",
+        "assertion": "combustion_only"
+      },
+      "source": {
+        "extractionArtifactId": "a127a02e-fe3f-47db-aacb-bf50a8e6726c",
+        "envelopeSha256": "fb29e19721fff0bd82b68cbe177c429cd0f22428ad6a15fa293a56914163215d",
+        "envelopeFile": ".catalogo-local/firecrawl-pdf-operation/result-envelope.json"
+      },
+      "references": {
+        "identity": [
+          "result.pages[4].items[82]",
+          "result.pages[8].items[16]",
+          "result.pages[8].items[29]",
+          "result.pages[4].items[20]",
+          "result.pages[4].items[22]"
+        ],
+        "modelYear": [
+          "result.pages[8].items[16]"
+        ],
+        "market": [
+          "result.pages[4].items[20]",
+          "result.pages[4].items[22]",
+          "result.pages[4].items[34]",
+          "result.pages[4].items[74]",
+          "result.pages[4].items[82]",
+          "result.pages[4].items[84]"
+        ],
+        "powertrain": [
+          "result.pages[8].items[23]",
+          "result.pages[8].items[29]",
+          "result.pages[8].items[39]",
+          "result.pages[8].items[41]",
+          "result.pages[8].items[77]"
+        ],
+        "engineName": [
+          "result.pages[8].items[39]",
+          "result.pages[8].items[41]"
+        ],
+        "transmission": [
+          "result.pages[8].items[87]",
+          "result.pages[8].items[89]",
+          "result.pages[8].items[91]",
+          "result.pages[8].items[93]",
+          "result.pages[8].items[95]"
+        ]
+      },
+      "decisionDocument": "docs/catalogo/etapa8-inventario-evidencias.md#primeiro-bloco-do-manifesto"
+    },
+    {
+      "vehicleId": "3e613cc8-1c90-4c13-a1c5-762dc1a0c0f8",
+      "candidateId": "11fb63dc-e030-4bab-9484-cbe815fbb142",
+      "identity": {
+        "brandName": "Toyota",
+        "familyName": "Corolla Cross",
+        "versionName": "XR",
+        "modelYear": 2026,
+        "yearKind": "model_year",
+        "market": "BR",
+        "engineName": "2.0L Dual VVT-iE¹ 16V DOHC² Flex\n(Dynamic Force)",
+        "transmission": "Direct Shift (CVT³)\ncom modo sequencial\nde dez velocidades +\nbotão seletor de modo\nde condução Sport"
+      },
+      "classification": {
+        "status": "documentary_proposed",
+        "powertrain": "ICE",
+        "assertion": "combustion_only"
+      },
+      "source": {
+        "extractionArtifactId": "a127a02e-fe3f-47db-aacb-bf50a8e6726c",
+        "envelopeSha256": "fb29e19721fff0bd82b68cbe177c429cd0f22428ad6a15fa293a56914163215d",
+        "envelopeFile": ".catalogo-local/firecrawl-pdf-operation/result-envelope.json"
+      },
+      "references": {
+        "identity": [
+          "result.pages[6].items[82]",
+          "result.pages[8].items[16]",
+          "result.pages[8].items[31]",
+          "result.pages[6].items[20]",
+          "result.pages[6].items[22]"
+        ],
+        "modelYear": [
+          "result.pages[8].items[16]"
+        ],
+        "market": [
+          "result.pages[6].items[20]",
+          "result.pages[6].items[22]",
+          "result.pages[6].items[34]",
+          "result.pages[6].items[74]",
+          "result.pages[6].items[82]",
+          "result.pages[6].items[84]"
+        ],
+        "powertrain": [
+          "result.pages[8].items[23]",
+          "result.pages[8].items[31]",
+          "result.pages[8].items[39]",
+          "result.pages[8].items[41]",
+          "result.pages[8].items[77]"
+        ],
+        "engineName": [
+          "result.pages[8].items[39]",
+          "result.pages[8].items[41]"
+        ],
+        "transmission": [
+          "result.pages[8].items[97]",
+          "result.pages[8].items[99]",
+          "result.pages[8].items[101]",
+          "result.pages[8].items[103]",
+          "result.pages[8].items[105]"
+        ]
+      },
+      "decisionDocument": "docs/catalogo/etapa8-inventario-evidencias.md#primeiro-bloco-do-manifesto"
+    }
+  ]
+}

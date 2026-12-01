@@ -1,0 +1,10 @@
+# Fichas técnicas da BYD Brasil
+
+Em 18/11/2026, o link **FICHA TÉCNICA** de cada página de modelo abriu um PDF de seis páginas com tipo `application/pdf`. As páginas e os arquivos estão em `www.byd.com`, host já cadastrado para a fonte `byd`. Os dois PDFs trazem a data de revisão **09/07/2026** na página 6. O ano-modelo permanece em aberto em ambos.
+
+| Modelo | Identificação no documento | Conteúdo para conferir na aquisição | Origem e arquivo |
+| --- | --- | --- | --- |
+| BYD Dolphin (BEV) | A capa identifica Dolphin elétrico. A sigla GS aparece no nome do arquivo, sem confirmação de versão no cabeçalho da ficha. | A página 2 traz dimensões, potência e consumo energético. A página 3 informa bateria de 44,9 kWh, autonomia elétrica de 291 km no PBEV e carregamento de 6,6 kW em AC e 60 kW em DC. | [Página do Dolphin](https://www.byd.com/br/car/dolphin.html) · [Ficha técnica do Dolphin](https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_DolphinGS_V2.pdf) |
+| BYD King DM-i (PHEV) | A capa identifica King e a tabela da página 2 traz as versões GL e GS, nessa ordem, e a propulsão híbrida plug-in. | A página 3 informa 8,3 kWh e até 35 km elétricos no PBEV para o GL, e 18,3 kWh e até 78 km para o GS. A autonomia combinada usa o ciclo NEDC e ocupa uma linha própria. | [Página do King](https://www.byd.com/br/car/king.html) · [Ficha técnica do King](https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_King_V2.pdf) |
+
+Para aquisição, cadastrar os dois PDFs como `technical_sheet_pdf` com a respectiva página de origem. O ingest deve preservar os bytes na camada bronze, com URL final, data e hash. Na extração do King, conferir os pares GL/GS com o cabeçalho antes de associar valores a cada versão. A revisão editorial e os nomes dos arquivos não sustentam identidades versão–ano no piloto. [Autorização de uso registrada em 17/11/2026](autorizacao-fichas-usuario-20261117.md)

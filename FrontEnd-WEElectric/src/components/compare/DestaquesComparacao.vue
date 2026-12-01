@@ -93,7 +93,7 @@
 <script setup>
 import { computed } from 'vue'
 import { MODELO_CORES } from '@/utils/custos.js'
-import { CATEGORIAS } from '@/utils/compareWinners.js'
+import { CATEGORIAS, categoriaComparavel } from '@/utils/compareWinners.js'
 
 const props = defineProps({
   modelos: { type: Array, required: true },
@@ -111,7 +111,7 @@ const ICONES = {
 
 // Only render categories where at least one model has data
 const categoriasVisiveis = computed(() =>
-  CATEGORIAS.filter((cat) => props.modelos.some((m) => cat.getter(m) != null)),
+  CATEGORIAS.filter((cat) => categoriaComparavel(props.modelos, cat)),
 )
 
 function valorFormatado(cat, modelo) {

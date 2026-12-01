@@ -1,0 +1,59 @@
+# Etapa 4 — revisão de segurança do host silver
+
+2026-11-09. **PASS de segurança do host integrado no escopo contratado, sem achado HIGH/CRITICAL aberto:** correções HOST-S1/S2/S3 rechecadas independentemente, evidências finais de integração/full conferidas e hashes das áreas rechecadas inalterados. A migration ainda não foi aplicada ao principal; este parecer não declara etapa 4 integral, gold ou piloto concluídos. O PASS SQL anterior permanece com seu escopo próprio.
+
+Aplicadas as instruções RTK e as skills locais Security, PR Review e Supabase na revisão inicial; recheck focal final orientado pela skill Security. Leitura direta dos arquivos novos, inclusive não rastreados. Nenhuma alteração de implementação/SQL, escrita em banco, download, parser, build ou repetição do gate HTML pelo revisor. A evidência própria final está registrada abaixo; os achados das rodadas anteriores são preservados como histórico.
+
+## Rodada 1 — achados consolidados
+
+| ID | Severidade / classe | Local e cenário concreto | Correção e prova esperada |
+|---|---|---|---|
+| HOST-S1 | HIGH / integridade de evidência, CWE-20 | `src/catalogo/candidates/review.js`, `prepareSilverReview`, montagem de requirements e loop após `resolveStoredEvidence`. O resolvedor retorna `text`, mas o loop só compara caminhos. Uma proposta pode associar `brandName` diferente da marca efetiva à evidência da posição correta; um complemento contendo um ano diferente também satisfaz a referência de `modelYear`. O SQL verifica estrutura/vínculos e não pode provar conteúdo dos bytes. | Vincular atributo/valor alegado ao conteúdo resolvido. Para identidade do candidato, comparar valor do adaptador com normalização fechada; para complemento/correção, exigir correspondência literal explícita delimitada. Preservar mapeamentos do descriptor para traduções de contexto, sem criar inferência semântica ampla. Testar marca e ano divergentes, valor corrigido não presente e complemento legítimo. |
+| HOST-S2 | MEDIUM / integridade de localizador, CWE-20 | `src/catalogo/candidates/review.js`, `resolveStoredEvidence`, ramo `excerpt`. `Buffer.toString('utf8')` substitui sequência incompleta por U+FFFD. Uma faixa truncada de três bytes pode produzir três bytes ao recodificar; a igualdade de comprimento passa embora texto e bytes não façam round trip. Reprodução própria em memória: resolvedor aceitou o trecho; `roundTripEqual=false`. | Decodificar UTF-8 com erro fatal ou exigir igualdade byte a byte da recodificação. Regressão com faixa cortando caractere multibyte e complemento UTF-8 válido. |
+| HOST-S3 | MEDIUM / exaustão de recursos, CWE-400 | `src/catalogo/candidates/review.js`, `byteCache` e leitura de artefatos complementares. Cada atributo admite 100 UUIDs; cada objeto Storage pode atingir 50 MiB. Cem evidências de artefatos distintos em um único atributo cabem no request de 1 MiB e podem reter aproximadamente 5 GiB no cache. Não há teto acumulado nem prazo global do preparo. | Definir orçamento operacional de artefatos/bytes acumulados, validar metadados antes de transferir e verificar bytes efetivos. Limitar consultas e duração do preparo. Testar recusa antecipada sem carregar dados grandes. Considerar também leitura do arquivo da proposta: `stat` seguido de `readFile` não limita a leitura se o arquivo crescer no intervalo. |
+
+Achados comunicados ao implementador e coordenador antes do relatório. HOST-S1 está em correção informada; ainda não foi revalidado nesta versão. Os exemplos descrevem falhas de consistência, não uma garantia contra host/administrador comprometido: a autoridade semântica continua sendo do reviewer autorizado.
+
+## Rodada 2 — recheck focal das correções
+
+O coordenador informou 15 testes host e 84 runtime/CLI PASS; o revisor leu as regressões host, sem repetir a suíte. Integração real ainda pendente.
+
+- **HOST-S1 permanece aberto:** comparação literal delimitada foi acrescentada para identidade e complementos externos, preservando tradução de cabeçalhos pelo descriptor. Porém `valueEvidenceIds` passou a permitir o próprio artefato de extração; a condição de comparação de `expectedValue` o ignora quando o UUID não é também evidência de identidade. Reprodução própria em memória, usando `silverFixture` e repositório mock: `prepareSilverReview` aceitou correção para `99.99` enquanto o localizador do campo resolvia `10,25`. Nenhuma chamada SQL foi feita; o resultado comprova a lacuna na validação host, não uma execução de promoção em banco. Correção solicitada: distinguir explicitamente mapeamento trusted de contexto de claim de identidade/valor e validar todas as claims; normalização decimal precisa ser fechada e não aceitar prefixos/sufixos numéricos.
+- **HOST-S2 corrigido por leitura:** o ramo excerpt agora usa `TextDecoder` fatal, compara round trip byte a byte e recusa NUL. A suíte contém regressões de UTF-8 cortado e NUL. A reprodução inicial de três bytes deve permanecer coberta diretamente ou por caso equivalente.
+- **HOST-S3, causa principal corrigida por leitura:** preflight soma metadados de todos os artefatos distintos, incluindo original/extração, e recusa acima de 32 objetos ou 128 MiB; tamanho individual e bytes reais são verificados. A regressão prova recusa por soma antes de ler o complemento. O guard Storage já limita cada transferência a 50 MiB/30 s. A leitura de proposta `stat` + `readFile` ainda carece do limite durante a leitura; observação comunicada ao implementador, sem ampliar o escopo para mudanças de infraestrutura.
+
+### Fechamento da rodada 2 — reprodução independente após a correção residual
+
+Execução própria em `2026-11-09T18:51:54.715Z`: `node .catalogo-local/silver-security-recheck.mjs`, **17 checks PASS**, exit 0. O script local ignorado usa `silverFixture`, repositório/Storage em memória e arquivo temporário removido ao final. Zero chamadas SQL, rede externa, parser ou persistência de revisão. Não é reexecução da suíte ampla e não substitui a integração real.
+
+- **HOST-S1 fechado no escopo reproduzido:** o caso residual de correção para `99.99` com evidência `10,25` do próprio artefato de extração agora retorna `SILVER_EVIDENCE_VALUE_MISMATCH`. A mesma proposta com `10.25` passa, conservando traduções de contexto aprovadas pelo descriptor. Claims distintas (`199.99`, `9.99`, `10.250`), ano-modelo divergente e prefixo de marca são recusados. A leitura confirma `claim: 'value'` em `valueEvidenceIds` e comparação de valor também no próprio PDF; apenas claims de contexto trusted conservam a exceção.
+- **HOST-S2 fechado:** reprodução direta com três bytes de sequência UTF-8 truncada, cuja decodificação permissiva poderia produzir U+FFFD com igual comprimento recodificado, agora é recusada. NUL também é recusado, e trecho UTF-8 multibyte válido é preservado. O código exige decodificação fatal e igualdade byte a byte.
+- **HOST-S3 fechado para os vetores reportados:** preflight recusa separadamente mais de 32 artefatos e soma acima de 128 MiB antes da leitura do complemento. Arquivo de proposta de 1 MiB passa; 1 MiB + 1 byte e UTF-8 inválido são recusados. Por leitura, o mesmo handle aberto é usado para `stat` e leituras limitadas a um buffer de 1 MiB + 1 byte, fechando a leitura ilimitada após crescimento do arquivo. Crescimento concorrente não foi simulado. Os limites existentes por transferência continuam compondo um teto finito de trabalho; não se afirma novo cancelamento global do preparo.
+
+Hashes SHA-256 dos arquivos efetivamente exercitados:
+
+| Arquivo | SHA-256 |
+|---|---|
+| `we-electric-data/src/catalogo/candidates/review.js` | `a54ee0d5da14ba24f1bb8449b78a7c9fde1dba285063ed590959c3e904dfb29d` |
+| `we-electric-data/scripts/catalogo-local.mjs` | `1bbc3da956661320ca5407a25dbbb1c0b7fa401d5df01491cd4073c5a0d7d895` |
+
+Nenhum achado residual foi reproduzido neste recheck focal. O PASS se restringe às correções e regressões acima, sem reabrir a revisão SQL já aprovada nem certificar execução futura sobre arquivos alterados.
+
+## Fronteiras conferidas por leitura
+
+- Staging recebe UUID de extração. Verifica pai/source/termos, tamanho e SHA-256 de original e envelope, reconstitui envelope canônico e adapta usando configuração aprovada carregada pelo host. A configuração de layout tem hash fixado; o caminho operacional da CLI não oferece override de descriptor, runner ou artefato.
+- A identidade de lote inclui hashes distintos de envelope e resultado canônico, descriptor e layout. O adaptador conserva o raw hash histórico e impõe limites de bruto/candidatos/saída.
+- Revisão reconstitui candidato e compara payload, hash, ordinal, identidade de lote e saída do adaptador. Revalida a cada apply; `review-check` não chama persistência. Localizadores do próprio PDF devem apontar aos itens esperados; complemento não pode vir de outro descendente do mesmo original.
+- Linhagens de evidência verificam termos/retenção/procedência. A função SQL já revisada revalida fontes sob lock e protege cabeça, idempotência, identidade, observações comparadas e atomicidade. A leitura de Storage ocorre antes da transação de escrita.
+- Repositórios exigem login local e role correspondentes; não há fallback administrativo na CLI. Parâmetros SQL são vinculados. Escritas usam uma conexão, lock timeout de 10 s e statement timeout de 60 s. Evidências sugeridas são inseridas na mesma transação e colisões de UUID são comparadas antes da revisão.
+- Storage restringe destino local, bucket privado, caminhos e redirects; não há URL livre, shell ou aquisição nova no fluxo. A inspeção integral é explícita; a saída normal é resumida. Não houve nova dependência observada nesta superfície.
+
+## Fechamento com evidências finais do implementador/coordenador
+
+Conferência documental final, sem nova execução de testes ou análise ampla:
+
+- `.catalogo-local/silver/verification.json`: **PASS em `2026-11-09T18:58:10.483Z`**, sete grupos. Registra 448 candidatos duráveis reais com reconstrução canônica integral; reuso entre runs e quatro workers com pool máximo quatro; inspeção/check/defer de três candidatos reais sem identidade canônica; propostas concorrentes/cabeça obsoleta e alteração de request com mesma chave; rollback por divergência/cancelamento/lease; promoção exclusivamente sintética pelo host e SQL, atômica, idempotente e ligada às evidências. Storage real somente leitura, principal preservado, banco temporário removido, zero parser/download/chamada paga.
+- `.claude/observability/state/last-validation.json`: **full PASS em `2026-11-09T18:58:58.183Z`**, conferido diretamente. Coletor 722 testes PASS e oito skipped, backend 81, frontend 56 e Harness 243. Scanner de segredos PASS em 177 arquivos, incluindo a superfície silver; auditoria do coletor com zero vulnerabilidades. O artefato mantém warnings de dependências de backend/frontend; este parecer delimitado não os reclassifica nem declara o repositório inteiro livre de vulnerabilidades. O full não substitui a integração SQL/Storage acima.
+- SHA-256 de `review.js` e `catalogo-local.mjs` novamente calculados após os gates finais e idênticos aos da tabela do recheck. SHA-256 da migration nova `ef6e1f6c907d37a9d30fbafba4822df43568e6152a5b78138d8e7e79e204d255` coincide com o último hash registrado pelo verificador de integração.
+
+Estas execuções de integração/full pertencem ao implementador/coordenador; o revisor executou somente os 17 checks focais descritos acima e conferiu os artefatos finais. Os antigos totais de 15 testes host e 84 runtime/CLI não são usados para este fechamento. Não há impedimento de segurança residual identificado para o incremento host integrado. Aplicação operacional ao principal e fechamento do gate pelo coordenador permanecem etapas distintas; dados reais continuam sem comprovação suficiente de identidade/ano-modelo para promoção. As quatro migrations históricas e o banco principal não foram tocados por esta revisão.

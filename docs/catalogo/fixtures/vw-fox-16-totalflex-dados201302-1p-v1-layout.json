@@ -1,0 +1,6609 @@
+{
+  "schemaVersion": 1,
+  "contractId": "vw-native-pdf-text-candidates-v1",
+  "status": "proposed_source_contract",
+  "adapter": {
+    "name": "vw-native-pdf-candidates",
+    "version": "1"
+  },
+  "policyVersion": "manufacturer-documentary-v1",
+  "layoutId": "vw-fox-16-totalflex-dados201302-1p-v1",
+  "source": {
+    "kind": "manufacturer",
+    "sourceKey": "volkswagen",
+    "sourceId": "6097a7b0-377f-4ced-b737-88e50e0a386c",
+    "url": "https://vw-digital-cdn-br.itd.vw.com.br/assets/newsroom-cdn-br-ps/Fox%201.6l.PDF",
+    "originalArtifactId": "be70b03e-1a85-4837-a643-8a6b64c311e7",
+    "originalSha256": "50fd37d2c19bc3f36cd5cde0a8c29c07fb0982b7db90f90c95fcc662f313aec4",
+    "originalByteLength": 24271,
+    "extractionArtifactId": "cedc8bb4-e588-4ea6-93f5-de3dde6cd930",
+    "extractionSha256": "de90bffc148e570f1017a07ce327270a67acf29ebeab964b596da05e2fe08349",
+    "extractionByteLength": 37220,
+    "extractorDescriptor": {
+      "baseDigest": "node@sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c",
+      "buildInputsSha256": "a16e838a2e76ff0ecd8be5f2b69ead63079d05576c0c927c95e8cafa614dbb67",
+      "id": "catalogo-pdfjs-text",
+      "imageId": "sha256:bca467484d4fc6154c22cbc5940579f4d965303e50b64f830b33757c112a78db",
+      "limits": {
+        "inputBytes": 52428800,
+        "items": 1000000,
+        "outputBytes": 16777216,
+        "pages": 500,
+        "timeoutMs": 120000
+      },
+      "outputContractVersion": 1,
+      "pdfOptions": {
+        "disableAutoFetch": true,
+        "disableFontFace": true,
+        "disableRange": true,
+        "disableStream": true,
+        "enableXfa": false,
+        "isEvalSupported": false,
+        "isImageDecoderSupported": false,
+        "isOffscreenCanvasSupported": false,
+        "stopAtErrors": true,
+        "useSystemFonts": false,
+        "useWasm": false,
+        "useWorkerFetch": false
+      },
+      "textOptions": {
+        "disableNormalization": true,
+        "includeMarkedContent": false
+      },
+      "validatorVersion": 1,
+      "version": "6.5.438",
+      "workbookParserVersion": "0.20.3"
+    },
+    "extractorDescriptorSha256": "765b572548be78b85348482dfd103c731eca747e5e70f9e982a3641bcd01a970",
+    "canonicalResultSha256": "a42a2180ce974981ef14c2323067e739d1e450630fd5a4ac09f203114bd64c94"
+  },
+  "edition": {
+    "value": "Dados Oficiais: Fevereiro/ 2013",
+    "meaning": "document_data_date",
+    "references": [
+      {
+        "pageNumber": 1,
+        "itemIndexes": [
+          114
+        ]
+      }
+    ]
+  },
+  "pageFingerprints": [
+    {
+      "pageNumber": 1,
+      "itemCount": 168,
+      "view": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "sha256": "d6d1ac63c84ff4ed8c9679dbf7a496abe424bed685370a4f8f12fe4eafc97a7c",
+      "anchors": [
+        {
+          "itemIndex": 167,
+          "text": "Ficha Técnica",
+          "transform": [
+            8.159996736,
+            0,
+            0,
+            8.159996736,
+            138.359944656,
+            727.5597089759999
+          ],
+          "width": 53.85694851801199
+        },
+        {
+          "itemIndex": 116,
+          "text": "Fox 1.6l",
+          "transform": [
+            8.169870332050559,
+            0,
+            0,
+            8.159996736,
+            358.19985671999996,
+            721.5597113759999
+          ],
+          "width": 30.591355526153077
+        },
+        {
+          "itemIndex": 117,
+          "text": "Total Flex",
+          "transform": [
+            8.169870332050559,
+            0,
+            0,
+            8.159996736,
+            354.47984242880625,
+            711.2397155039998
+          ],
+          "width": 38.14257982913296
+        },
+        {
+          "itemIndex": 4,
+          "text": "Gasolina (E22)",
+          "transform": [
+            5.76708249316608,
+            0,
+            0,
+            5.759997696,
+            306.2401484938916,
+            688.19972472
+          ],
+          "width": 38.40093711821807
+        },
+        {
+          "itemIndex": 6,
+          "text": "Etanol (E100)",
+          "transform": [
+            5.76708249316608,
+            0,
+            0,
+            5.759997696,
+            404.0408818752215,
+            688.19972472
+          ],
+          "width": 35.28094838449068
+        },
+        {
+          "itemIndex": 80,
+          "text": "Gasolina (E22)",
+          "transform": [
+            5.76708249316608,
+            0,
+            0,
+            5.759997696,
+            306.2401484938916,
+            176.279929488
+          ],
+          "width": 38.40093711821807
+        },
+        {
+          "itemIndex": 82,
+          "text": "Etanol (E100)",
+          "transform": [
+            5.76708249316608,
+            0,
+            0,
+            5.759997696,
+            404.0408818752215,
+            176.279929488
+          ],
+          "width": 35.28094838449068
+        },
+        {
+          "itemIndex": 114,
+          "text": "Dados Oficiais: Fevereiro/ 2013",
+          "transform": [
+            5.76708249316608,
+            0,
+            0,
+            5.759997696,
+            137.519944992,
+            59.159976336
+          ],
+          "width": 80.60741382873992
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "candidates": 1,
+    "fieldsPerCandidate": 64,
+    "proposalBytes": 1048576,
+    "outputBytes": 1048576
+  },
+  "blocks": [
+    {
+      "id": "vw-fox-16-totalflex-dados201302:manual",
+      "ordinal": 0,
+      "pages": [
+        1
+      ],
+      "anchor": {
+        "pageNumber": 1,
+        "itemIndexes": [
+          116,
+          117
+        ]
+      },
+      "modelYear": null,
+      "canonicalIdentity": null,
+      "canonicalPropulsion": null,
+      "subjectId": null,
+      "market": null,
+      "trim": null,
+      "identityEvidence": {
+        "brandName": [],
+        "familyName": [
+          {
+            "pageNumber": 1,
+            "itemIndexes": [
+              116
+            ]
+          }
+        ],
+        "versionName": [],
+        "engineName": [
+          {
+            "pageNumber": 1,
+            "itemIndexes": [
+              116,
+              117
+            ]
+          }
+        ],
+        "transmission": [
+          {
+            "pageNumber": 1,
+            "itemIndexes": [
+              125
+            ]
+          }
+        ]
+      },
+      "diagnostics": [
+        "MODEL_YEAR_UNEVIDENCED",
+        "TRIM_UNEVIDENCED",
+        "MARKET_UNEVIDENCED",
+        "CANONICAL_PROPULSION_UNEVIDENCED"
+      ],
+      "fields": {
+        "modelLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                167
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                116,
+                117
+              ]
+            }
+          ],
+          "expectedHeaderText": "Ficha Técnica",
+          "expectedText": "Fox 1.6l\nTotal Flex",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Fox 1.6l\nTotal Flex"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  167
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "documentDate": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                114
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                114
+              ]
+            }
+          ],
+          "expectedHeaderText": "Dados Oficiais: Fevereiro/ 2013",
+          "expectedText": "Dados Oficiais: Fevereiro/ 2013",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Dados Oficiais: Fevereiro/ 2013"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  114
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "engineGeometry": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                8
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                120
+              ]
+            }
+          ],
+          "expectedHeaderText": "Diâmetro dos cilindros x curso dos pistões (mm)",
+          "expectedText": "76,5 x 86,9",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "76,5 x 86,9"
+          },
+          "domain": null,
+          "unit": "mm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  8
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "COMPOUND_MEASUREMENT_PRESERVED"
+          ],
+          "diagnosticEvidence": {
+            "COMPOUND_MEASUREMENT_PRESERVED": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  8,
+                  120
+                ]
+              }
+            ]
+          }
+        },
+        "cylinderArrangement": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                9,
+                11
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                121
+              ]
+            }
+          ],
+          "expectedHeaderText": "Válvulas por cilindro / disposição / n°\nde cilindros",
+          "expectedText": "2 / 01 - Em linha / 4",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "2 / 01 - Em linha / 4"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "enginePosition": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                122
+              ]
+            }
+          ],
+          "expectedHeaderText": "Posição",
+          "expectedText": "Transversal a frente do eixo",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Transversal a frente do eixo"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "compressionRatio": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                23
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                123
+              ]
+            }
+          ],
+          "expectedHeaderText": "Taxa de compressão",
+          "expectedText": "12,1:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "12,1:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "mixture": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                124
+              ]
+            }
+          ],
+          "expectedHeaderText": "Formação de mistura",
+          "expectedText": "Injeção eletrônica multiponto Magnetti Marelli ME 9GV",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Injeção eletrônica multiponto Magnetti Marelli ME 9GV"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "transmission": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                28
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                125
+              ]
+            }
+          ],
+          "expectedHeaderText": "Conjunto câmbio-diferencial",
+          "expectedText": "Manual, cinco marchas à frente, acionamento por cabos",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Manual, cinco marchas à frente, acionamento por cabos"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  26
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "clutch": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                29
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                126
+              ]
+            }
+          ],
+          "expectedHeaderText": "Embreagem",
+          "expectedText": "Monodisco, acionamento hidráulico",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Monodisco, acionamento hidráulico"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  26
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "drivenWheels": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                30
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                127
+              ]
+            }
+          ],
+          "expectedHeaderText": "Rodas motrizes",
+          "expectedText": "Dianteiras",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Dianteiras"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  26
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gearRatios": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                31
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                128,
+                129
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marchas",
+          "expectedText": "1ª - 3,455:1; 2ª - 1,954:1; 3ª - 1,281:1;\n4ª - 0,927:1; 5ª - 0,740:1; ré - 3,182:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "1ª - 3,455:1; 2ª - 1,954:1; 3ª - 1,281:1;\n4ª - 0,927:1; 5ª - 0,740:1; ré - 3,182:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  26
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "differentialRatio": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                32
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                130
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relação de diferencial",
+          "expectedText": "4,188",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "4,188"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  26
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "frontSuspension": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                36
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                131,
+                132,
+                133
+              ]
+            }
+          ],
+          "expectedHeaderText": "Dianteira",
+          "expectedText": "Suspensão independente, Mc Pherson com mola integrada\nMola helicoidal\nDiâmetro da barra estabilizadora 19mm",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Suspensão independente, Mc Pherson com mola integrada\nMola helicoidal\nDiâmetro da barra estabilizadora 19mm"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "rearSuspension": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                37
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                134,
+                135,
+                136
+              ]
+            }
+          ],
+          "expectedHeaderText": "Traseira",
+          "expectedText": "Suspensão interdependente, Braço longitudinal\nMola helicoidal\n-",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Suspensão interdependente, Braço longitudinal\nMola helicoidal\n-"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "DASH_MEANING_UNRESOLVED"
+          ],
+          "diagnosticEvidence": {
+            "DASH_MEANING_UNRESOLVED": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  134,
+                  135,
+                  136
+                ]
+              }
+            ]
+          }
+        },
+        "steeringType": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                41
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                137
+              ]
+            }
+          ],
+          "expectedHeaderText": "Tipo",
+          "expectedText": "Direção Hidráulica",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Direção Hidráulica"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  39
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "steeringRatio": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                43
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                139
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relação de direção (média)",
+          "expectedText": "15,8:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "15,8:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  39
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "brakeSystem": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                46
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                141,
+                142
+              ]
+            }
+          ],
+          "expectedHeaderText": "FREIOS",
+          "expectedText": "Duplo circuito hidráulico em diagonal, servofreio a vácuo\n-",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Duplo circuito hidráulico em diagonal, servofreio a vácuo\n-"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  46
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "DASH_MEANING_UNRESOLVED"
+          ],
+          "diagnosticEvidence": {
+            "DASH_MEANING_UNRESOLVED": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  141,
+                  142
+                ]
+              }
+            ]
+          }
+        },
+        "frontBrake": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                48
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                143
+              ]
+            }
+          ],
+          "expectedHeaderText": "Dianteiros",
+          "expectedText": "Disco de freio ventilado, diâmetro de 256mm",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Disco de freio ventilado, diâmetro de 256mm"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  46
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "rearBrake": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                49
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                144
+              ]
+            }
+          ],
+          "expectedHeaderText": "Traseiros",
+          "expectedText": "Tambor de freio com regulagem autom, diâmetro de 200mm",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Tambor de freio com regulagem autom, diâmetro de 200mm"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  46
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "wheelsAndTyres": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                51
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                145
+              ]
+            }
+          ],
+          "expectedHeaderText": "RODAS E PNEUS",
+          "expectedText": "Roda de aço 6JX15 com Pneu 195/55 R15",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Roda de aço 6JX15 com Pneu 195/55 R15"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  51
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "width": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                55
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                147
+              ]
+            }
+          ],
+          "expectedHeaderText": "Largura (sem / com espelho retrovisor)",
+          "expectedText": "1641 / 1901",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "1641 / 1901"
+          },
+          "domain": null,
+          "unit": "mm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  52
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  52
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "COMPOUND_MEASUREMENT_PRESERVED"
+          ],
+          "diagnosticEvidence": {
+            "COMPOUND_MEASUREMENT_PRESERVED": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  55,
+                  147
+                ]
+              }
+            ]
+          }
+        },
+        "track": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                58
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                150
+              ]
+            }
+          ],
+          "expectedHeaderText": "Bitola dianteira/traseira",
+          "expectedText": "1425 / 1422",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "1425 / 1422"
+          },
+          "domain": null,
+          "unit": "mm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  52
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  52
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "COMPOUND_MEASUREMENT_PRESERVED"
+          ],
+          "diagnosticEvidence": {
+            "COMPOUND_MEASUREMENT_PRESERVED": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  58,
+                  150
+                ]
+              }
+            ]
+          }
+        },
+        "towedWeight": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                76
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                159
+              ]
+            }
+          ],
+          "expectedHeaderText": "Peso máximo rebocável com freio/sem freio",
+          "expectedText": "400/400",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "400/400"
+          },
+          "domain": null,
+          "unit": "kg",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  72
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  72
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "COMPOUND_MEASUREMENT_PRESERVED"
+          ],
+          "diagnosticEvidence": {
+            "COMPOUND_MEASUREMENT_PRESERVED": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  76,
+                  159
+                ]
+              }
+            ]
+          }
+        },
+        "serviceInterval": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                106
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                160
+              ]
+            }
+          ],
+          "expectedHeaderText": "Revisões, km",
+          "expectedText": "10.000 km ou 6 meses",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "10.000 km ou 6 meses"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  104
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "footnote": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  110
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "FOOTNOTE_ROW_ASSOCIATION_UNRESOLVED"
+          ],
+          "diagnosticEvidence": {
+            "FOOTNOTE_ROW_ASSOCIATION_UNRESOLVED": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  110
+                ]
+              }
+            ]
+          }
+        },
+        "engineOilChange": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                107
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                161
+              ]
+            }
+          ],
+          "expectedHeaderText": "Troca de óleo do motor, km/tempo",
+          "expectedText": "10.000 / 6 meses",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "10.000 / 6 meses"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  104
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "footnote": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  110
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "FOOTNOTE_ROW_ASSOCIATION_UNRESOLVED"
+          ],
+          "diagnosticEvidence": {
+            "FOOTNOTE_ROW_ASSOCIATION_UNRESOLVED": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  110
+                ]
+              }
+            ]
+          }
+        },
+        "transmissionOilChange": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                108
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                162
+              ]
+            }
+          ],
+          "expectedHeaderText": "Troca de óleo da transmissão",
+          "expectedText": "Não requerido (apenas verificação de nível a cada 10.000 / 6 meses)",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Não requerido (apenas verificação de nível a cada 10.000 / 6 meses)"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  104
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "footnote": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  110
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "FOOTNOTE_ROW_ASSOCIATION_UNRESOLVED"
+          ],
+          "diagnosticEvidence": {
+            "FOOTNOTE_ROW_ASSOCIATION_UNRESOLVED": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  110
+                ]
+              }
+            ]
+          }
+        },
+        "severeUseNote": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                104
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                110
+              ]
+            }
+          ],
+          "expectedHeaderText": "MANUTENÇÃO",
+          "expectedText": "* No caso de uso severo, a cada 5.000 km ou 6 meses prevalecendo o que ocorrer primeiro. (Para mairores informações consulte o Manual do Proprietário)",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "* No caso de uso severo, a cada 5.000 km ou 6 meses prevalecendo o que ocorrer primeiro. (Para mairores informações consulte o Manual do Proprietário)"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  104
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "footnote": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  110
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "FOOTNOTE_ROW_ASSOCIATION_UNRESOLVED"
+          ],
+          "diagnosticEvidence": {
+            "FOOTNOTE_ROW_ASSOCIATION_UNRESOLVED": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  110
+                ]
+              }
+            ]
+          }
+        },
+        "warranty": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                112
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                163,
+                164,
+                165
+              ]
+            }
+          ],
+          "expectedHeaderText": "GARANTIA",
+          "expectedText": "1 ano veículo todo\n3 anos para motor e transmissão\n5 anos para perfuração de chapa por corrosão",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "1 ano veículo todo\n3 anos para motor e transmissão\n5 anos para perfuração de chapa por corrosão"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  112
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "displacement": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                7
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                119
+              ]
+            }
+          ],
+          "expectedHeaderText": "Cilindrada (cm³)",
+          "expectedText": "1598",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(1598)$",
+            "capture": 1,
+            "expectedValue": "1598"
+          },
+          "domain": null,
+          "unit": "cm³",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  7
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "turningDiameter": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                42
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                138
+              ]
+            }
+          ],
+          "expectedHeaderText": "Diâmetro de giro do veículo (m)",
+          "expectedText": "11,2",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(11,2)$",
+            "capture": 1,
+            "expectedValue": "11.2"
+          },
+          "domain": null,
+          "unit": "m",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  39
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  42
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "steeringTurns": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                44
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                140
+              ]
+            }
+          ],
+          "expectedHeaderText": "Voltas no volante (batente a batente)",
+          "expectedText": "2,9",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(2,9)$",
+            "capture": 1,
+            "expectedValue": "2.9"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  39
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "length": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                54
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                146
+              ]
+            }
+          ],
+          "expectedHeaderText": "Comprimento",
+          "expectedText": "3823",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(3823)$",
+            "capture": 1,
+            "expectedValue": "3823"
+          },
+          "domain": null,
+          "unit": "mm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  52
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  52
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "roofHeight": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                56
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                148
+              ]
+            }
+          ],
+          "expectedHeaderText": "Altura (teto)",
+          "expectedText": "1543",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(1543)$",
+            "capture": 1,
+            "expectedValue": "1543"
+          },
+          "domain": null,
+          "unit": "mm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  52
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  52
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "wheelbase": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                57
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                149
+              ]
+            }
+          ],
+          "expectedHeaderText": "Distância entre eixos",
+          "expectedText": "2465",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(2465)$",
+            "capture": 1,
+            "expectedValue": "2465"
+          },
+          "domain": null,
+          "unit": "mm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  52
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  52
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "dragCoefficient": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                62
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                151
+              ]
+            }
+          ],
+          "expectedHeaderText": "Coeficiente aerodinâmico (Cw)",
+          "expectedText": "0,353",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(0,353)$",
+            "capture": 1,
+            "expectedValue": "0.353"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  60
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "frontalArea": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                63
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                152
+              ]
+            }
+          ],
+          "expectedHeaderText": "Área frontal (m²)",
+          "expectedText": "2,17",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(2,17)$",
+            "capture": 1,
+            "expectedValue": "2.17"
+          },
+          "domain": null,
+          "unit": "m²",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  60
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  63
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "dragArea": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                64
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                153
+              ]
+            }
+          ],
+          "expectedHeaderText": "Cw x A (m²)",
+          "expectedText": "0,766",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(0,766)$",
+            "capture": 1,
+            "expectedValue": "0.766"
+          },
+          "domain": null,
+          "unit": "m²",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  60
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  64
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "luggageCapacity": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                68
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                154
+              ]
+            }
+          ],
+          "expectedHeaderText": "Porta-malas, conforme ISO 3832 (V210)",
+          "expectedText": "260",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(260)$",
+            "capture": 1,
+            "expectedValue": "260"
+          },
+          "domain": null,
+          "unit": "litros",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null,
+            "standard": "ISO 3832 (V210)"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  66
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  66
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  68
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "fuelCapacity": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                69
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                155
+              ]
+            }
+          ],
+          "expectedHeaderText": "Tanque de Combustível",
+          "expectedText": "50",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(50)$",
+            "capture": 1,
+            "expectedValue": "50"
+          },
+          "domain": null,
+          "unit": "litros",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  66
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  66
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "coldStartCapacity": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                70
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                156
+              ]
+            }
+          ],
+          "expectedHeaderText": "Reservatório de Partida a Frio",
+          "expectedText": "0,7",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(0,7)$",
+            "capture": 1,
+            "expectedValue": "0.7"
+          },
+          "domain": null,
+          "unit": "litros",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  66
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  66
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "runningOrderWeight": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                74
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                157
+              ]
+            }
+          ],
+          "expectedHeaderText": "Em ordem de marcha",
+          "expectedText": "1059",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(1059)$",
+            "capture": 1,
+            "expectedValue": "1059"
+          },
+          "domain": null,
+          "unit": "kg",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  72
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  72
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "payload": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                75
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                158
+              ]
+            }
+          ],
+          "expectedHeaderText": "Carga útil",
+          "expectedText": "440",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(440)$",
+            "capture": 1,
+            "expectedValue": "440"
+          },
+          "domain": null,
+          "unit": "kg",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": null,
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  72
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  72
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "fuelE22": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                4
+              ]
+            }
+          ],
+          "expectedHeaderText": "Combustível",
+          "expectedText": "Gasolina (E22)",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Gasolina (E22)"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Gasolina (E22)",
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  4
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "powerPrimaryE22": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                13
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                15
+              ]
+            }
+          ],
+          "expectedHeaderText": "Potência máxima - kW (cv) / rpm (NBR ISO 1585)",
+          "expectedText": "74 (101) / 5250",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(74) \\(101\\) / 5250$",
+            "capture": 1,
+            "expectedValue": "74"
+          },
+          "domain": null,
+          "unit": "kW",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Gasolina (E22)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  4
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "powerSecondaryE22": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                13
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                15
+              ]
+            }
+          ],
+          "expectedHeaderText": "Potência máxima - kW (cv) / rpm (NBR ISO 1585)",
+          "expectedText": "74 (101) / 5250",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^74 \\((101)\\) / 5250$",
+            "capture": 1,
+            "expectedValue": "101"
+          },
+          "domain": null,
+          "unit": "cv",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Gasolina (E22)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  4
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "powerSpeedE22": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                13
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                15
+              ]
+            }
+          ],
+          "expectedHeaderText": "Potência máxima - kW (cv) / rpm (NBR ISO 1585)",
+          "expectedText": "74 (101) / 5250",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^74 \\(101\\) / (5250)$",
+            "capture": 1,
+            "expectedValue": "5250"
+          },
+          "domain": null,
+          "unit": "rpm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Gasolina (E22)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  4
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "torquePrimaryE22": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "expectedHeaderText": "Torque máximo - Nm (kgfm) / rpm (NBR ISO 1585)",
+          "expectedText": "151 (15,4) / 2500",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(151) \\(15,4\\) / 2500$",
+            "capture": 1,
+            "expectedValue": "151"
+          },
+          "domain": null,
+          "unit": "Nm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Gasolina (E22)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  4
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "torqueSecondaryE22": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "expectedHeaderText": "Torque máximo - Nm (kgfm) / rpm (NBR ISO 1585)",
+          "expectedText": "151 (15,4) / 2500",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^151 \\((15,4)\\) / 2500$",
+            "capture": 1,
+            "expectedValue": "15.4"
+          },
+          "domain": null,
+          "unit": "kgfm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Gasolina (E22)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  4
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "torqueSpeedE22": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "expectedHeaderText": "Torque máximo - Nm (kgfm) / rpm (NBR ISO 1585)",
+          "expectedText": "151 (15,4) / 2500",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^151 \\(15,4\\) / (2500)$",
+            "capture": 1,
+            "expectedValue": "2500"
+          },
+          "domain": null,
+          "unit": "rpm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Gasolina (E22)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  4
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "accelerationTo100KmhE22": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                83
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                85
+              ]
+            }
+          ],
+          "expectedHeaderText": "Aceleração 0-100 km/h (s)",
+          "expectedText": "10,8",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(10,8)$",
+            "capture": 1,
+            "expectedValue": "10.8"
+          },
+          "domain": null,
+          "unit": "s",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Gasolina (E22)",
+            "scenario": "Aceleração 0-100 km/h (s)",
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  78
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  83
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  80
+                ]
+              }
+            ],
+            "scenario": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  83
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "accelerationTo1000mE22": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                88
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                90
+              ]
+            }
+          ],
+          "expectedHeaderText": "Aceleração 0-1.000 m (s)",
+          "expectedText": "32,7",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(32,7)$",
+            "capture": 1,
+            "expectedValue": "32.7"
+          },
+          "domain": null,
+          "unit": "s",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Gasolina (E22)",
+            "scenario": "Aceleração 0-1.000 m (s)",
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  78
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  88
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  80
+                ]
+              }
+            ],
+            "scenario": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  88
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "recoveryInFifthE22": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                93
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                95
+              ]
+            }
+          ],
+          "expectedHeaderText": "Retomada 80-120 km/h, 5a. (s)",
+          "expectedText": "15,6",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(15,6)$",
+            "capture": 1,
+            "expectedValue": "15.6"
+          },
+          "domain": null,
+          "unit": "s",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Gasolina (E22)",
+            "scenario": "Retomada 80-120 km/h, 5a. (s)",
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  78
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  93
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  80
+                ]
+              }
+            ],
+            "scenario": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  93
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "topSpeedE22": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                98
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                100
+              ]
+            }
+          ],
+          "expectedHeaderText": "Velocidade máxima (km/h)",
+          "expectedText": "183",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(183)$",
+            "capture": 1,
+            "expectedValue": "183"
+          },
+          "domain": null,
+          "unit": "km/h",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Gasolina (E22)",
+            "scenario": "Velocidade máxima (km/h)",
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  78
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  98
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  80
+                ]
+              }
+            ],
+            "scenario": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  98
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "fuelE100": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                6
+              ]
+            }
+          ],
+          "expectedHeaderText": "Combustível",
+          "expectedText": "Etanol (E100)",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Etanol (E100)"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Etanol (E100)",
+            "scenario": null,
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "powerPrimaryE100": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                13
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                17
+              ]
+            }
+          ],
+          "expectedHeaderText": "Potência máxima - kW (cv) / rpm (NBR ISO 1585)",
+          "expectedText": "76 (104) / 5250",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(76) \\(104\\) / 5250$",
+            "capture": 1,
+            "expectedValue": "76"
+          },
+          "domain": null,
+          "unit": "kW",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Etanol (E100)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "powerSecondaryE100": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                13
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                17
+              ]
+            }
+          ],
+          "expectedHeaderText": "Potência máxima - kW (cv) / rpm (NBR ISO 1585)",
+          "expectedText": "76 (104) / 5250",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^76 \\((104)\\) / 5250$",
+            "capture": 1,
+            "expectedValue": "104"
+          },
+          "domain": null,
+          "unit": "cv",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Etanol (E100)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "powerSpeedE100": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                13
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                17
+              ]
+            }
+          ],
+          "expectedHeaderText": "Potência máxima - kW (cv) / rpm (NBR ISO 1585)",
+          "expectedText": "76 (104) / 5250",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^76 \\(104\\) / (5250)$",
+            "capture": 1,
+            "expectedValue": "5250"
+          },
+          "domain": null,
+          "unit": "rpm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Etanol (E100)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "torquePrimaryE100": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "expectedHeaderText": "Torque máximo - Nm (kgfm) / rpm (NBR ISO 1585)",
+          "expectedText": "153 (15,6) / 2500",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(153) \\(15,6\\) / 2500$",
+            "capture": 1,
+            "expectedValue": "153"
+          },
+          "domain": null,
+          "unit": "Nm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Etanol (E100)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "torqueSecondaryE100": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "expectedHeaderText": "Torque máximo - Nm (kgfm) / rpm (NBR ISO 1585)",
+          "expectedText": "153 (15,6) / 2500",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^153 \\((15,6)\\) / 2500$",
+            "capture": 1,
+            "expectedValue": "15.6"
+          },
+          "domain": null,
+          "unit": "kgfm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Etanol (E100)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "torqueSpeedE100": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "expectedHeaderText": "Torque máximo - Nm (kgfm) / rpm (NBR ISO 1585)",
+          "expectedText": "153 (15,6) / 2500",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^153 \\(15,6\\) / (2500)$",
+            "capture": 1,
+            "expectedValue": "2500"
+          },
+          "domain": null,
+          "unit": "rpm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Etanol (E100)",
+            "scenario": null,
+            "cycle": null,
+            "standard": "NBR ISO 1585"
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "standard": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "accelerationTo100KmhE100": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                83
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                87
+              ]
+            }
+          ],
+          "expectedHeaderText": "Aceleração 0-100 km/h (s)",
+          "expectedText": "10,5",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(10,5)$",
+            "capture": 1,
+            "expectedValue": "10.5"
+          },
+          "domain": null,
+          "unit": "s",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Etanol (E100)",
+            "scenario": "Aceleração 0-100 km/h (s)",
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  78
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  83
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  82
+                ]
+              }
+            ],
+            "scenario": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  83
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "accelerationTo1000mE100": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                88
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                92
+              ]
+            }
+          ],
+          "expectedHeaderText": "Aceleração 0-1.000 m (s)",
+          "expectedText": "32,4",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(32,4)$",
+            "capture": 1,
+            "expectedValue": "32.4"
+          },
+          "domain": null,
+          "unit": "s",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Etanol (E100)",
+            "scenario": "Aceleração 0-1.000 m (s)",
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  78
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  88
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  82
+                ]
+              }
+            ],
+            "scenario": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  88
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "recoveryInFifthE100": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                93
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                97
+              ]
+            }
+          ],
+          "expectedHeaderText": "Retomada 80-120 km/h, 5a. (s)",
+          "expectedText": "15,3",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(15,3)$",
+            "capture": 1,
+            "expectedValue": "15.3"
+          },
+          "domain": null,
+          "unit": "s",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Etanol (E100)",
+            "scenario": "Retomada 80-120 km/h, 5a. (s)",
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  78
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  93
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  82
+                ]
+              }
+            ],
+            "scenario": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  93
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "topSpeedE100": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                98
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                102
+              ]
+            }
+          ],
+          "expectedHeaderText": "Velocidade máxima (km/h)",
+          "expectedText": "184",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "pattern": "^(184)$",
+            "capture": 1,
+            "expectedValue": "184"
+          },
+          "domain": null,
+          "unit": "km/h",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "scope": "document",
+            "fuel": "Etanol (E100)",
+            "scenario": "Velocidade máxima (km/h)",
+            "cycle": null
+          },
+          "contextEvidence": {
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  78
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  98
+                ]
+              }
+            ],
+            "fuel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  82
+                ]
+              }
+            ],
+            "scenario": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  98
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        }
+      }
+    }
+  ],
+  "totals": {
+    "items": 168,
+    "nonWhitespaceItems": 125,
+    "whitespaceItems": 43,
+    "fieldsPerCandidate": 64,
+    "decimalFieldsPerCandidate": 34
+  },
+  "items": {
+    "1/0": {
+      "text": "MOTOR",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        695.639721744
+      ],
+      "width": 21.563841289184715
+    },
+    "1/1": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        688.19972472
+      ],
+      "width": 0
+    },
+    "1/2": {
+      "text": "Combustível",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        688.19972472
+      ],
+      "width": 32.24028986704472
+    },
+    "1/3": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        169.76023485904471,
+        688.19972472
+      ],
+      "width": 136.31230409280002
+    },
+    "1/4": {
+      "text": "Gasolina (E22)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        306.2401484938916,
+        688.19972472
+      ],
+      "width": 38.40093711821807
+    },
+    "1/5": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        344.6410856121095,
+        688.19972472
+      ],
+      "width": 59.32684799999997
+    },
+    "1/6": {
+      "text": "Etanol (E100)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        404.0408818752215,
+        688.19972472
+      ],
+      "width": 35.28094838449068
+    },
+    "1/7": {
+      "text": "Cilindrada (cm³)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        680.8797276479999
+      ],
+      "width": 40.92132868082538
+    },
+    "1/8": {
+      "text": "Diâmetro dos cilindros x curso dos pistões (mm)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        673.5597305759999
+      ],
+      "width": 122.76220971186322
+    },
+    "1/9": {
+      "text": "Válvulas por cilindro / disposição / n°",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        666.2397335039998
+      ],
+      "width": 96.37578869411301
+    },
+    "1/10": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        233.89573368611286,
+        666.2397335039998
+      ],
+      "width": 0.3447296063999723
+    },
+    "1/11": {
+      "text": "de cilindros",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        234.24088717186726,
+        666.2397335039998
+      ],
+      "width": 29.04399012313078
+    },
+    "1/12": {
+      "text": "Posição",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        658.9197364319997
+      ],
+      "width": 20.486500659483593
+    },
+    "1/13": {
+      "text": "Potência máxima - kW (cv) / rpm (NBR ISO 1585)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        651.5997393599997
+      ],
+      "width": 127.20276738269018
+    },
+    "1/14": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        264.72271237469016,
+        651.5997393599997
+      ],
+      "width": 40.989196800000045
+    },
+    "1/15": {
+      "text": "74 (101) / 5250",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        305.7623094709088,
+        651.5997393599997
+      ],
+      "width": 39.20402718689858
+    },
+    "1/16": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        344.96633665780735,
+        651.5997393599997
+      ],
+      "width": 56.963519999999946
+    },
+    "1/17": {
+      "text": "76 (104) / 5250",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        401.99989897397325,
+        651.5997393599997
+      ],
+      "width": 39.207509637739726
+    },
+    "1/18": {
+      "text": "Torque máximo - Nm (kgfm) / rpm (NBR ISO 1585)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        644.2797422879996
+      ],
+      "width": 129.9631800224103
+    },
+    "1/19": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        267.48312501441006,
+        644.2797422879996
+      ],
+      "width": 35.83549440000003
+    },
+    "1/20": {
+      "text": "151 (15,4) / 2500",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        303.3626827206933,
+        644.2797422879996
+      ],
+      "width": 44.00363579991952
+    },
+    "1/21": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        347.3663185206128,
+        644.2797422879996
+      ],
+      "width": 52.169414399999944
+    },
+    "1/22": {
+      "text": "153 (15,6) / 2500",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        399.59988040689166,
+        644.2797422879996
+      ],
+      "width": 44.007529848719834
+    },
+    "1/23": {
+      "text": "Taxa de compressão",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        636.9597452159995
+      ],
+      "width": 53.846926680000635
+    },
+    "1/24": {
+      "text": "Formação de mistura",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        629.6397481439996
+      ],
+      "width": 54.44738008985852
+    },
+    "1/25": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        615.1197539519995
+      ],
+      "width": 0
+    },
+    "1/26": {
+      "text": "TRANSMISSÃO",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        615.1197539519995
+      ],
+      "width": 42.646825719934824
+    },
+    "1/27": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        607.6797569279995
+      ],
+      "width": 0
+    },
+    "1/28": {
+      "text": "Conjunto câmbio-diferencial",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        607.6797569279995
+      ],
+      "width": 71.48117953973303
+    },
+    "1/29": {
+      "text": "Embreagem",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        600.3597598559994
+      ],
+      "width": 31.564416069083993
+    },
+    "1/30": {
+      "text": "Rodas motrizes",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        585.7197657119995
+      ],
+      "width": 40.08398006790802
+    },
+    "1/31": {
+      "text": "Relações de marchas",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        578.3997686399994
+      ],
+      "width": 55.923971786302495
+    },
+    "1/32": {
+      "text": "Relação de diferencial",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        563.7597744959994
+      ],
+      "width": 57.080743890719816
+    },
+    "1/33": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        549.2397803039994
+      ],
+      "width": 0
+    },
+    "1/34": {
+      "text": "SUSPENSÃO",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        549.2397803039994
+      ],
+      "width": 36.28683333959169
+    },
+    "1/35": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        541.7997832799994
+      ],
+      "width": 0
+    },
+    "1/36": {
+      "text": "Dianteira",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        541.7997832799994
+      ],
+      "width": 23.006948433844105
+    },
+    "1/37": {
+      "text": "Traseira",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        512.5197949919994
+      ],
+      "width": 20.967378463961886
+    },
+    "1/38": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        483.35980665599936
+      ],
+      "width": 0
+    },
+    "1/39": {
+      "text": "DIREÇÃO",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        483.35980665599936
+      ],
+      "width": 26.686807393008667
+    },
+    "1/40": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        475.9198096319994
+      ],
+      "width": 0
+    },
+    "1/41": {
+      "text": "Tipo",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        475.9198096319994
+      ],
+      "width": 11.0065063503282
+    },
+    "1/42": {
+      "text": "Diâmetro de giro do veículo (m)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        461.2798154879994
+      ],
+      "width": 80.76178356346273
+    },
+    "1/43": {
+      "text": "Relação de direção (média)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        453.9598184159994
+      ],
+      "width": 70.92132155204504
+    },
+    "1/44": {
+      "text": "Voltas no volante (batente a batente)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        446.6398213439994
+      ],
+      "width": 94.68093835236924
+    },
+    "1/45": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        432.11982715199946
+      ],
+      "width": 0
+    },
+    "1/46": {
+      "text": "FREIOS",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        432.11982715199946
+      ],
+      "width": 21.366668372005314
+    },
+    "1/47": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        402.71983891199943
+      ],
+      "width": 0
+    },
+    "1/48": {
+      "text": "Dianteiros",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        402.71983891199943
+      ],
+      "width": 25.92399066262993
+    },
+    "1/49": {
+      "text": "Traseiros",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        388.0798447679995
+      ],
+      "width": 23.88442069274771
+    },
+    "1/50": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        373.55985057599946
+      ],
+      "width": 0
+    },
+    "1/51": {
+      "text": "RODAS E PNEUS",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        373.55985057599946
+      ],
+      "width": 47.526696551419484
+    },
+    "1/52": {
+      "text": "DIMENSÕES EXTERNAS (mm)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        344.2798622879995
+      ],
+      "width": 83.28096675504253
+    },
+    "1/53": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        336.8398652639995
+      ],
+      "width": 0
+    },
+    "1/54": {
+      "text": "Comprimento",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        336.8398652639995
+      ],
+      "width": 34.64693381292415
+    },
+    "1/55": {
+      "text": "Largura (sem / com espelho retrovisor)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        329.51986819199954
+      ],
+      "width": 99.48307980009785
+    },
+    "1/56": {
+      "text": "Altura (teto)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        322.19987111999956
+      ],
+      "width": 30.001350107947843
+    },
+    "1/57": {
+      "text": "Distância entre eixos",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        314.8798740479995
+      ],
+      "width": 53.403999317579974
+    },
+    "1/58": {
+      "text": "Bitola dianteira/traseira",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        307.55987697599954
+      ],
+      "width": 58.64786183285127
+    },
+    "1/59": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        293.0398827839996
+      ],
+      "width": 0
+    },
+    "1/60": {
+      "text": "AERODINÂMICA",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        293.0398827839996
+      ],
+      "width": 45.44385726887088
+    },
+    "1/61": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        285.59988575999955
+      ],
+      "width": 0
+    },
+    "1/62": {
+      "text": "Coeficiente aerodinâmico (Cw)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        285.59988575999955
+      ],
+      "width": 78.60133648455817
+    },
+    "1/63": {
+      "text": "Área frontal (m²)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        278.2798886879996
+      ],
+      "width": 41.881790433290504
+    },
+    "1/64": {
+      "text": "Cw x A (m²)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        270.9598916159996
+      ],
+      "width": 30.12090763929072
+    },
+    "1/65": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        256.4398974239996
+      ],
+      "width": 0
+    },
+    "1/66": {
+      "text": "CAPACIDADES (litros)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        256.4398974239996
+      ],
+      "width": 61.20137741231437
+    },
+    "1/67": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        249.239900304
+      ],
+      "width": 0
+    },
+    "1/68": {
+      "text": "Porta-malas, conforme ISO 3832 (V210)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        249.239900304
+      ],
+      "width": 103.08224397629067
+    },
+    "1/69": {
+      "text": "Tanque de Combustível",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        242.279903088
+      ],
+      "width": 61.40030072553653
+    },
+    "1/70": {
+      "text": "Reservatório de Partida a Frio",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        234.95990601600002
+      ],
+      "width": 76.88829922717517
+    },
+    "1/71": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        220.31991187199998
+      ],
+      "width": 0
+    },
+    "1/72": {
+      "text": "PESOS (kg)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        220.31991187199998
+      ],
+      "width": 31.920924496202108
+    },
+    "1/73": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        212.879914848
+      ],
+      "width": 0
+    },
+    "1/74": {
+      "text": "Em ordem de marcha",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        212.879914848
+      ],
+      "width": 55.527377527958066
+    },
+    "1/75": {
+      "text": "Carga útil",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        205.559917776
+      ],
+      "width": 24.680744299287586
+    },
+    "1/76": {
+      "text": "Peso máximo rebocável com freio/sem freio",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        198.239920704
+      ],
+      "width": 112.04782082470986
+    },
+    "1/77": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        183.719926512
+      ],
+      "width": 0
+    },
+    "1/78": {
+      "text": "DESEMPENHO",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        183.719926512
+      ],
+      "width": 41.206828878205755
+    },
+    "1/79": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        306.2401484938916,
+        176.279929488
+      ],
+      "width": 0
+    },
+    "1/80": {
+      "text": "Gasolina (E22)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        306.2401484938916,
+        176.279929488
+      ],
+      "width": 38.40093711821807
+    },
+    "1/81": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        344.6410856121095,
+        176.279929488
+      ],
+      "width": 59.32684799999997
+    },
+    "1/82": {
+      "text": "Etanol (E100)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        404.0408818752215,
+        176.279929488
+      ],
+      "width": 35.28094838449068
+    },
+    "1/83": {
+      "text": "Aceleração 0-100 km/h (s)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.51994499199998,
+        168.95993241600002
+      ],
+      "width": 67.68176230527213
+    },
+    "1/84": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        205.201707297272,
+        168.95993241600002
+      ],
+      "width": 114.45735695296015
+    },
+    "1/85": {
+      "text": "10,8",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        319.7998009600285,
+        168.95993241600002
+      ],
+      "width": 11.246531573972993
+    },
+    "1/86": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        331.0463325340016,
+        168.95993241600002
+      ],
+      "width": 84.889152
+    },
+    "1/87": {
+      "text": "10,5",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        416.0398641935353,
+        168.95993241600002
+      ],
+      "width": 11.246531573973106
+    },
+    "1/88": {
+      "text": "Aceleração 0-1.000 m (s)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        161.639935344
+      ],
+      "width": 64.80176598049013
+    },
+    "1/89": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        202.32171097249005,
+        161.639935344
+      ],
+      "width": 117.33381638464013
+    },
+    "1/90": {
+      "text": "32,7",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        319.7998009600285,
+        161.639935344
+      ],
+      "width": 11.246531573972993
+    },
+    "1/91": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        331.0463325340016,
+        161.639935344
+      ],
+      "width": 84.889152
+    },
+    "1/92": {
+      "text": "32,4",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        416.0398641935353,
+        161.639935344
+      ],
+      "width": 11.246531573973106
+    },
+    "1/93": {
+      "text": "Retomada 80-120 km/h, 5a. (s)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        154.31993827200003
+      ],
+      "width": 79.92133802724639
+    },
+    "1/94": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        217.44128301924633,
+        154.31993827200003
+      ],
+      "width": 102.23281252480022
+    },
+    "1/95": {
+      "text": "15,6",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        319.7998009600285,
+        154.31993827200003
+      ],
+      "width": 11.246531573972993
+    },
+    "1/96": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        331.0463325340016,
+        154.31993827200003
+      ],
+      "width": 84.889152
+    },
+    "1/97": {
+      "text": "15,3",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        416.0398641935353,
+        154.31993827200003
+      ],
+      "width": 11.246531573973106
+    },
+    "1/98": {
+      "text": "Velocidade máxima (km/h)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        146.99994120000002
+      ],
+      "width": 68.16088244141655
+    },
+    "1/99": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        205.6808274334164,
+        146.99994120000002
+      ],
+      "width": 114.69782521920014
+    },
+    "1/100": {
+      "text": "183",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        320.51968504207474,
+        146.99994120000002
+      ],
+      "width": 9.686524859785658
+    },
+    "1/101": {
+      "text": " ",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        330.2062099018604,
+        146.99994120000002
+      ],
+      "width": 86.44723200000006
+    },
+    "1/102": {
+      "text": "184",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        416.7597373757956,
+        146.99994120000002
+      ],
+      "width": 9.686524859785658
+    },
+    "1/103": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        132.479947008
+      ],
+      "width": 0
+    },
+    "1/104": {
+      "text": "MANUTENÇÃO",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        132.479947008
+      ],
+      "width": 41.806803499107765
+    },
+    "1/105": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        125.03994998400002
+      ],
+      "width": 0
+    },
+    "1/106": {
+      "text": "Revisões, km",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        125.03994998400002
+      ],
+      "width": 34.68397987840631
+    },
+    "1/107": {
+      "text": "Troca de óleo do motor, km/tempo",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        117.71995291200002
+      ],
+      "width": 87.927408561524
+    },
+    "1/108": {
+      "text": "Troca de óleo da transmissão",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        110.39995584000003
+      ],
+      "width": 75.80738897525856
+    },
+    "1/109": {
+      "text": "",
+      "transform": [
+        4.685660925734879,
+        0,
+        0,
+        4.679998127999999,
+        137.39994504,
+        95.87996164799999
+      ],
+      "width": 0
+    },
+    "1/110": {
+      "text": "* No caso de uso severo, a cada 5.000 km ou 6 meses prevalecendo o que ocorrer primeiro. (Para mairores informações consulte o Manual do Proprietário)",
+      "transform": [
+        4.685660925734879,
+        0,
+        0,
+        4.679998127999999,
+        137.39994504,
+        95.87996164799999
+      ],
+      "width": 327.36213051721796
+    },
+    "1/111": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        88.559964576
+      ],
+      "width": 0
+    },
+    "1/112": {
+      "text": "GARANTIA",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        88.559964576
+      ],
+      "width": 30.083851798603717
+    },
+    "1/113": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        59.159976336
+      ],
+      "width": 0
+    },
+    "1/114": {
+      "text": "Dados Oficiais: Fevereiro/ 2013",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        137.519944992,
+        59.159976336
+      ],
+      "width": 80.60741382873992
+    },
+    "1/115": {
+      "text": "",
+      "transform": [
+        8.169870332050559,
+        0,
+        0,
+        8.159996736,
+        358.19985671999996,
+        721.5597113759999
+      ],
+      "width": 0
+    },
+    "1/116": {
+      "text": "Fox 1.6l",
+      "transform": [
+        8.169870332050559,
+        0,
+        0,
+        8.159996736,
+        358.19985671999996,
+        721.5597113759999
+      ],
+      "width": 30.591355526153077
+    },
+    "1/117": {
+      "text": "Total Flex",
+      "transform": [
+        8.169870332050559,
+        0,
+        0,
+        8.159996736,
+        354.47984242880625,
+        711.2397155039998
+      ],
+      "width": 38.14257982913296
+    },
+    "1/118": {
+      "text": "",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        367.079853168,
+        681.119727552
+      ],
+      "width": 0
+    },
+    "1/119": {
+      "text": "1598",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        367.079853168,
+        681.119727552
+      ],
+      "width": 12.926538356578376
+    },
+    "1/120": {
+      "text": "76,5 x 86,9",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        359.2798540714009,
+        673.79973048
+      ],
+      "width": 28.52658853169516
+    },
+    "1/121": {
+      "text": "2 / 01 - Em linha / 4",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        348.71988548539,
+        666.4797334079999
+      ],
+      "width": 49.64704618996042
+    },
+    "1/122": {
+      "text": "Transversal a frente do eixo",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        337.7998747353961,
+        659.1597363359998
+      ],
+      "width": 71.36797246588021
+    },
+    "1/123": {
+      "text": "12,1:1",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        365.5199174273746,
+        637.1997451199998
+      ],
+      "width": 16.046551784953156
+    },
+    "1/124": {
+      "text": "Injeção eletrônica multiponto Magnetti Marelli ME 9GV",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        304.5598530154101,
+        629.8797480479998
+      ],
+      "width": 138.0077635084376
+    },
+    "1/125": {
+      "text": "Manual, cinco marchas à frente, acionamento por cabos",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        301.7998534891104,
+        607.9197568319997
+      ],
+      "width": 143.52520796840935
+    },
+    "1/126": {
+      "text": "Monodisco, acionamento hidráulico",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        328.43986981209963,
+        600.5997597599996
+      ],
+      "width": 90.20710392927444
+    },
+    "1/127": {
+      "text": "Dianteiras",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        360.59986516309635,
+        585.9597656159997
+      ],
+      "width": 25.924035069165193
+    },
+    "1/128": {
+      "text": "1ª - 3,455:1; 2ª - 1,954:1; 3ª - 1,281:1;",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        324.23981176512353,
+        578.6397685439996
+      ],
+      "width": 97.12495058793141
+    },
+    "1/129": {
+      "text": "4ª - 0,927:1; 5ª - 0,740:1; ré - 3,182:1",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        325.91981495932197,
+        571.3197714719996
+      ],
+      "width": 95.2486125361656
+    },
+    "1/130": {
+      "text": "4,188",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        366.23983154630895,
+        563.9997743999995
+      ],
+      "width": 14.48654507076571
+    },
+    "1/131": {
+      "text": "Suspensão independente, Mc Pherson com mola integrada",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        297.5998354913183,
+        542.0397831839995
+      ],
+      "width": 151.76773744902437
+    },
+    "1/132": {
+      "text": "Mola helicoidal",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        354.5998365913087,
+        534.7197861119995
+      ],
+      "width": 37.88034425401395
+    },
+    "1/133": {
+      "text": "Diâmetro da barra estabilizadora 19mm",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        322.9198307103161,
+        527.3997890399994
+      ],
+      "width": 101.28596075742115
+    },
+    "1/134": {
+      "text": "Suspensão interdependente, Braço longitudinal",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        312.8398515943094,
+        512.7597948959994
+      ],
+      "width": 121.40150235927989
+    },
+    "1/135": {
+      "text": "Mola helicoidal",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        354.5998365913087,
+        505.4397978239994
+      ],
+      "width": 37.88034425401395
+    },
+    "1/136": {
+      "text": "-",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        372.5998422083036,
+        498.11980075199943
+      ],
+      "width": 1.9204384702243045
+    },
+    "1/137": {
+      "text": "Direção Hidráulica",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        350.0398735488047,
+        476.15980953599944
+      ],
+      "width": 47.007444453156054
+    },
+    "1/138": {
+      "text": "11,2",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        367.9198317368186,
+        461.5198153919995
+      ],
+      "width": 11.246531573972993
+    },
+    "1/139": {
+      "text": "15,8:1",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        365.51983432531796,
+        454.19981831999945
+      ],
+      "width": 16.046551784953156
+    },
+    "1/140": {
+      "text": "2,9",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        369.479837563516,
+        446.8798212479995
+      ],
+      "width": 8.006518077180388
+    },
+    "1/141": {
+      "text": "Duplo circuito hidráulico em diagonal, servofreio a vácuo",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        301.3198309785296,
+        424.9198300319995
+      ],
+      "width": 144.44698829278045
+    },
+    "1/142": {
+      "text": "-",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        372.60026973334266,
+        417.5998329599995
+      ],
+      "width": 1.9204384702243045
+    },
+    "1/143": {
+      "text": "Disco de freio ventilado, diâmetro de 256mm",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        316.32025283835844,
+        402.95983881599955
+      ],
+      "width": 114.36512391410618
+    },
+    "1/144": {
+      "text": "Tambor de freio com regulagem autom, diâmetro de 200mm",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        296.52023664736805,
+        388.31984467199953
+      ],
+      "width": 154.08610810612896
+    },
+    "1/145": {
+      "text": "Roda de aço 6JX15 com Pneu 195/55 R15",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        318.600252882358,
+        366.35985345599954
+      ],
+      "width": 109.88682357766992
+    },
+    "1/146": {
+      "text": "3823",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        367.08029070533513,
+        337.07986516799957
+      ],
+      "width": 12.926538356578376
+    },
+    "1/147": {
+      "text": "1641 / 1901",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        358.20028526433873,
+        329.7598680959996
+      ],
+      "width": 30.5666124863111
+    },
+    "1/148": {
+      "text": "1543",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        367.08029070533513,
+        322.4398710239996
+      ],
+      "width": 12.926538356578376
+    },
+    "1/149": {
+      "text": "2465",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        367.08029070533513,
+        315.1198739519996
+      ],
+      "width": 12.926538356578376
+    },
+    "1/150": {
+      "text": "1425 / 1422",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        358.20028526433873,
+        307.7998768799996
+      ],
+      "width": 30.5666124863111
+    },
+    "1/151": {
+      "text": "0,353",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        366.2402891082359,
+        285.8398856639996
+      ],
+      "width": 14.486545070765825
+    },
+    "1/152": {
+      "text": "2,17",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        367.9202923024344,
+        278.51988859199963
+      ],
+      "width": 11.246531573972993
+    },
+    "1/153": {
+      "text": "0,766",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        366.2402891082359,
+        271.19989151999965
+      ],
+      "width": 14.486545070765825
+    },
+    "1/154": {
+      "text": "260",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        368.64028651973655,
+        249.47990020799963
+      ],
+      "width": 9.686524859785715
+    },
+    "1/155": {
+      "text": "50",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        370.320289713935,
+        242.27990308799966
+      ],
+      "width": 6.446511362992999
+    },
+    "1/156": {
+      "text": "0,7",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        369.4802891180654,
+        235.07990596799968
+      ],
+      "width": 8.006518077180388
+    },
+    "1/157": {
+      "text": "1059",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        367.08029170656476,
+        213.11991475199966
+      ],
+      "width": 12.926538356578433
+    },
+    "1/158": {
+      "text": "440",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        368.6402875209662,
+        205.79991767999968
+      ],
+      "width": 9.686524859785658
+    },
+    "1/159": {
+      "text": "400/400",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        363.0002810885697,
+        198.47992060799967
+      ],
+      "width": 20.966572064351194
+    },
+    "1/160": {
+      "text": "10.000 km ou 6 meses",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        344.2802912665686,
+        125.27994988799968
+      ],
+      "width": 58.4436931101171
+    },
+    "1/161": {
+      "text": "10.000 / 6 meses",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        351.36029614586556,
+        117.95995281599967
+      ],
+      "width": 44.283674454196436
+    },
+    "1/162": {
+      "text": "Não requerido (apenas verificação de nível a cada 10.000 / 6 meses)",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        285.6002277860936,
+        110.63995574399968
+      ],
+      "width": 177.00091734768301
+    },
+    "1/163": {
+      "text": "1 ano veículo todo",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        349.920628104733,
+        81.23996750399967
+      ],
+      "width": 47.24663547985221
+    },
+    "1/164": {
+      "text": "3 anos para motor e transmissão",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        332.1606080979341,
+        74.03997038399966
+      ],
+      "width": 84.32800143544709
+    },
+    "1/165": {
+      "text": "5 anos para perfuração de chapa por corrosão",
+      "transform": [
+        5.76708249316608,
+        0,
+        0,
+        5.759997696,
+        313.8005694417622,
+        66.59997335999967
+      ],
+      "width": 119.36948794797934
+    },
+    "1/166": {
+      "text": "",
+      "transform": [
+        8.159996736,
+        0,
+        0,
+        8.159996736,
+        138.359944656,
+        727.5597089759999
+      ],
+      "width": 0
+    },
+    "1/167": {
+      "text": "Ficha Técnica",
+      "transform": [
+        8.159996736,
+        0,
+        0,
+        8.159996736,
+        138.359944656,
+        727.5597089759999
+      ],
+      "width": 53.85694851801199
+    }
+  }
+}

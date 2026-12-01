@@ -53,6 +53,14 @@
       </header>
 
       <div class="relative max-w-2xl mx-auto">
+        <CatalogoFiltros v-model="filtros" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-sm text-gray-300">
+          <label>Hipótese: combustível (R$/L)<input v-model="precoCombustivel" inputmode="decimal" class="block w-full min-h-[44px] px-3 rounded-lg bg-surface2 border border-surface3" /></label>
+          <label>Hipótese: energia (R$/kWh)<input v-model="precoEnergia" inputmode="decimal" class="block w-full min-h-[44px] px-3 rounded-lg bg-surface2 border border-surface3" /></label>
+          <label>Percentual elétrico PHEV<input v-model="percentualEletrico" type="number" min="0" max="100" placeholder="Obrigatório para PHEV" class="block w-full min-h-[44px] px-3 rounded-lg bg-surface2 border border-surface3" /></label>
+          <label>Combustível da simulação (flex)<select v-model="combustivelCalculo" class="block w-full min-h-[44px] px-3 rounded-lg bg-surface2 border border-surface3"><option value="">Usar declarado</option><option value="gasoline">Gasolina</option><option value="ethanol">Etanol</option><option value="diesel">Diesel</option></select></label>
+        </div>
+        <p class="text-xs text-gray-400 mb-5">Custo misto: sem medição combinada, hipótese de 50% cidade e 50% estrada, por distância.</p>
         <!-- Formulário -->
         <form @submit.prevent="calcularMatch" class="mb-10 space-y-10">
 
@@ -213,6 +221,11 @@
             </button>
           </div>
         </form>
+        <p v-if="resultados && !resultados.length" role="status" class="text-gray-300 mb-5">Nenhum veículo elegível para este cenário e contexto de compra.</p>
+        <details v-if="exclusoes.length" class="text-sm text-gray-300 mb-6">
+          <summary class="cursor-pointer min-h-[44px]">{{ exclusoes.length }} fichas excluídas · ver motivos</summary>
+          <ul class="space-y-3"><li v-for="v in exclusoes" :key="v.id"><strong>{{ v.nome }}</strong><p>{{ v.reasons.join(' ') }}</p></li></ul>
+        </details>
 
         <!-- Error -->
         <div
@@ -233,7 +246,7 @@
 
             <header class="text-center space-y-3">
               <h2 class="font-heading font-extrabold text-3xl md:text-5xl text-off-white tracking-[-0.035em] leading-tight">
-                Top 3
+                {{ resultados.length }}
                 <span class="italic font-medium text-primary">veículos</span>
                 para o perfil
               </h2>
@@ -293,6 +306,7 @@ import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import { useMatch } from '@/composables/useMatch.js'
+import CatalogoFiltros from '@/components/shared/CatalogoFiltros.vue'
 import { custoPor100Km } from '@/utils/custos.js'
 import { familiaModelo } from '@/utils/matchScoring.js'
 import MatchVeiculoCard from '@/components/match/MatchVeiculoCard.vue'
@@ -346,6 +360,7 @@ const route = useRoute()
 const resultadosRef = ref(null)
 
 const {
+  filtros, exclusoes, percentualEletrico, precoCombustivel, precoEnergia, combustivelCalculo,
   form,
   erros,
   resultados,

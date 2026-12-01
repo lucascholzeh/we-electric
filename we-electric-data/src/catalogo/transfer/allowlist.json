@@ -1,0 +1,1867 @@
+[
+    {
+        "schema":  "bronze",
+        "name":  "acquisition_intents",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "idempotency_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "task_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "run_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "source_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "record",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "status",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "response_attempt_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "response_reservation_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "response_authorization_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "response_target_source_id",
+                            "type":  "uuid"
+                        }
+                    ]
+    },
+    {
+        "schema":  "bronze",
+        "name":  "acquisitions",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "idempotency_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "task_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "run_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "context",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "http",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "bronze",
+        "name":  "artifacts",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "source_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "run_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "kind",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "parent_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "storage_bucket",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "storage_path",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "source_url",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "media_type",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "byte_length",
+                            "type":  "int8"
+                        },
+                        {
+                            "column":  "edition",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "document_date",
+                            "type":  "date"
+                        },
+                        {
+                            "column":  "published_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "acquired_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "usage_terms",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "provenance_status",
+                            "type":  "text"
+                        }
+                    ]
+    },
+    {
+        "schema":  "bronze",
+        "name":  "evidence",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "locator_kind",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "locator",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "excerpt",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "bronze",
+        "name":  "firecrawl_html_derivations",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "bridge_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "response_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "derived_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "manifest",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "creation_run_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "bronze",
+        "name":  "firecrawl_pdf_derivations",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "bridge_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "response_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "derived_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "manifest",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "creation_run_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "bronze",
+        "name":  "legacy_captures",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "capture_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "run_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "captured_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "bronze",
+        "name":  "legacy_snapshots",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "capture_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "origin",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "legacy_id",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "raw",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "sha256",
+                            "type":  "text"
+                        }
+                    ]
+    },
+    {
+        "schema":  "bronze",
+        "name":  "local_submission_manifests",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "manifest",
+                            "type":  "jsonb"
+                        }
+                    ]
+    },
+    {
+        "schema":  "bronze",
+        "name":  "sources",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "source_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "kind",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "name",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "terms",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "retention_allowed",
+                            "type":  "bool"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "attempts",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "task_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "attempt_number",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "status",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "started_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "finished_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "credit_budgets",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "provider",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "initial_balance",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "auto_recharge_disabled",
+                            "type":  "bool"
+                        },
+                        {
+                            "column":  "verified_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "verification_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "max_credits_per_page",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "cost_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "suspended_reason",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "paid_policy_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "authorized_limit",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "verified_capacity",
+                            "type":  "int8"
+                        },
+                        {
+                            "column":  "cap",
+                            "type":  "int4"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "credit_reservations",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "attempt_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "provider",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "reserved",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "charged",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "status",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "budget_provider",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "receipt_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "reconciled_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "pages",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "lease_token",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "unit_kind",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "request_contract_version",
+                            "type":  "int4"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "documentary_active_manifests",
+        "kind":  "v",
+        "columns":  [
+                        {
+                            "column":  "extraction_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "manifest",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "manifest_sha256",
+                            "type":  "text"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "documentary_approvals",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "extraction_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "manifest_sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "manifest",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "batch_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "sequence",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "previous_manifest_sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "review_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "registered_by",
+                            "type":  "name"
+                        },
+                        {
+                            "column":  "registered_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "documentary_batch_approvals",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "batch_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "extraction_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "manifest_sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "batch_key",
+                            "type":  "text"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "documentary_batch_manifests",
+        "kind":  "v",
+        "columns":  [
+                        {
+                            "column":  "batch_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "batch_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "extraction_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "manifest",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "manifest_sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "is_active",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "documentary_manifests",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "extraction_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "manifest",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "manifest_sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "review_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "registered_by",
+                            "type":  "name"
+                        },
+                        {
+                            "column":  "registered_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "errors",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "attempt_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "code",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "diagnostic",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "paid_charge_reviews",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "reservation_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "revision",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "previous_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "response_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "response_sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "decision",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "actual_credits",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "evidence_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "evidence_excerpt",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "outcome",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "diagnostic_code",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "reviewed_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "reviewed_by",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "idempotency_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "input_sha256",
+                            "type":  "text"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "paid_policies",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "provider",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "contract_version",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "authorized_limit",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "available_balance",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "committed_at_approval",
+                            "type":  "int8"
+                        },
+                        {
+                            "column":  "effective_cap",
+                            "type":  "int8"
+                        },
+                        {
+                            "column":  "hosted_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "balance_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "recharge_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "cost_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "account_options_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "approved_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "approved_by",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "idempotency_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "input_sha256",
+                            "type":  "text"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "paid_requests",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "reservation_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "policy_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "context",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "paid_task_finishes",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "reservation_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "review_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "result",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "finished_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "publications",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "revision_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "previous_revision_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "actor",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "reason",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "operation_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "kind",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "previous_publication_id",
+                            "type":  "uuid"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "response_authorizations",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "target_source_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "provider_source_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "target_terms",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "provider_terms",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "processing_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "provider_retention_reference",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "approved_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "revoked_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "reviews",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "revision_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "actor",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "decision",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "reason",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "runs",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "operation",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "idempotency_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "status",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "started_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "finished_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "silver_review_fields",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "review_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "source_field_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "decision",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "reason",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "domain_field",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "intended_state",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "context_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "evidence_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "observation_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "context_evidence",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "compared_observation_ids",
+                            "type":  "_uuid"
+                        },
+                        {
+                            "column":  "resolved_observation_ids",
+                            "type":  "_uuid"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "silver_reviews",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "review_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "candidate_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "sequence",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "previous_review_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "action",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "proposal_sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "policy_version",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "identity_snapshot",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "subject_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "reason",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "actor",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "request",
+                            "type":  "jsonb"
+                        }
+                    ]
+    },
+    {
+        "schema":  "catalogo_ops",
+        "name":  "tasks",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "run_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "operation",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "idempotency_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "status",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "payload",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "available_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "lease_token",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "leased_until",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "worker_id",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "attempt_count",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "max_attempts",
+                            "type":  "int4"
+                        }
+                    ]
+    },
+    {
+        "schema":  "gold",
+        "name":  "active_revision",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "singleton",
+                            "type":  "bool"
+                        },
+                        {
+                            "column":  "revision_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "activated_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "publication_id",
+                            "type":  "uuid"
+                        }
+                    ]
+    },
+    {
+        "schema":  "gold",
+        "name":  "field_rules",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "policy",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "field",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "unit",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "source_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "value_type",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "required_axes",
+                            "type":  "_text"
+                        },
+                        {
+                            "column":  "temporal_rule",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "rank",
+                            "type":  "int4"
+                        }
+                    ]
+    },
+    {
+        "schema":  "gold",
+        "name":  "manifests",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "revision_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "operation_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "actor",
+                            "type":  "name"
+                        },
+                        {
+                            "column":  "content",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "digest",
+                            "type":  "text"
+                        }
+                    ]
+    },
+    {
+        "schema":  "gold",
+        "name":  "release_epoch",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "singleton",
+                            "type":  "bool"
+                        },
+                        {
+                            "column":  "n",
+                            "type":  "int8"
+                        }
+                    ]
+    },
+    {
+        "schema":  "gold",
+        "name":  "revisions",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "description",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "status",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "validated_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "published_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "gold",
+        "name":  "values",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "revision_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "vehicle_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "subject_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "field",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "context_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "observation_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "state",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "original_value",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "normalized_value",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "evidence_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "context",
+                            "type":  "jsonb"
+                        }
+                    ]
+    },
+    {
+        "schema":  "gold",
+        "name":  "vehicles",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "revision_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "vehicle_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "subject_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "family_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "identity_evidence_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "brand_name",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "family_name",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "version_name",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "generation_name",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "model_year",
+                            "type":  "int2"
+                        },
+                        {
+                            "column":  "manufacture_year",
+                            "type":  "int2"
+                        },
+                        {
+                            "column":  "powertrain",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "engine_name",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "transmission",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "market",
+                            "type":  "text"
+                        }
+                    ]
+    },
+    {
+        "schema":  "silver",
+        "name":  "candidate_batches",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "batch_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "extraction_artifact_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "canonical_result_sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "staging_contract_version",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "adapter_descriptor",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "layout_descriptor_sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "output_sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "identity",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "report",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "candidate_count",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "run_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "silver",
+        "name":  "candidates",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "batch_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "ordinal",
+                            "type":  "int4"
+                        },
+                        {
+                            "column":  "source_candidate_key",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "locator",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "candidate_sha256",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "payload",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "silver",
+        "name":  "contexts",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "unit",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "cycle",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "fuel",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "mode",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "scenario",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "price_kind",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "currency",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "purchase_condition",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "model_year",
+                            "type":  "int2"
+                        },
+                        {
+                            "column":  "reference_month",
+                            "type":  "date"
+                        },
+                        {
+                            "column":  "valid_from",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "valid_until",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "verified_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "expires_at",
+                            "type":  "timestamptz"
+                        },
+                        {
+                            "column":  "qualifiers",
+                            "type":  "jsonb"
+                        }
+                    ]
+    },
+    {
+        "schema":  "silver",
+        "name":  "external_identifiers",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "subject_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "namespace",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "external_id",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "scope",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "evidence_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "resolution_state",
+                            "type":  "text"
+                        }
+                    ]
+    },
+    {
+        "schema":  "silver",
+        "name":  "families",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "subject_kind",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "brand_name",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "name",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "resolution_state",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "identity_evidence_id",
+                            "type":  "uuid"
+                        }
+                    ]
+    },
+    {
+        "schema":  "silver",
+        "name":  "generations",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "family_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "name",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "identity_evidence_id",
+                            "type":  "uuid"
+                        }
+                    ]
+    },
+    {
+        "schema":  "silver",
+        "name":  "legacy_map",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "origin",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "legacy_id",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "vehicle_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "first_snapshot_id",
+                            "type":  "uuid"
+                        }
+                    ]
+    },
+    {
+        "schema":  "silver",
+        "name":  "observations",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "subject_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "field",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "context_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "state",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "original_value",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "normalized_value",
+                            "type":  "jsonb"
+                        },
+                        {
+                            "column":  "evidence_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "supersedes_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "correction_reason",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "run_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    },
+    {
+        "schema":  "silver",
+        "name":  "subjects",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "kind",
+                            "type":  "text"
+                        }
+                    ]
+    },
+    {
+        "schema":  "silver",
+        "name":  "vehicles",
+        "kind":  "r",
+        "columns":  [
+                        {
+                            "column":  "id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "subject_kind",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "family_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "generation_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "version_name",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "model_year",
+                            "type":  "int2"
+                        },
+                        {
+                            "column":  "manufacture_year",
+                            "type":  "int2"
+                        },
+                        {
+                            "column":  "powertrain",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "engine_name",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "transmission",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "market",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "resolution_state",
+                            "type":  "text"
+                        },
+                        {
+                            "column":  "identity_evidence_id",
+                            "type":  "uuid"
+                        },
+                        {
+                            "column":  "created_at",
+                            "type":  "timestamptz"
+                        }
+                    ]
+    }
+]

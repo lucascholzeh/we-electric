@@ -175,6 +175,7 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { operatingCost } from '@/utils/catalogoDomain.js'
 import {
   formatarMoeda,
   formatarNumero,
@@ -294,6 +295,12 @@ const rotuloScore = computed(() => {
 })
 
 const consumoFormatado = computed(() => {
+  if (veiculoAtual.value.catalogo) {
+    const vehicle = veiculoAtual.value, simulation = vehicle.simulation || {}
+    const cost = operatingCost(vehicle, { km: 100, fuelPrice: simulation.fuelPrice ?? 6.5, energyPrice: simulation.energyPrice ?? 0.85,
+      electricShare: simulation.electricShare, fuel: simulation.fuel })
+    return cost.value == null ? '—' : `${formatarMoeda(cost.value)}/100 km (hipóteses)`
+  }
   const specs = veiculoAtual.value.specs || {}
   const ehEletrico = veiculoAtual.value.combustivel === 'eletrico'
   const c = ehEletrico ? specs.consumo_cidade_eletrico : (specs.consumo_cidade_eletrico ?? specs.consumo_cidade)

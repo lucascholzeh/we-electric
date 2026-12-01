@@ -4,11 +4,6 @@
       "count": 2
     }
   },
-  "src/components/compare/ColunaComparacao.vue": {
-    "no-unused-vars": {
-      "count": 1
-    }
-  },
   "src/components/compare/EspecificacoesLista.vue": {
     "no-unused-vars": {
       "count": 1

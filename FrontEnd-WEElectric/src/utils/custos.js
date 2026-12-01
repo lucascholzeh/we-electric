@@ -1,3 +1,4 @@
+import { operatingCost, powertrainOf } from './catalogoDomain.js'
 export const PRECO_GASOLINA_LITRO = 6.50
 export const PRECO_ENERGIA_RESIDENCIAL = 0.85
 export const PRECO_ENERGIA_POSTO = 2.20
@@ -65,6 +66,13 @@ function consumoPara(modelo, variante, cenario) {
 }
 
 export function custoPor100Km(modelo, variante, cenario = 'misto') {
+  if (modelo?.catalogo) {
+    const pt = powertrainOf(modelo)
+    if (variante === 'gasolina' && pt === 'BEV' || variante !== 'gasolina' && pt !== 'BEV') return null
+    return operatingCost(modelo, { km: 100, scenario: cenario, fuelPrice: modelo.simulation?.fuelPrice ?? PRECO_GASOLINA_LITRO,
+      energyPrice: modelo.simulation?.energyPrice ?? (variante === 'posto' ? PRECO_ENERGIA_POSTO : PRECO_ENERGIA_RESIDENCIAL),
+      electricShare: modelo.simulation?.electricShare, fuel: modelo.simulation?.fuel }).value
+  }
   const consumo = consumoPara(modelo, variante, cenario)
   if (!consumo) return null
   let preco = 0
@@ -106,6 +114,7 @@ export function custoMaisBaratoPor100Km(modelo) {
 // HEV: tem motor elétrico (potência elétrica ou bateria) mas no banco está
 // como `combustao` (não recarrega na tomada). Para o usuário tratamos como híbrido.
 export function ehHEV(modelo) {
+  if (modelo?.catalogo) return powertrainOf(modelo) === 'HEV'
   if (modelo?.combustivel !== 'combustao') return false
   const s = modelo?.specs || modelo || {}
   return (s.potencia_eletrica_cv != null && s.potencia_eletrica_cv > 0)

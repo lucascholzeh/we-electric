@@ -685,7 +685,7 @@ const economia3AnosFmt = computed(() =>
 const consumoAtualFmt = computed(() => {
   const c = props.resultados.consumoAtual
   if (!c) return '—'
-  return `${formatarNumero(Number(c), 1)} km/L`
+  return `${formatarNumero(Number(c), 1)} ${props.resultados.consumoAtualUnidade || 'km/L'}`
 })
 
 // ── Exportar PDF ──────────────────────────────────────────────────────────────

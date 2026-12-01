@@ -19,6 +19,14 @@
     </div>
 
     <div class="px-4 md:px-6 pb-5 md:pb-6 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-300">
+        <label>Hipótese: combustível (R$/L)<input v-model="precoCombustivel" inputmode="decimal" class="block w-full min-h-[44px] bg-surface2 border border-surface3 rounded-lg px-3" /></label>
+        <label>Hipótese: energia (R$/kWh)<input v-model="precoEnergia" inputmode="decimal" class="block w-full min-h-[44px] bg-surface2 border border-surface3 rounded-lg px-3" /></label>
+        <label>Percentual elétrico PHEV<input v-model="percentualEletrico" type="number" min="0" max="100" class="block w-full min-h-[44px] bg-surface2 border border-surface3 rounded-lg px-3" /></label>
+        <label>Combustível da simulação (flex)<select v-model="combustivelCalculo" class="block w-full min-h-[44px] bg-surface2 border border-surface3 rounded-lg px-3"><option value="">Usar declarado</option><option value="gasoline">Gasolina</option><option value="ethanol">Etanol</option><option value="diesel">Diesel</option></select></label>
+      </div>
+      <p v-if="!datasetsNoGrafico.length" role="status" class="text-sm text-gray-400">Custo indisponível: faltam consumos compatíveis para este cenário ou os ciclos não são comparáveis.</p>
+      <p class="text-xs text-gray-400">Hipóteses de tarifas e de distância constante; projeção apenas de combustível/energia. Compra e retorno do investimento exigem preço vigente. Misto sem combinado: 50% cidade e 50% estrada por distância.</p>
 
       <!-- ── HERO ECONOMIA ── -->
       <div
@@ -432,6 +440,7 @@ import {
   MODELO_CORES,
   combustivelLabel,
 } from '@/utils/custos.js'
+import { operatingCost } from '@/utils/catalogoDomain.js'
 
 const props = defineProps({
   modelos: { type: Array, required: true },
@@ -441,6 +450,8 @@ const props = defineProps({
 const kmMensal = ref(1500)
 const varianteEnergia = ref('residencial')
 const cenario = ref('misto')
+const precoCombustivel = ref('6.50'), precoEnergia = ref('0.85'), percentualEletrico = ref(''), combustivelCalculo = ref('')
+watch(varianteEnergia, (value) => { precoEnergia.value = value === 'posto' ? '2.20' : '0.85' })
 
 const cenarioOpts = [
   { value: 'cidade', label: 'Cidade' },
@@ -458,6 +469,13 @@ function temConsumo(modelo) {
 }
 
 function calcularSerie(modelo) {
+  if (modelo.catalogo) {
+    const cost = operatingCost(modelo, { km: kmMensal.value, scenario: cenario.value,
+      fuelPrice: Number(precoCombustivel.value.replace(',', '.')), energyPrice: Number(precoEnergia.value.replace(',', '.')),
+      electricShare: percentualEletrico.value, fuel: combustivelCalculo.value || undefined })
+    const serie = Array.from({ length: 61 }, (_, mes) => cost.value == null ? null : cost.value * mes)
+    return { serie, custoMes: cost.value, fallback: false, semDados: cost.value == null, cycle: cost.cycle }
+  }
   const semRecarga = modelo?.combustivel === 'combustao' || ehHEV(modelo)
   let cm = null
   let fallback = false
@@ -479,12 +497,15 @@ function calcularSerie(modelo) {
 
 const datasets = computed(() =>
   props.modelos.map((m, i) => {
-    const { serie, custoMes, fallback, semDados } = calcularSerie(m)
-    return { modelo: m, indice: i, cor: MODELO_CORES[i % MODELO_CORES.length], serie, custoMes, fallback, semDados }
+    const { serie, custoMes, fallback, semDados, cycle } = calcularSerie(m)
+    return { modelo: m, indice: i, cor: MODELO_CORES[i % MODELO_CORES.length], serie, custoMes, fallback, semDados, cycle }
   }),
 )
 
-const datasetsNoGrafico = computed(() => datasets.value.filter((d) => !d.semDados))
+const datasetsNoGrafico = computed(() => {
+  const valid = datasets.value.filter((d) => !d.semDados)
+  return valid.every((d) => !d.modelo.catalogo || d.cycle === valid[0]?.cycle) ? valid : []
+})
 
 // ── Hero economia (pivotado pelo modelo selecionado) ──
 // O usuário escolhe o modelo BASE; todos os outros são comparados contra ele.
@@ -611,7 +632,7 @@ const HORIZONTES = [
 const KM_MAX = 5000
 
 const grupos = computed(() => {
-  const ds = datasets.value
+  const ds = datasetsNoGrafico.value
 
   // Custo/mês teórico no slider máximo (5000 km), por modelo — define o teto fixo do gráfico.
   // Como custoMensal escala linear com km, basta a razão KM_MAX / kmAtual.

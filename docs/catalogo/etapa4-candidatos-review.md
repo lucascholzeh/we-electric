@@ -1,0 +1,17 @@
+# Revisão independente — candidatos INMETRO
+
+2026-11-04. **Veredito: APPROVE**, após correção e rechecagem do único finding IMPORTANT. Zero CRITICAL ou IMPORTANT abertos.
+
+Escopo: adaptador puro `raw workbook → candidatos de linha`, sem reabrir XLSX, pesquisar fontes, acessar banco ou executar integração adicional. Lidos integralmente `we-electric-data/src/catalogo/extraction/inmetro.js`, `inmetro.test.js`, `we-electric-data/scripts/verify-inmetro-candidates.mjs`, [contrato de colunas](etapa4-inmetro-colunas.md), [descritor fechado](fixtures/inmetro-layouts.json) e [relato da implementação](etapa4-candidatos.md). Consultados também o manifesto e o resumo locais, além de `workbook.js` e `isolatedRunner.js` para compatibilidade com a entrada bruta. Os arquivos novos foram revisados integralmente; o wrapper RTK não permitiu obter metadados do diff nesta sessão.
+
+| Severidade | Arquivo:linha | Cenário e resultado | Resolução |
+|---|---|---|---|
+| IMPORTANT — corrigido | `we-electric-data/src/catalogo/extraction/inmetro.js:206` | Após cabeçalho suportado, uma linha contendo apenas B=` Marca ` e C=` Modelo ` era promovida a candidato; a leitura lexical removia espaços, mas a detecção de cabeçalho parcial comparava os literais. | A rejeição de cabeçalho parcial usa `trim()` com proteção para null; o reconhecimento inicial/repetido continua literal e exato. Fixture adicionada em `inmetro.test.js:115`. Reprodução independente após a correção: `unclassified`, zero candidatos, originais preservados e entrada intacta. |
+
+Evidência conferida: verificador exclusivamente sobre JSONs em cache, 3.799 candidatos distintos, 43 verificações de sentinelas e 106.372 campos. Contagens por fonte: 952, 1.193, 893 e 761. As 62 métricas inválidas continuam inválidas, incluindo contaminação textual de 2023 e `#VALUE!` textual de 2025. Ausências físicas (52), stubs/null (95) e marcadores pendentes (25.891) permanecem distintos. O implementador confirmou, após a correção, 58/58 testes PASS, lint PASS e verificador PASS, com os quatro hashes de saída inalterados. A revisão leu os testes e o verificador, conferiu o resumo produzido e executou somente a reprodução focal do finding; não duplicou a integração.
+
+Checklist: correctness, arquitetura, qualidade, desempenho limitado, compatibilidade, manutenção e cobertura dos critérios conferidos. Os 28 campos preservam originais e localizadores próprios e de cabeçalho; cada contexto explícito aponta para sua evidência. Decimal contaminado não é recuperado parcialmente. Fórmula/cache não é promovida; mesclas não propagam valores. Repetições de cabeçalho, brancos, linhas não classificadas, layouts desconhecidos, coordenadas duplicadas e tetos operacionais possuem tratamento e fixtures. O limite de saída rejeita o resultado inteiro, inclusive no teste de um byte abaixo do tamanho necessário.
+
+Combustível/ciclo continuam pendentes, os slots são independentes e não há conversão de km/le ou MJ/km. Não se infere ano-modelo, subtipo canônico de propulsão, marchas ou identidade; versões coincidentes continuam em candidatos distintos. `parsed` significa somente leitura lexical: campos seguem inelegíveis para cálculo e pendentes de revisão. Procedência permanece `derived`/`incomplete`, sem vínculo ao original.
+
+Fora do escopo: validar documentos e legendas originais, resolver procedência e semântica automotiva, promover a silver/gold, publicar ou encerrar a etapa 4. A aprovação cobre somente este adaptador e a fidelidade ao contrato local fechado.

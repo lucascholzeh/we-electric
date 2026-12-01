@@ -1,12 +1,10 @@
 import dotenv from 'dotenv'
+import { readSettings } from './settings.js'
 
-dotenv.config()
-
-export const env = {
-  PORT: process.env.PORT || 3000,
-  DATABASE_URL: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/we_electric',
-  JWT_SECRET: process.env.JWT_SECRET || 'troque-para-um-segredo-seguro',
-  JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
-  AUTODATA_PUBLIC_KEY: process.env.AUTODATA_PUBLIC_KEY || '',
-  AUTODATA_SECRET_KEY: process.env.AUTODATA_SECRET_KEY || '',
+if (process.env.WE_ENV !== undefined && !['local', 'development', 'production', 'test'].includes(process.env.WE_ENV)) {
+  throw new Error('WE_ENV inválido')
 }
+// A configuração local vem exclusivamente do processo: .env contém produção.
+if (process.env.WE_ENV !== 'local') dotenv.config()
+
+export const env = readSettings(process.env)

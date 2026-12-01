@@ -45,6 +45,7 @@
       </p>
 
       <div class="relative max-w-6xl mx-auto">
+        <CatalogoFiltros :model-value="store.filtrosCatalogo" @update:model-value="store.atualizarCatalogo" />
         <div
           class="grid grid-cols-1 gap-3
                  md:flex md:gap-6 md:items-stretch"
@@ -156,7 +157,7 @@
           <button
             v-if="!store.comparacaoAtiva"
             type="button"
-            :disabled="!store.todasColunasSelecionadas"
+            :disabled="!store.todasColunasSelecionadas || store.carregandoComparacao"
             class="min-h-[44px] px-8 rounded-lg
                    bg-primary text-dark font-heading font-bold text-sm md:text-base
                    hover:bg-primary-dark transition-colors
@@ -215,6 +216,7 @@ import EspecificacoesLista from '@/components/compare/EspecificacoesLista.vue'
 import SimuladorTCO from '@/components/compare/SimuladorTCO.vue'
 import DestaquesComparacao from '@/components/compare/DestaquesComparacao.vue'
 import { useModelosStore } from '@/stores/modelosStore.js'
+import CatalogoFiltros from '@/components/shared/CatalogoFiltros.vue'
 
 const store = useModelosStore()
 

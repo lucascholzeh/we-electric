@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "status": "descriptive_inventory_requires_runtime_review",
+  "reviewedOn": "2026-10-28",
+  "reviewTimeZone": "America/Sao_Paulo",
+  "evidenceDocument": "docs/catalogo/etapa3-fontes.md",
+  "networkPolicy": {
+    "httpsOnly": true,
+    "exactHostsOnly": true,
+    "validateEveryRedirect": true,
+    "validatePublicIpAndPinConnection": true,
+    "allowlistDoesNotGrantRetention": true
+  },
+  "defaults": {
+    "maxDocumentBytes": 52428800,
+    "parserMaxPages": 500,
+    "parserTimeoutMs": 120000,
+    "commercialEvidenceMaxAgeDays": 30,
+    "commercialEvidenceRequiresFreshManufacturerCommercialPage": true,
+    "searchIndexDoesNotVerifyCurrentCommercialStatus": true,
+    "permanentStorage": false,
+    "permanentStorageScope": "original_document_bodies_and_complete_api_responses",
+    "normalizedFactualDataPublicationDecision": "not_determined_by_original_document_retention_policy",
+    "temporaryRetentionSeconds": null,
+    "nullRetentionMeansUnknownNotUnlimited": true,
+    "redistributeOriginals": false,
+    "providerRequestsPerSecond": null,
+    "robotsPolicyVerified": false,
+    "pilotCollectionPerformed": false
+  },
+  "sources": [
+    {
+      "id": "chevrolet",
+      "allowedHosts": ["www.chevrolet.com.br", "media.gm.com"],
+      "documentHosts": ["www.chevrolet.com.br", "media.gm.com"],
+      "retentionDecision": "technical_sheets_authorized_by_user_declaration",
+      "permanentStorage": true,
+      "permanentStorageDocumentTypes": ["technical_sheet_pdf", "technical_sheet_html"],
+      "retentionAuthorization": {"basis": "user_reported_in_person_permission", "evidenceDocument": "docs/catalogo/autorizacao-fichas-usuario-20261117.md", "independentlyVerified": false, "scope": "private_local_retention_and_extraction", "documentTypes": ["technical_sheet_pdf", "technical_sheet_html"], "redistributeOriginals": false},
+      "seeds": [
+        {"url": "https://www.chevrolet.com.br/", "documentType": "commercial_index", "verification": "opened_public_html"},
+        {"url": "https://www.chevrolet.com.br/servicos/manuais", "documentType": "manual_index", "verification": "official_search_content"},
+        {"url": "https://www.chevrolet.com.br/servicos/manuais-veiculos/anos-anteriores", "documentType": "historical_manual_index", "verification": "opened_public_html"},
+        {"url": "https://www.chevrolet.com.br/content/dam/chevrolet/south-america/brazil/portuguese/index/services/owner-manuals/05-pdf/classic/manual-classic-2014.pdf", "documentType": "owner_manual_pdf", "verification": "official_search_content", "documentEditionLabel": "Classic 2014"},
+        {"url": "https://media.gm.com/dld/content/media/br/pt/chevrolet/vehicles/Chevrolet/suvs/trailblazer/2013/_jcr_content/rightpar/sectioncontainer_1/par/download/file.res/FT_Chevrolet_Trailblazer%202013.pdf", "documentType": "technical_sheet_pdf", "verification": "official_search_content", "documentEditionLabel": "Trailblazer 2013"}
+      ],
+      "terms": [{"url": "https://meu.chevrolet.com.br/legal/terms", "scope": "owner_center_only_not_general_site_license", "documentUpdatedOn": "2025-01-13"}],
+      "pending": ["Binary acquisition and extraction of identified technical sheets", "Non-technical-sheet documents outside the user declaration scope"]
+    },
+    {
+      "id": "volkswagen",
+      "allowedHosts": ["www.vw.com.br", "assets.volkswagen.com", "www.vwnews.com.br", "vw-digital-cdn-br.itd.vw.com.br"],
+      "documentHosts": ["www.vw.com.br", "vw-digital-cdn-br.itd.vw.com.br"],
+      "assetHostsObserved": ["assets.volkswagen.com"],
+      "retentionDecision": "technical_sheets_authorized_by_user_declaration",
+      "permanentStorage": true,
+      "permanentStorageDocumentTypes": ["technical_sheet_pdf", "technical_sheet_html"],
+      "retentionAuthorization": {"basis": "user_reported_in_person_permission", "evidenceDocument": "docs/catalogo/autorizacao-fichas-usuario-20261117.md", "independentlyVerified": false, "scope": "private_local_retention_and_extraction", "documentTypes": ["technical_sheet_pdf", "technical_sheet_html"], "redistributeOriginals": false},
+      "seeds": [
+        {"url": "https://www.vw.com.br/pt.html", "documentType": "commercial_index", "verification": "opened_public_html"},
+        {"url": "https://www.vw.com.br/pt/servicos-e-acessorios/servicos-e-produtos/manuais-e-garantia/manuais.html", "documentType": "manual_index", "verification": "opened_public_html", "publisherDeclaredFirstModelYear": 2014},
+        {"url": "https://www.vwnews.com.br/", "documentType": "press_index", "verification": "linked_by_official_site_fetch_timeout"},
+        {"url": "https://www.vw.com.br/idhub/content/dam/onehub_pkw/importers/br/literatura-de-bordo/manual-id4/11A.012.766.AH_-_Manual%20de%20instru%C3%A7%C3%B5es_-_ID.4_.pdf", "documentType": "owner_manual_pdf", "verification": "opened_pdf", "observedPageCount": 509, "limitDiagnostic": "exceeds_500_pages_do_not_truncate"},
+        {"url": "https://vw-digital-cdn-br.itd.vw.com.br/assets/newsroom-cdn-br-ps/Fox%201.6l.PDF", "documentType": "technical_sheet_pdf", "verification": "opened_pdf_2026-11-23", "documentEditionLabel": "dados fev2013", "evidenceDocument": "docs/catalogo/etapa4-vw-fontes.md"}
+      ],
+      "terms": [{"url": "https://www.vw.com.br/pt/volkswagen/informacoes-legais.html", "scope": "privacy_content_no_affirmative_reuse_license_demonstrated"}],
+      "pending": ["Native acquisition and extraction of identified Fox technical sheet", "Fox model year and commercial trim remain undetermined", "Press referral link remains unverified", "Non-technical-sheet documents outside the user declaration scope"]
+    },
+    {
+      "id": "fiat_stellantis",
+      "allowedHosts": ["www.fiat.com.br", "servicos.fiat.com.br", "www.media.stellantis.com"],
+      "documentHosts": [],
+      "retentionDecision": "technical_sheets_authorized_by_user_declaration",
+      "permanentStorage": true,
+      "permanentStorageDocumentTypes": ["technical_sheet_pdf", "technical_sheet_html"],
+      "retentionAuthorization": {"basis": "user_reported_in_person_permission", "evidenceDocument": "docs/catalogo/autorizacao-fichas-usuario-20261117.md", "independentlyVerified": false, "scope": "private_local_retention_and_extraction", "documentTypes": ["technical_sheet_pdf", "technical_sheet_html"], "redistributeOriginals": false},
+      "seeds": [
+        {"url": "https://www.fiat.com.br/", "documentType": "commercial_index", "verification": "fetch_timeout"},
+        {"url": "https://servicos.fiat.com.br/manuais.html", "documentType": "manual_index", "verification": "official_search_content_open_empty", "publisherDeclaredCoverage": "last_five_years"},
+        {"url": "https://www.media.stellantis.com/br-pt/fiat", "documentType": "press_and_historical_index", "verification": "opened_public_html"},
+          {"url": "https://www.media.stellantis.com/br-pt/fiat/palio-1996-2013-my-legado", "documentType": "historical_model_index", "verification": "opened_public_html_no_technical_document_exposed"},
+          {"url": "https://www.media.stellantis.com/br-pt/fiat/fiat-pulse-my26", "documentType": "model_year_index", "verification": "opened_public_html_2026-11-26_not_yet_preserved", "evidenceDocument": "docs/catalogo/etapa8-fiat-complementos.md"},
+          {"url": "https://www.media.stellantis.com/br-pt/fiat/fiat-fastback-my26", "documentType": "model_year_index", "verification": "opened_public_html_2026-11-26_not_yet_preserved", "evidenceDocument": "docs/catalogo/etapa8-fiat-complementos.md"},
+          {"url": "https://www.media.stellantis.com/br-pt/fiat/pulse-my25", "documentType": "model_year_index", "verification": "opened_public_html_2026-11-26_not_yet_preserved", "evidenceDocument": "docs/catalogo/etapa8-fiat-complementos.md"},
+        {"url": "https://www.media.stellantis.com/br-pt/fiat/press/fiat-apresenta-fastback-e-pulse-hibridos-para-combinar-performance-eficiencia-e-custo-beneficio-e-se-consolidar-como-protagonista-no-futuro-da-mobilidade", "documentType": "dated_press_release", "verification": "opened_public_html", "publishedOn": "2024-11-06"},
+        {"url": "https://www.media.stellantis.com/br-pt/download-model-document/378?v=1787144627", "documentType": "technical_sheet_pdf", "verification": "opened_pdf_2026-11-20", "documentEditionLabel": "Pulse T200 Hybrid MY26", "referringPage": "https://www.media.stellantis.com/br-pt/fiat/fiat-pulse-my26", "observedPageCount": 2, "evidenceDocument": "docs/catalogo/etapa4-fiat-fontes.md"},
+        {"url": "https://www.media.stellantis.com/br-pt/download-model-document/393?v=1787580031", "documentType": "technical_sheet_pdf", "verification": "opened_pdf_2026-11-20", "documentEditionLabel": "Fastback T200 Hybrid MY26", "referringPage": "https://www.media.stellantis.com/br-pt/fiat/fiat-fastback-my26", "observedPageCount": 2, "evidenceDocument": "docs/catalogo/etapa4-fiat-fontes.md"}
+      ],
+      "terms": [
+        {"url": "https://www.fiat.com.br/politica-de-privacidade.html", "scope": "section_8_intellectual_property_reproduction_restricted"},
+        {"url": "https://www.media.stellantis.com/em-en/page/legal-notes", "scope": "media_commercial_reuse_restricted_brazil_specific_scope_pending"}
+      ],
+      "pending": ["Binary acquisition and extraction of identified technical sheets", "Model year and version subjects require joint document-index evidence", "Non-technical-sheet documents outside the user declaration scope", "Fresh commercial source", "Fifth distinct MHEV version-year evidence"]
+    },
+    {
+      "id": "byd",
+      "allowedHosts": ["www.byd.com"],
+      "documentHosts": ["www.byd.com"],
+      "retentionDecision": "technical_sheets_authorized_by_user_declaration",
+      "permanentStorage": true,
+      "permanentStorageDocumentTypes": ["technical_sheet_pdf", "technical_sheet_html"],
+      "retentionAuthorization": {"basis": "user_reported_in_person_permission", "evidenceDocument": "docs/catalogo/autorizacao-fichas-usuario-20261117.md", "independentlyVerified": false, "scope": "private_local_retention_and_extraction", "documentTypes": ["technical_sheet_pdf", "technical_sheet_html"], "redistributeOriginals": false},
+      "seeds": [
+        {"url": "https://www.byd.com/br", "documentType": "commercial_index", "verification": "opened_public_html"},
+        {"url": "https://www.byd.com/br/manual-proprietario", "documentType": "manual_index", "verification": "official_search_content"},
+        {"url": "https://www.byd.com/content/dam/byd-site/br/manuais-auto-byd/manual-do-propriet%C3%A1rio-03-10-2024/KING_MP_24102_Site.pdf", "documentType": "owner_manual_pdf", "verification": "official_search_content"},
+        {"url": "https://www.byd.com/content/dam/byd-site/br/manuais-auto-byd/updates-29-10-2024/SHARK_MP_24101_Site.pdf", "documentType": "owner_manual_pdf", "verification": "official_search_content"},
+        {"url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_DolphinGS_V2.pdf", "documentType": "technical_sheet_pdf", "verification": "opened_pdf_2026-11-18", "documentEditionLabel": "review2026-07-09", "referringPage": "https://www.byd.com/br/car/dolphin.html", "observedPageCount": 6, "evidenceDocument": "docs/catalogo/etapa4-byd-fontes.md"},
+        {"url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_King_V2.pdf", "documentType": "technical_sheet_pdf", "verification": "opened_pdf_2026-11-18", "documentEditionLabel": "review2026-07-09", "referringPage": "https://www.byd.com/br/car/king.html", "observedPageCount": 6, "evidenceDocument": "docs/catalogo/etapa4-byd-fontes.md"}
+      ],
+      "terms": [{"url": "https://www.byd.com/br/termos-de-uso", "scope": "personal_use_and_prior_permission_for_reproduction"}],
+      "pending": ["Binary acquisition and extraction of identified technical sheets", "Model year and version subjects", "Historical press documents", "Non-technical-sheet documents outside the user declaration scope"]
+    },
+    {
+      "id": "toyota",
+      "allowedHosts": ["www.toyota.com.br", "media.toyota.com.br", "www.toyotacomunica.com.br"],
+      "documentHosts": ["media.toyota.com.br", "www.toyotacomunica.com.br"],
+      "retentionDecision": "technical_sheets_authorized_by_user_declaration",
+      "permanentStorage": true,
+      "permanentStorageDocumentTypes": ["technical_sheet_pdf", "technical_sheet_html"],
+      "retentionAuthorization": {"basis": "user_reported_in_person_permission", "evidenceDocument": "docs/catalogo/autorizacao-fichas-usuario-20261117.md", "independentlyVerified": false, "scope": "private_local_retention_and_extraction", "documentTypes": ["technical_sheet_pdf", "technical_sheet_html"], "redistributeOriginals": false},
+      "seeds": [
+        {"url": "https://www.toyota.com.br/", "documentType": "commercial_index", "verification": "fetch_403"},
+        {"url": "https://www.toyota.com.br/manuais", "documentType": "manual_index", "verification": "official_search_content_open_403"},
+        {"url": "https://www.toyotacomunica.com.br/document/", "documentType": "press_document_index", "verification": "official_search_content"},
+        {"url": "https://www.toyotacomunica.com.br/produto/corolla/", "documentType": "press_model_technical_page", "verification": "official_search_content", "priceObservation": "April_2025_historical_not_current"},
+        {"url": "https://www.toyotacomunica.com.br/wp-content/uploads/2023/09/Corolla-2024_Ficha-Tecnica.pdf", "documentType": "technical_sheet_pdf", "verification": "official_search_content", "documentEditionLabel": "Corolla 2024"},
+        {"url": "https://www.toyotacomunica.com.br/wp-content/uploads/2024/04/Corolla-Cross-2025_Ficha-Tecnica.pdf", "documentType": "technical_sheet_pdf", "verification": "official_search_content", "documentEditionLabel": "Corolla Cross 2025"},
+        {"url": "https://media.toyota.com.br/18601352-66bd-4d30-865c-c0b0344be76f.pdf", "documentType": "technical_sheet_pdf", "verification": "official_search_content_web_fetch_403_not_pipeline_result", "documentEditionLabel": "Corolla 2026"},
+        {"url": "https://media.toyota.com.br/ec6c63c4-38ae-4b47-a411-28386ed83cb9.pdf", "documentType": "technical_sheet_pdf", "verification": "official_search_content_web_fetch_403_not_pipeline_result", "documentEditionLabel": "Corolla Cross MY26"},
+        {"url": "https://media.toyota.com.br/e55bb767-63eb-4414-9217-71b79acc43f1.pdf", "documentType": "owner_manual_pdf", "verification": "official_search_content", "documentEditionLabel": null}
+      ],
+      "terms": [
+        {"url": "https://www.toyota.com.br/termos-de-uso", "scope": "personal_noncommercial_use_prior_permission_for_reproduction"},
+        {"url": "https://media.toyota.com.br/cc60c58a-e15d-4564-9f82-519b3e0f3573.pdf", "scope": "published_terms_pdf_scope_per_document_pending"}
+      ],
+      "pending": ["Technical sheet acquisition", "Fresh commercial evidence", "Pre-2015 sources", "Manual UUID edition and version", "Non-technical-sheet documents outside the user declaration scope"]
+    },
+    {
+      "id": "inmetro",
+      "allowedHosts": ["www.gov.br"],
+      "documentHosts": ["www.gov.br"],
+      "allowedPathPrefixes": ["/inmetro/"],
+      "retentionDecision": "original_private_copy_with_attribution_subject_to_document_notice",
+      "permanentStorage": true,
+      "redistributeDerivatives": false,
+      "seeds": [
+        {"url": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular", "documentType": "official_table_index", "verification": "opened_public_html"},
+        {"url": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/mascara-pbev-2026_19_jan-rev01.pdf/@@download/file", "documentType": "official_table_pdf", "verification": "opened_pdf", "observedPageCount": 9, "listingTitle": "Tabela PBEV 2026_25_AGO.pdf", "listingUpdatedOn": "2026-08-31", "internalUpdateLabel": "14/ago/26", "documentEditionLabel": "Tabela Ano 2026"},
+        {"url": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular/veiculos-leves-2013/@@download/file", "documentType": "official_table_pdf", "verification": "opened_pdf", "observedPageCount": 18, "documentEditionLabel": "2013"}
+      ],
+      "terms": [{"url": "https://creativecommons.org/licenses/by-nd/3.0/deed.en", "scope": "CC_BY_ND_3_0_declared_in_official_index_footer"}],
+      "pending": ["Check any document-specific notice before retention", "Original official XLSX not demonstrated", "Publication of derivatives not approved by this inventory"]
+    },
+    {
+      "id": "fipe_parallelum",
+      "allowedHosts": ["fipe.parallelum.com.br", "fipe.api.br"],
+      "documentHosts": ["fipe.parallelum.com.br"],
+      "retentionDecision": "pending_explicit_data_retention_license",
+      "permanentStorage": false,
+      "temporaryRetentionSeconds": null,
+      "apiBaseUrl": "https://fipe.parallelum.com.br/api/v2",
+      "apiMethod": "GET",
+      "apiCallsPerformed": 0,
+      "providerLimit": {"unauthenticatedRequests": 500, "windowHours": 24, "requestsPerSecond": null, "sourceUpdatedOn": "2026-10-24", "on429": "pause_respect_retry_after_when_present_no_limit_evasion"},
+      "seeds": [
+        {"url": "https://fipe.api.br/docs/comece-aqui", "documentType": "api_documentation", "verification": "opened_public_html"},
+        {"url": "https://fipe.parallelum.com.br/api/v2/cars/brands", "documentType": "api_discovery_json", "verification": "documented_endpoint_not_called"},
+        {"url": "https://fipe.parallelum.com.br/api/v2/references", "documentType": "api_reference_months_json", "verification": "documented_endpoint_not_called"}
+      ],
+      "terms": [{"url": "https://fipe.api.br/termos-de-uso", "scope": "limited_api_use_license_not_explicit_permanent_data_license", "documentEffectiveOn": "2026-05-01"}],
+      "upstreamReference": "https://veiculos.fipe.org.br/",
+      "pending": ["Permanent data and export permission", "Temporary cache TTL", "Additional burst limits", "Do not infer v1 quota or license from v2"]
+    }
+  ],
+  "firecrawl": {
+    "enabled": false,
+    "reason": "initial_balance_and_auto_recharge_off_not_verified",
+    "paidCallsPerformed": 0,
+    "effectiveCreditBudget": 0,
+    "plannedBudgetRule": "min(500, verified_initial_balance)",
+    "documentationOnly": [
+      "https://docs.firecrawl.dev/api-reference/endpoint/credit-usage",
+      "https://docs.firecrawl.dev/api-reference/endpoint/scrape"
+    ],
+    "creditUsageEndpoint": "https://api.firecrawl.dev/v2/team/credit-usage",
+    "creditUsageDoesNotVerifyAutoRecharge": true,
+    "uncertainTimeoutAutomaticRetry": false
+  }
+}

@@ -1,0 +1,7288 @@
+{
+  "schemaVersion": 1,
+  "contractId": "byd-manufacturer-pdf-text-candidates-v1",
+  "status": "implementation_contract",
+  "adapter": {
+    "name": "byd-manufacturer-pdf-candidates",
+    "version": "1"
+  },
+  "policyVersion": "byd-manufacturer-documentary-v1",
+  "layoutId": "byd-dolphin-review20260709-6p-v1",
+  "source": {
+    "kind": "manufacturer",
+    "sourceKey": "byd",
+    "sourceId": "3cdf45fa-2d1c-483d-a525-cc57541f3d03",
+    "originalArtifactId": "88b983b4-c2ff-4636-be1e-ecf32e95fc6d",
+    "originalSha256": "9c8d7749590ae685362e9ad1a4b0600e12639d771e9f5b229ceaf6b4209503de",
+    "originalByteLength": 1491049,
+    "extractionArtifactId": "dc823f5e-0f82-4bd4-8373-baaab0be0775",
+    "extractionSha256": "0b57f9e3122b3b85d809178c2b8fcf9b2489896a38f3d0c588ea82b9f784636a",
+    "extractionByteLength": 43853,
+    "canonicalResultSha256": "c726f0ca5d4d71a61ae0a0a80e67821e1394126165a12f56ba448eabfd6676df"
+  },
+  "edition": {
+    "value": "09/07/2026",
+    "meaning": "document_revision_not_model_year",
+    "references": [
+      {
+        "pageNumber": 6,
+        "itemIndexes": [
+          24
+        ]
+      }
+    ]
+  },
+  "pageFingerprints": [
+    {
+      "pageNumber": 1,
+      "itemCount": 5,
+      "view": [
+        0,
+        0,
+        1213.67,
+        1713.05
+      ],
+      "sha256": "52bb6613f5ba2752fe7cf2772fe0d7da9ab62ea5def02513b14ac8727775e71d",
+      "anchors": [
+        {
+          "itemIndex": 3,
+          "text": "O HATCH ELÉTRICO, COM MELHOR",
+          "transform": [
+            28.2513,
+            0,
+            0,
+            31.076430000000002,
+            317,
+            295.05
+          ]
+        },
+        {
+          "itemIndex": 4,
+          "text": "CUSTO-BENEFÍCIO DA CATEGORIA.",
+          "transform": [
+            28.2513,
+            0,
+            0,
+            31.076430000000002,
+            317,
+            261.050125476
+          ]
+        },
+        {
+          "itemIndex": 0,
+          "text": "Elétrico",
+          "transform": [
+            26.2543,
+            0,
+            0,
+            28.879730000000002,
+            42.3101,
+            1663.98
+          ]
+        },
+        {
+          "itemIndex": 1,
+          "text": "DOLPHIN",
+          "transform": [
+            93.2023,
+            0,
+            0,
+            102.52253,
+            95.5889,
+            1228.32
+          ]
+        },
+        {
+          "itemIndex": 2,
+          "text": "BYD",
+          "transform": [
+            37.0002,
+            0,
+            0,
+            40.70022,
+            99.0566,
+            1299.2604
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "itemCount": 51,
+      "view": [
+        0,
+        0,
+        1213.67,
+        1713.05
+      ],
+      "sha256": "852f4a5c4e4c8f28c77d0689da7ae33c5bfc88859fd0d1c6720b893af95e7911",
+      "anchors": [
+        {
+          "itemIndex": 0,
+          "text": "Especificações & Configurações",
+          "transform": [
+            37.6088,
+            0,
+            0,
+            46.296432800000005,
+            674.607,
+            1630.8247
+          ]
+        },
+        {
+          "itemIndex": 49,
+          "text": "DOLPHIN",
+          "transform": [
+            31.3406,
+            0,
+            0,
+            38.5802786,
+            526.523,
+            102.3477
+          ]
+        },
+        {
+          "itemIndex": 50,
+          "text": "BYD",
+          "transform": [
+            10.5344,
+            0,
+            0,
+            12.9678464,
+            527.306,
+            126.615
+          ]
+        },
+        {
+          "itemIndex": 1,
+          "text": "PARÂMETROS BÁSICOS",
+          "transform": [
+            31.3406,
+            0,
+            0,
+            38.5802786,
+            322.025,
+            1451.56
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "itemCount": 44,
+      "view": [
+        0,
+        0,
+        1213.67,
+        1713.05
+      ],
+      "sha256": "cf92fc8d297f7ed015e45b66db56817518479f49d2870a44ab4b6d627feaf9c5",
+      "anchors": [
+        {
+          "itemIndex": 0,
+          "text": "Especificações & Configurações",
+          "transform": [
+            37.6088,
+            0,
+            0,
+            50.583836000000005,
+            674.607,
+            1630.8247
+          ]
+        },
+        {
+          "itemIndex": 42,
+          "text": "DOLPHIN",
+          "transform": [
+            31.3406,
+            0,
+            0,
+            42.153107,
+            526.516,
+            102.3477
+          ]
+        },
+        {
+          "itemIndex": 43,
+          "text": "BYD",
+          "transform": [
+            10.5344,
+            0,
+            0,
+            14.168768,
+            527.299,
+            126.615
+          ]
+        },
+        {
+          "itemIndex": 1,
+          "text": "ENERGIA",
+          "transform": [
+            31.3406,
+            0,
+            0,
+            42.153107,
+            296.953,
+            1451.56
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "itemCount": 43,
+      "view": [
+        0,
+        0,
+        1213.67,
+        1713.05
+      ],
+      "sha256": "9c90e3b7fec3cc82ac2f1f0f4836841dc19cdd2f3d4560d7bb937ea237b8e6c3",
+      "anchors": [
+        {
+          "itemIndex": 0,
+          "text": "Especificações & Configurações",
+          "transform": [
+            37.6088,
+            0,
+            0,
+            49.2299192,
+            674.607,
+            1630.8247
+          ]
+        },
+        {
+          "itemIndex": 41,
+          "text": "DOLPHIN",
+          "transform": [
+            31.3406,
+            0,
+            0,
+            41.0248454,
+            526.509,
+            102.3477
+          ]
+        },
+        {
+          "itemIndex": 42,
+          "text": "BYD",
+          "transform": [
+            10.5344,
+            0,
+            0,
+            13.7895296,
+            527.292,
+            126.615
+          ]
+        },
+        {
+          "itemIndex": 1,
+          "text": "SEGURANÇA & CONVENIÊNCIA",
+          "transform": [
+            31.3406,
+            0,
+            0,
+            41.0248454,
+            195.879,
+            1451.56
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "itemCount": 42,
+      "view": [
+        0,
+        0,
+        1213.67,
+        1713.05
+      ],
+      "sha256": "f8143c882546fb08022b163dddf93c943b6eb83855b632b55c39a5240cf0fdca",
+      "anchors": [
+        {
+          "itemIndex": 0,
+          "text": "Especificações & Configurações",
+          "transform": [
+            37.6088,
+            0,
+            0,
+            49.2299192,
+            674.607,
+            1630.8247
+          ]
+        },
+        {
+          "itemIndex": 40,
+          "text": "DOLPHIN",
+          "transform": [
+            31.3406,
+            0,
+            0,
+            41.0248454,
+            526.502,
+            102.3477
+          ]
+        },
+        {
+          "itemIndex": 41,
+          "text": "BYD",
+          "transform": [
+            10.5344,
+            0,
+            0,
+            13.7895296,
+            527.285,
+            126.615
+          ]
+        },
+        {
+          "itemIndex": 1,
+          "text": "SEGURANÇA & CONVENIÊNCIA",
+          "transform": [
+            31.3406,
+            0,
+            0,
+            41.0248454,
+            221.191,
+            1451.56
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "itemCount": 25,
+      "view": [
+        0,
+        0,
+        1213.67,
+        1713.05
+      ],
+      "sha256": "fb9b60876b8820e5a687b0dfbd750fcd677b1073efda0b7bd8e18fc05eeb425d",
+      "anchors": [
+        {
+          "itemIndex": 0,
+          "text": "Especificações & Configurações",
+          "transform": [
+            37.6088,
+            0,
+            0,
+            46.296432800000005,
+            674.607,
+            1630.8247
+          ]
+        },
+        {
+          "itemIndex": 22,
+          "text": "DOLPHIN",
+          "transform": [
+            31.3406,
+            0,
+            0,
+            38.5802786,
+            526.196,
+            102.3477
+          ]
+        },
+        {
+          "itemIndex": 23,
+          "text": "BYD",
+          "transform": [
+            10.5344,
+            0,
+            0,
+            12.9678464,
+            526.979,
+            126.615
+          ]
+        },
+        {
+          "itemIndex": 1,
+          "text": "AR CONDICIONADO",
+          "transform": [
+            31.3406,
+            0,
+            0,
+            38.5802786,
+            206.37,
+            1446.86
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "candidates": 1,
+    "fieldsPerCandidate": 90,
+    "proposalBytes": 1048576,
+    "outputBytes": 1048576
+  },
+  "blocks": [
+    {
+      "id": "byd-dolphin-review20260709:document",
+      "ordinal": 0,
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "anchor": {
+        "pageNumber": 1,
+        "itemIndexes": [
+          1
+        ]
+      },
+      "modelYear": null,
+      "canonicalIdentity": null,
+      "canonicalPropulsion": null,
+      "subjectId": null,
+      "identityEvidence": {
+        "brandName": [
+          {
+            "pageNumber": 1,
+            "itemIndexes": [
+              2
+            ]
+          }
+        ],
+        "familyName": [
+          {
+            "pageNumber": 1,
+            "itemIndexes": [
+              1
+            ]
+          }
+        ],
+        "versionName": [],
+        "engineName": [],
+        "transmission": [],
+        "modelYear": [],
+        "market": []
+      },
+      "diagnostics": [
+        "MODEL_YEAR_UNEVIDENCED",
+        "MARKET_UNEVIDENCED",
+        "VERSION_UNEVIDENCED"
+      ],
+      "fields": {
+        "brandLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                2
+              ]
+            }
+          ],
+          "expectedHeaderText": "BYD",
+          "expectedText": "BYD",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "BYD"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "document"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  2
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  2
+                ]
+              },
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  2
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "modelLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                1
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                1
+              ]
+            }
+          ],
+          "expectedHeaderText": "DOLPHIN",
+          "expectedText": "DOLPHIN",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "DOLPHIN"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "document"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "coverEnergyLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                0
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                0
+              ]
+            }
+          ],
+          "expectedHeaderText": "Elétrico",
+          "expectedText": "Elétrico",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Elétrico"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "document"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              },
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  0
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "revisionLabel": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "expectedHeaderText": "Revisado em: 09/07/2026",
+          "expectedText": "Revisado em: 09/07/2026",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Revisado em: 09/07/2026"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "document"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "energyType": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "expectedHeaderText": "Tipo de energia\n",
+          "expectedText": "Elétrico\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Elétrico\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "length": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                3
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                19
+              ]
+            }
+          ],
+          "expectedHeaderText": "Comprimento (m)\n",
+          "expectedText": "4,13\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "4.13",
+            "pattern": "^(4,13)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "m",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  3
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "width": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                4
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "expectedHeaderText": "Largura (m)\n",
+          "expectedText": "1,77\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "1.77",
+            "pattern": "^(1,77)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "m",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  20
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  4
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  20
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "height": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                5
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                21
+              ]
+            }
+          ],
+          "expectedHeaderText": "Altura (m)\n",
+          "expectedText": "1,57\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "1.57",
+            "pattern": "^(1,57)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "m",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  21
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  5
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  21
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "wheelbase": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                6
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "expectedHeaderText": "Distância entre eixos (m)\n",
+          "expectedText": "2,70\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "2.70",
+            "pattern": "^(2,70)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "m",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  22
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  6
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  22
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "groundClearance": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                7
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                23
+              ]
+            }
+          ],
+          "expectedHeaderText": "Distância do solo (mm)\n",
+          "expectedText": "150\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "150",
+            "pattern": "^(150)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "mm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  7
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "kerbWeight": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                8
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "expectedHeaderText": "Peso em ordem de marcha (kg)\n",
+          "expectedText": "1405\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "1405",
+            "pattern": "^(1405)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "kg",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  8
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "grossWeight": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                9
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                25
+              ]
+            }
+          ],
+          "expectedHeaderText": "Peso bruto total (kg)\n",
+          "expectedText": "1780\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "1780",
+            "pattern": "^(1780)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "kg",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  25
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  9
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  25
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "luggageVolume": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                26
+              ]
+            }
+          ],
+          "expectedHeaderText": "Volume do porta-malas (L)\n",
+          "expectedText": "250 L\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "250",
+            "pattern": "^(250) L\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "L",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  26
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  10
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  26
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "tyres": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                11
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                27
+              ]
+            }
+          ],
+          "expectedHeaderText": "Pneus\n",
+          "expectedText": "195/60 R16\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "195/60 R16\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  27
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "punctureSolution": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                28
+              ]
+            }
+          ],
+          "expectedHeaderText": "Solução em caso de furo de pneu\n",
+          "expectedText": "Estepe temporário\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Estepe temporário\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  28
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "frontSuspension": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                13
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                29
+              ]
+            }
+          ],
+          "expectedHeaderText": "Suspensão dianteira\n",
+          "expectedText": "McPherson\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "McPherson\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  29
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "rearSuspension": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                14
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                30
+              ]
+            }
+          ],
+          "expectedHeaderText": "Suspensão traseira\n",
+          "expectedText": "Eixo de torção\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Eixo de torção\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  30
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "frontBrake": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                15
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                31
+              ]
+            }
+          ],
+          "expectedHeaderText": "Freio dianteiro\n",
+          "expectedText": "Disco ventilado\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Disco ventilado\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  31
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "rearBrake": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                16
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                32
+              ]
+            }
+          ],
+          "expectedHeaderText": "Freio traseiro\n",
+          "expectedText": "Disco sólido\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Disco sólido\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  32
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "seats": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                17
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                33
+              ]
+            }
+          ],
+          "expectedHeaderText": "Assentos",
+          "expectedText": "5 lugares",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "5 lugares"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  33
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "drive": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                35
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                42
+              ]
+            }
+          ],
+          "expectedHeaderText": "Tração\n",
+          "expectedText": "Dianteira\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Dianteira\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  42
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "drivingModes": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                36
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                43
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modos de condução\n",
+          "expectedText": "Eco / Sport / Neve\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Eco / Sport / Neve\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  43
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "electricVehiclePower": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                37
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                44
+              ]
+            }
+          ],
+          "expectedHeaderText": "Potência máxima (cv)\n",
+          "expectedText": "95\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "95",
+            "pattern": "^(95)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "cv",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "component": "vehicle_electric",
+            "measurement": "maximum"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  44
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  37
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  44
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  37
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  2,
+                  18
+                ]
+              }
+            ],
+            "measurement": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  37
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "electricVehicleTorque": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                38
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                45
+              ]
+            }
+          ],
+          "expectedHeaderText": "Torque máximo (N.m)\n",
+          "expectedText": "180",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "180",
+            "pattern": "^(180)$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "N.m",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "component": "vehicle_electric",
+            "measurement": "maximum"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  45
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  38
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  45
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  38
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  2,
+                  18
+                ]
+              }
+            ],
+            "measurement": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  38
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "acceleration": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                39
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                46
+              ]
+            }
+          ],
+          "expectedHeaderText": "Aceleração 0 à 100km/h (s)\n",
+          "expectedText": "10,9\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "10.9",
+            "pattern": "^(10,9)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "s",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "measurement": "0–100 km/h"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  46
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  39
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  46
+                ]
+              }
+            ],
+            "measurement": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  39
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "topSpeed": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                40
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                47
+              ]
+            }
+          ],
+          "expectedHeaderText": "Velocidade máxima (Km/h)\n",
+          "expectedText": "150\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "150",
+            "pattern": "^(150)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "Km/h",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "measurement": "maximum"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  47
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  40
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  47
+                ]
+              }
+            ],
+            "measurement": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  40
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "energyConsumption": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                41
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                48
+              ]
+            }
+          ],
+          "expectedHeaderText": "Consumo energético (Mj/km)",
+          "expectedText": "0,42",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "0.42",
+            "pattern": "^(0,42)$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "Mj/km",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  48
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  41
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  48
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "tractionBatteryType": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                8
+              ]
+            }
+          ],
+          "expectedHeaderText": "Tipo de bateria\n",
+          "expectedText": "Blade\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Blade\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "component": "traction_battery"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  8
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  2
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  8
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "tractionBatteryCapacity": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                3
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                9
+              ]
+            }
+          ],
+          "expectedHeaderText": "Capacidade da bateria (kWh)\n",
+          "expectedText": "44,9\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "44.9",
+            "pattern": "^(44,9)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "kWh",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "component": "traction_battery"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  9
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  3
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  9
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  3
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "electricRange": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                4
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "expectedHeaderText": "Autonomia elétrica PBEV (km)\n",
+          "expectedText": "291\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "291",
+            "pattern": "^(291)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "km",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "component": "electric_drive",
+            "cycle": "PBEV"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  10
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  4
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  10
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  4
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "cycle": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  4
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "chargingType": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                5
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                11
+              ]
+            }
+          ],
+          "expectedHeaderText": "Tipo de carregamento\n",
+          "expectedText": "AC/DC\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "AC/DC\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  11
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "acChargingPower": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                6
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Potência de carregamento (kW)\n",
+          "expectedText": "6,6 kW (AC) | 60 kW (DC)\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "6.6",
+            "pattern": "^(6,6) kW \\(AC\\) \\| 60 kW \\(DC\\)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "kW",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "component": "charging",
+            "chargingMode": "AC"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  12
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  6
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  12
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  6
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "chargingMode": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  12
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "dcChargingPower": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                6
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Potência de carregamento (kW)\n",
+          "expectedText": "6,6 kW (AC) | 60 kW (DC)\n",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "60",
+            "pattern": "^6,6 kW \\(AC\\) \\| (60) kW \\(DC\\)\\n$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": "kW",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "component": "charging",
+            "chargingMode": "DC"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  12
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  6
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  12
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  6
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "chargingMode": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  12
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "vehicleDischarge": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                7
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                13
+              ]
+            }
+          ],
+          "expectedHeaderText": "Função de descarga do veículo (VTOL)",
+          "expectedText": "●",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ]
+          }
+        },
+        "frontLed": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                15
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                19
+              ]
+            }
+          ],
+          "expectedHeaderText": "Faróis dianteiros de LED\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  14
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  14
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ]
+          }
+        },
+        "rearFog": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                16
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "expectedHeaderText": "Farol de neblina traseiros\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  14
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  14
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  20
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  20
+                ]
+              }
+            ]
+          }
+        },
+        "daytimeLed": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                17
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                21
+              ]
+            }
+          ],
+          "expectedHeaderText": "Luzes Diurnas LED\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  14
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  14
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  21
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  21
+                ]
+              }
+            ]
+          }
+        },
+        "rearLed": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "expectedHeaderText": "Lanterna traseira LED",
+          "expectedText": "●",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  14
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  14
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  22
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  22
+                ]
+              }
+            ]
+          }
+        },
+        "instrumentPanel": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                33
+              ]
+            }
+          ],
+          "expectedHeaderText": "Painel de instrumentos\n",
+          "expectedText": "5”\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "5”\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  33
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "multifunctionWheel": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                25
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                34
+              ]
+            }
+          ],
+          "expectedHeaderText": "Volante multifuncional\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ]
+          }
+        },
+        "wirelessPhoneCharging": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                26
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                35
+              ]
+            }
+          ],
+          "expectedHeaderText": "Carregamento de celular por indução\n",
+          "expectedText": "com ventilação\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "com ventilação\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  35
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "socket12v": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                27
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                36
+              ]
+            }
+          ],
+          "expectedHeaderText": "Tomada 12V\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "component": "accessory_socket"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  36
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  27
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  36
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  36
+                ]
+              }
+            ]
+          }
+        },
+        "upholstery": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                28
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                37
+              ]
+            }
+          ],
+          "expectedHeaderText": "Revestimento dos bancos\n",
+          "expectedText": "Couro Ecológico Premium\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Couro Ecológico Premium\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  37
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "wheelAdjustment": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                29
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                38
+              ]
+            }
+          ],
+          "expectedHeaderText": "Ajuste do volante\n",
+          "expectedText": "Manual (4 Direções)\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Manual (4 Direções)\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  38
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "driverSeat": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                30
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                39
+              ]
+            }
+          ],
+          "expectedHeaderText": "Ajuste banco do motorista\n",
+          "expectedText": "Elétrico (6 Direções)\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Elétrico (6 Direções)\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  39
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "passengerSeat": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                31
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                40
+              ]
+            }
+          ],
+          "expectedHeaderText": "Ajuste banco do passageiro\n",
+          "expectedText": "Manual (4 Direções)\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Manual (4 Direções)\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  40
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "childSeatFixing": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                32
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                41
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sistema de fixação de cadeirinha infantil",
+          "expectedText": "Isofix",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Isofix"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  23
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  41
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "rearParkingSensor": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                15
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sensor de estacionamento traseiro",
+          "expectedText": "3 Radares\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "3 Radares\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  15
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "keyless": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                3
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                16
+              ]
+            }
+          ],
+          "expectedHeaderText": "Chave presencial\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  16
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  16
+                ]
+              }
+            ]
+          }
+        },
+        "driverFrontAirbag": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                4
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                17
+              ]
+            }
+          ],
+          "expectedHeaderText": "Airbag frontal do motorista\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  17
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  17
+                ]
+              }
+            ]
+          }
+        },
+        "passengerFrontAirbag": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                5
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "expectedHeaderText": "Airbag frontal do passageiro\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          }
+        },
+        "frontSideAirbags": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                6
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                19
+              ]
+            }
+          ],
+          "expectedHeaderText": "Airbags Lateral dianteiro\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ]
+          }
+        },
+        "curtainAirbags": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                7
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "expectedHeaderText": "Airbags de cortina dianteiro e traseiro Integrado\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  20
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  20
+                ]
+              }
+            ]
+          }
+        },
+        "frontSeatbelts": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                8
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                21
+              ]
+            }
+          ],
+          "expectedHeaderText": "Cintos de segurança dianteiros com pré-tensionamento e limitação de força\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  21
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  21
+                ]
+              }
+            ]
+          }
+        },
+        "seatbeltAlarm": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                9
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "expectedHeaderText": "Aviso sonoro de cinto de segurança não afivelado para todos os assentos\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  22
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  22
+                ]
+              }
+            ]
+          }
+        },
+        "electricBootRelease": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                23
+              ]
+            }
+          ],
+          "expectedHeaderText": "Desbloqueio elétrico do porta-malas\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  23
+                ]
+              }
+            ]
+          }
+        },
+        "rearDefogger": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                11
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "expectedHeaderText": "Desembaçador elétrico do vidro traseiro\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ]
+          }
+        },
+        "electricMirrorAdjust": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                25
+              ]
+            }
+          ],
+          "expectedHeaderText": "Ajuste elétrico dos espelhos retrovisores\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  25
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  25
+                ]
+              }
+            ]
+          }
+        },
+        "heatedMirrors": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                13
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                26
+              ]
+            }
+          ],
+          "expectedHeaderText": "Espelho retrovisor com desembaçador\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  26
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  26
+                ]
+              }
+            ]
+          }
+        },
+        "foldingMirrors": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                14
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                27
+              ]
+            }
+          ],
+          "expectedHeaderText": "Rebatimento elétrico dos retrovisores",
+          "expectedText": "●",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  27
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  27
+                ]
+              }
+            ]
+          }
+        },
+        "steeringAssist": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                29
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                35
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sistema de direção assistida elétrica (C-EPS)\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  35
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  35
+                ]
+              }
+            ]
+          }
+        },
+        "abs": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                30
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                36
+              ]
+            }
+          ],
+          "expectedHeaderText": "Freio ABS\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  36
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  36
+                ]
+              }
+            ]
+          }
+        },
+        "tractionControl": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                31
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                37
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sistema de controle de tração (TCS)\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  37
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  37
+                ]
+              }
+            ]
+          }
+        },
+        "brakeForceDistribution": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                32
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                38
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sistema de distribuição eletrônica de força de frenagem (EBD)\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  38
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  38
+                ]
+              }
+            ]
+          }
+        },
+        "hillStart": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                33
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                39
+              ]
+            }
+          ],
+          "expectedHeaderText": "Assistência de partida em rampas (HHC)\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  39
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  39
+                ]
+              }
+            ]
+          }
+        },
+        "comfortBraking": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                34
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                40
+              ]
+            }
+          ],
+          "expectedHeaderText": "Função de frenagem confortável (CST)",
+          "expectedText": "●",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  1,
+                  28
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  40
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  40
+                ]
+              }
+            ]
+          }
+        },
+        "parkingBrake": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                3
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                11
+              ]
+            }
+          ],
+          "expectedHeaderText": "Freio de estacionamento eletrônico\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  11
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  11
+                ]
+              }
+            ]
+          }
+        },
+        "tyrePressure": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                4
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sistema direto de monitoramento de pressão dos pneus (TPMS)\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  12
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  12
+                ]
+              }
+            ]
+          }
+        },
+        "stabilityControl": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                5
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                13
+              ]
+            }
+          ],
+          "expectedHeaderText": "Controle eletrônico de estabilidade (VDC)\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ]
+          }
+        },
+        "cruiseControl": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                6
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                14
+              ]
+            }
+          ],
+          "expectedHeaderText": "Controle de cruzeiro (CC)\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  14
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  14
+                ]
+              }
+            ]
+          }
+        },
+        "intelligentBrake": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                7
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                15
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sistema de freio inteligente (IPB)\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  15
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  15
+                ]
+              }
+            ]
+          }
+        },
+        "hydraulicBrakeAssist": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                8
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                16
+              ]
+            }
+          ],
+          "expectedHeaderText": "Assistência hidráulica de frenagem\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  16
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  16
+                ]
+              }
+            ]
+          }
+        },
+        "parkingDeceleration": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                9
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                17
+              ]
+            }
+          ],
+          "expectedHeaderText": "Controle de desaceleração de estacionamento\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  17
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  17
+                ]
+              }
+            ]
+          }
+        },
+        "regenerativeBraking": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sistema de frenagem regenerativa coordenada (CRBS)",
+          "expectedText": "●",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          }
+        },
+        "camera360": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                29
+              ]
+            }
+          ],
+          "expectedHeaderText": "Câmera 360º\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  29
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  29
+                ]
+              }
+            ]
+          }
+        },
+        "multimediaDisplay": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                21
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                30
+              ]
+            }
+          ],
+          "expectedHeaderText": "Multimídia\n",
+          "expectedText": "12,8”\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "12,8”\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  30
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "multimediaSystem": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                31
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sistema\n",
+          "expectedText": "DiLink\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "DiLink\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  31
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "overTheAir": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                23
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                32
+              ]
+            }
+          ],
+          "expectedHeaderText": "Atualização remota OTA (Over-the-Air) ",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  32
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  32
+                ]
+              }
+            ]
+          }
+        },
+        "mobileData": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                33
+              ]
+            }
+          ],
+          "expectedHeaderText": "Pacote de tráfego 4G\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  33
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  33
+                ]
+              }
+            ]
+          }
+        },
+        "phoneIntegration": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                25
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                34
+              ]
+            }
+          ],
+          "expectedHeaderText": "Conexão Apple CarPlay e Android Auto\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ]
+          }
+        },
+        "voiceCommands": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                26
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                35
+              ]
+            }
+          ],
+          "expectedHeaderText": "Comandos de Voz\n",
+          "expectedText": "2 Zonas\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "2 Zonas\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  35
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "audioSystem": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                27
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                36
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sistema de Som\n",
+          "expectedText": "6 Altofalantes\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "6 Altofalantes\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  36
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "usbPorts": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                28
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                37,
+                38,
+                39
+              ]
+            }
+          ],
+          "expectedHeaderText": "Entrada USB",
+          "expectedText": "3 Entradas\n\nFrente: 1 Tipo C + 1 Tipo A\n\nTraseira: 1 Tipo A",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "3 Entradas\n\nFrente: 1 Tipo C + 1 Tipo A\n\nTraseira: 1 Tipo A"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  19
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  37,
+                  38,
+                  39
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "digitalAirConditioning": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                2
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                4
+              ]
+            }
+          ],
+          "expectedHeaderText": "Digital\n",
+          "expectedText": "●\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  4
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  4
+                ]
+              }
+            ]
+          }
+        },
+        "airFilter": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                3
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                5
+              ]
+            }
+          ],
+          "expectedHeaderText": "Filtro de ar PM 2.5",
+          "expectedText": "●",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "●"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  1
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  1
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  5
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "EQUIPMENT_MARKER_LITERAL"
+          ],
+          "diagnosticEvidence": {
+            "marker": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  5
+                ]
+              }
+            ]
+          }
+        },
+        "privateVehicleWarranty": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                7
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "expectedHeaderText": "Veículo particular\n",
+          "expectedText": "6 anos ou 200.000km\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "6 anos ou 200.000km\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "condition": "duration_or_distance"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  6
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  10
+                ]
+              }
+            ],
+            "condition": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  10
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "commercialVehicleWarranty": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                8
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                11
+              ]
+            }
+          ],
+          "expectedHeaderText": "Veículo comercial\n",
+          "expectedText": "6 anos ou 100.000km\n",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "6 anos ou 100.000km\n"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "condition": "duration_or_distance"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  6
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  11
+                ]
+              }
+            ],
+            "condition": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  11
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "bladeWarranty": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                9
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Bateria Blade",
+          "expectedText": "8 anos ou 200.000km",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "8 anos ou 200.000km"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "single_model",
+            "condition": "duration_or_distance"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  6
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  12
+                ]
+              }
+            ],
+            "condition": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  12
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "exteriorPalette": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                13
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                14,
+                16,
+                18
+              ]
+            }
+          ],
+          "expectedHeaderText": "COR EXTERNA",
+          "expectedText": "Dolphin Grey\nSand White\nDelan Black",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Dolphin Grey\nSand White\nDelan Black"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "document_palette"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  13
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  13
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  14,
+                  16,
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "interiorPalette": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                15
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                19,
+                21
+              ]
+            }
+          ],
+          "expectedHeaderText": "COR INTERNA",
+          "expectedText": "Mark Orange\nBoba Brown",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Mark Orange\nBoba Brown"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "documentRevision": "09/07/2026",
+            "scope": "document_palette"
+          },
+          "contextEvidence": {
+            "documentRevision": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "section": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  15
+                ]
+              }
+            ],
+            "scope": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  15
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  19,
+                  21
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        }
+      }
+    }
+  ]
+}

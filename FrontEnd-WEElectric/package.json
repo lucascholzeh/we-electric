@@ -5,10 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:local": "vite --mode catalogo-local",
+    "build:local": "vite build --mode catalogo-local",
+    "preview:local": "vite preview --mode catalogo-local",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "node scripts/catalogo-e2e.mjs test",
+    "test:e2e:serve": "node scripts/catalogo-e2e.mjs serve",
+    "test:e2e:install": "node scripts/catalogo-e2e.mjs install",
     "lint": "eslint ."
   },
   "dependencies": {
@@ -20,6 +26,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.1",
     "@vitejs/plugin-vue": "^5.0.5",
     "autoprefixer": "^10.4.19",
     "eslint": "^10.13.0",

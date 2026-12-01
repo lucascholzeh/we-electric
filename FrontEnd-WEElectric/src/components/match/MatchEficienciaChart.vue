@@ -38,6 +38,7 @@
 <script setup>
 import { computed } from 'vue'
 import { custoPor100Km, formatarMoeda, formatarNumero } from '@/utils/custos.js'
+import { consumptionPerKm, powertrainOf } from '@/utils/catalogoDomain.js'
 
 const props = defineProps({
   veiculo: { type: Object, required: true },
@@ -80,14 +81,22 @@ const metricas = computed(() => {
   let eficiencia = null
   let unidade = ''
   if (cidEle && estEle) {
-    eficiencia = (cidEle + estEle) / 2
+    eficiencia = props.veiculo.catalogo ? props.veiculo.consumoKwh : (cidEle + estEle) / 2
     unidade = 'km/kWh'
   } else if (cid && est) {
-    eficiencia = (cid + est) / 2
+    eficiencia = props.veiculo.catalogo ? props.veiculo.consumoL : (cid + est) / 2
     unidade = 'km/L'
   } else {
     eficiencia = cidEle || estEle || cid || est || null
     unidade = (cidEle || estEle) ? 'km/kWh' : 'km/L'
+  }
+  if (props.veiculo.catalogo) {
+    const simulation = props.veiculo.simulation || {}, pt = powertrainOf(props.veiculo)
+    const share = pt === 'BEV' ? 100 : pt === 'PHEV' ? Number(simulation.electricShare) : 0
+    const electric = share === 100
+    const measured = share === 0 || share === 100 ? consumptionPerKm(props.veiculo, electric, 'misto', simulation.fuel || props.veiculo.fuel?.value) : null
+    eficiencia = measured ? 1 / measured.quantity : null
+    unidade = electric ? 'km/kWh' : 'km/L'
   }
   const eficiPct = eficiencia != null
     ? clampPct((eficiencia / props.maxValores.eficiencia) * 100)
@@ -100,7 +109,7 @@ const metricas = computed(() => {
       valorFormatado: custo != null ? formatarMoeda(custo) : '—',
       percentual: custoPct,
       cor: '#A3E635',
-      descricao: ehEletrico ? 'Energia residencial' : 'Combustível mais econômico',
+      descricao: props.veiculo.catalogo ? 'Hipóteses de tarifa e participação informadas' : ehEletrico ? 'Energia residencial' : 'Combustível mais econômico',
     },
     {
       key: 'autonomia',
@@ -118,7 +127,7 @@ const metricas = computed(() => {
         : '—',
       percentual: eficiPct,
       cor: '#F59E0B',
-      descricao: 'Consumo médio (cidade + estrada)',
+      descricao: powertrainOf(props.veiculo) === 'PHEV' && Number(props.veiculo.simulation?.electricShare) > 0 && Number(props.veiculo.simulation?.electricShare) < 100 ? 'Modos distintos: consulte custo por distância; unidades não se somam.' : 'Consumo misto por distância (ou combinado medido)',
     },
   ]
 })

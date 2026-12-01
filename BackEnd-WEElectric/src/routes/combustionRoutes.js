@@ -9,6 +9,7 @@ import {
 } from '../controllers/combustionController.js'
 
 const router = Router()
+router.use('/combustion', (_req, res, next) => { res.set('Cache-Control', 'no-store'); next() })
 
 router.get('/combustion/buscar', buscarVeiculo)
 router.get('/combustion/marcas', listarMarcas)

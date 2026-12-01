@@ -39,6 +39,19 @@
       </header>
 
       <div class="relative max-w-4xl mx-auto">
+        <CatalogoFiltros v-model="filtros" />
+        <p v-if="erroVeiculos" role="alert" class="text-red-400 mb-4">{{ erroVeiculos }}</p>
+        <label class="block text-gray-300 text-sm mb-4">Cenário de uso
+          <select v-model="cenario" class="block mt-1 min-h-[44px] bg-surface2 border border-surface3 rounded-lg px-3">
+            <option value="cidade">Cidade</option><option value="estrada">Estrada</option><option value="misto">Misto</option>
+          </select>
+        </label>
+        <p v-if="cenario === 'misto'" class="text-sm text-gray-400 mb-4">Hipótese: sem medição combinada, 50% da distância em cidade e 50% em estrada; gasto ponderado por distância.</p>
+        <label class="block text-gray-300 text-sm mb-4">Combustível da simulação (flex)
+          <select v-model="combustivelCalculo" class="block mt-1 min-h-[44px] bg-surface2 border border-surface3 rounded-lg px-3">
+            <option value="">Usar combustível declarado</option><option value="gasoline">Gasolina</option><option value="ethanol">Etanol</option><option value="diesel">Diesel</option>
+          </select>
+        </label>
         <!-- Mode Toggle — desktop only (above cards) -->
         <div class="hidden md:block mb-8">
           <p class="text-center text-mono-label text-gray-500 mb-2.5">Tipo do novo veículo</p>
@@ -66,6 +79,7 @@
                 :erro="erros.combustaoModelo"
                 @update:model-value="selecionarAtual"
               />
+              <CampoEntrada v-if="atualModelo?.powertrain?.value === 'PHEV'" id="atual-pct" label="Percentual elétrico do veículo atual" v-model="percentualEletricoAtual" inputmode="decimal" suffix="%" hint="Obrigatório: informe de 0 a 100" />
 
               <!-- Specs do veículo selecionado (mostra conforme tipo) -->
               <Transition name="fade">
@@ -116,7 +130,7 @@
               />
 
               <!-- Elétrico ou híbrido → preço da energia -->
-              <template v-if="atualCategoria === 'eletrico' || atualCategoria === 'hibrido'">
+              <template v-if="atualModelo?.powertrain?.value === 'BEV' || atualModelo?.powertrain?.value === 'PHEV'">
                 <div>
                   <label class="block text-mono-label text-gray-400 mb-2">Tipo de recarga</label>
                   <div class="flex rounded-lg bg-surface2 border border-surface3 p-1">
@@ -153,7 +167,7 @@
                   placeholder="Ex: 0,85"
                   prefix="R$"
                   suffix="/kWh"
-                  hint="Ajuste conforme sua tarifa"
+                  hint="Hip�tese edit�vel: sua tarifa"
                   :erro="erros.atualPrecoEnergia"
                 />
               </template>
@@ -202,20 +216,20 @@
                   <div class="flex justify-between items-center">
                     <span class="font-body text-xs text-gray-400">Consumo elétrico</span>
                     <span class="font-mono-feature text-sm text-primary font-bold tabular-nums">
-                      {{ novoModelo.consumoKwh }} km/kWh
+                      {{ novoModelo.consumoKwh == null ? 'Não informado' : `${Number(novoModelo.consumoKwh).toFixed(2)} km/kWh` }}
                     </span>
                   </div>
                   <div v-if="modoVeiculo === 'hibrido'" class="flex justify-between items-center pt-1.5 mt-0.5 border-t border-surface3/60">
                     <span class="font-body text-xs text-gray-400">Consumo combustão</span>
                     <span class="font-mono-feature text-sm text-orange-400 font-bold tabular-nums">
-                      {{ novoModelo.consumoL }} km/L
+                      {{ novoModelo.consumoL == null ? 'Não informado' : `${Number(novoModelo.consumoL).toFixed(2)} km/L` }}
                     </span>
                   </div>
                 </div>
               </Transition>
 
               <!-- Tipo de recarga + Preço da energia (só após selecionar modelo) -->
-              <template v-if="novoModelo">
+              <template v-if="novoModelo?.powertrain?.value === 'BEV' || novoModelo?.powertrain?.value === 'PHEV'">
                 <div>
                   <label class="block text-mono-label text-gray-400 mb-2">Tipo de recarga</label>
                   <div class="flex rounded-lg bg-surface2 border border-surface3 p-1">
@@ -256,13 +270,13 @@
                   placeholder="Ex: 0,85"
                   prefix="R$"
                   suffix="/kWh"
-                  hint="Ajuste conforme sua tarifa"
+                  hint="Hip�tese edit�vel: sua tarifa"
                   :erro="erros.novoPrecoEnergia"
                 />
               </template>
 
               <!-- Campos específicos do híbrido (só com modelo selecionado) -->
-              <template v-if="novoModelo && modoVeiculo === 'hibrido'">
+              <template v-if="novoModelo && novoModelo.powertrain?.value !== 'BEV'">
                 <div class="border-t border-surface3 pt-4 mt-1">
                   <p class="text-mono-label text-gray-500 mb-3">
                     Motor a combustão (híbrido)
@@ -280,20 +294,19 @@
                       :erro="erros.novoPrecoCombHib"
                     />
 
-                    <div>
+                    <div v-if="novoModelo.powertrain?.value === 'PHEV'">
                       <label for="hib-pct" class="flex items-center justify-between font-body text-sm text-gray-300 mb-2">
                         <span>Uso no modo elétrico</span>
                         <span class="font-mono-feature font-bold text-primary text-base tabular-nums">{{ percentualEletrico }}%</span>
                       </label>
                       <input
                         id="hib-pct"
-                        type="range"
+                        type="number"
                         min="0"
                         max="100"
-                        step="5"
+                        step="1"
                         v-model.number="percentualEletrico"
-                        class="w-full h-2 rounded-full appearance-none cursor-pointer
-                               bg-surface3 accent-primary"
+                        class="w-full min-h-[44px] px-3 rounded-lg bg-surface2 border border-surface3 text-off-white"
                       />
                       <div class="flex justify-between font-mono-feature text-[10px] text-gray-500 mt-1.5 tracking-wider">
                         <span>100% COMBUSTÃO</span>
@@ -348,6 +361,7 @@
                    focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-dark
                    active:scale-[0.98] overflow-hidden
                    shadow-[0_0_30px_rgba(163,230,53,0.18)]"
+            :disabled="calculando || carregandoVeiculos"
             @click="calcular"
           >
             <span class="relative z-10 flex items-center justify-center gap-2">
@@ -403,10 +417,12 @@ import PainelResultados from '@/components/calculadora/PainelResultados.vue'
 import SeletorVeiculoAtual from '@/components/calculadora/SeletorVeiculoAtual.vue'
 import SelectModeloNovo from '@/components/calculadora/SelectModeloNovo.vue'
 import { useCalculadora } from '@/composables/useCalculadora.js'
+import CatalogoFiltros from '@/components/shared/CatalogoFiltros.vue'
 
 const resultadosRef = ref(null)
 
 const {
+  filtros, cenario, percentualEletricoAtual, combustivelCalculo, erroVeiculos, calculando, carregandoVeiculos,
   modoVeiculo,
   // Atual (any type)
   atualModelo,
@@ -439,7 +455,7 @@ const labelCategoria = computed(() => {
 })
 
 async function calcular() {
-  calcularBase()
+  await calcularBase()
   if (resultados.value) {
     await nextTick()
     scrollToResultado(resultadosRef.value)
@@ -510,3 +526,4 @@ input[type="range"]::-moz-range-thumb {
   border: 3px solid #0a0a0a;
 }
 </style>
+

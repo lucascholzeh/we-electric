@@ -5,15 +5,7 @@
  * Uso: node scripts/reset-cars.js
  */
 
-import 'dotenv/config'
-import pg from 'pg'
-
-const { Pool } = pg
-
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
-})
+import { pool } from '../src/database/connection.js'
 
 async function reset() {
   console.log('🗑️  Iniciando limpeza dos dados de veículos no Supabase...\n')

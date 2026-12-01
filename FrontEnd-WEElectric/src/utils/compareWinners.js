@@ -5,6 +5,7 @@ import {
   formatarNumero,
   KM_MENSAL_PADRAO,
 } from './custos.js'
+import { accelerationFact, contextOf, declaredRange, numericFact, operatingCost, principalPower } from './catalogoDomain.js'
 
 function num(v) {
   if (v === null || v === undefined || v === '') return null
@@ -13,6 +14,7 @@ function num(v) {
 }
 
 function potenciaPrincipal(modelo) {
+  if (modelo?.catalogo) return num(principalPower(modelo)?.value)
   const s = modelo?.specs || {}
   return num(s.potencia_combinada_cv) ?? num(s.potencia_eletrica_cv) ?? num(s.potencia_combustao_cv)
 }
@@ -71,9 +73,34 @@ export const CATEGORIAS = [
 ]
 
 function valoresValidos(modelos, categoria) {
-  return modelos
+  const valid = modelos
     .map((m, i) => ({ i, modelo: m, valor: categoria.getter(m) }))
     .filter((o) => o.valor != null)
+  const catalog = valid.filter((v) => v.modelo.catalogo)
+  if (!catalog.length) return valid
+  if (catalog.length !== valid.length) return []
+  const signature = (vehicle) => {
+    let fact
+    switch (categoria.chave) {
+      case 'potencia': fact = principalPower(vehicle); break
+      case 'aceleracao': fact = accelerationFact(vehicle); break
+      case 'espaco': fact = numericFact(vehicle, 'boot_capacity', 'l'); break
+      case 'autonomia': fact = declaredRange(vehicle); break
+      case 'economia': {
+        const cost = operatingCost(vehicle, { km: 100, fuelPrice: 6.5, energyPrice: 0.85 })
+        return cost.value == null ? null : `BRL/100km|misto|${cost.cycle}`
+      }
+      default: return null
+    }
+    if (!fact) return null
+    const c = contextOf(fact)
+    return JSON.stringify([fact.field, c.unit, c.cycle, c.mode, c.fuel, c.measurement, c.capacityCondition, c.protocolLabel])
+  }
+  const first = signature(catalog[0].modelo)
+  return first && catalog.every((v) => signature(v.modelo) === first) ? valid : []
+}
+export function categoriaComparavel(modelos, categoria) {
+  return valoresValidos(modelos, categoria).length >= 2
 }
 
 // Retorna { categoria, vencedor, valor, segundoColocado, valorSegundo, diferenca }

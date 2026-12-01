@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { env } from '../config/env.js'
 
 const GNEWS_BASE_URL = 'https://gnews.io/api/v4'
 
@@ -34,6 +35,11 @@ function mapearArtigo(article, index) {
 }
 
 export async function buscarNoticias() {
+  if (env.WE_ENV === 'local') {
+    const error = new Error('Notícias externas indisponíveis no ambiente local')
+    error.status = 503
+    throw error
+  }
   const apikey = process.env.GNEWS_API_KEY
   const { data } = await axios.get(`${GNEWS_BASE_URL}/search`, {
     params: { q: 'carro elétrico brasil', lang: 'pt', max: 10, apikey },

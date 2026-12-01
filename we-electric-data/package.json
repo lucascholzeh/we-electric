@@ -7,7 +7,16 @@
   "engines": {
     "node": ">=20"
   },
+  "overrides": {
+    "supabase": {
+      "tar": "7.5.22"
+    }
+  },
   "scripts": {
+    "local:start": "node scripts/supabase-local.mjs start",
+    "local:check": "node scripts/supabase-local.mjs check",
+    "local:migrate": "node scripts/supabase-local.mjs migrate",
+    "local:stop": "node scripts/supabase-local.mjs stop",
     "start": "node src/index.js",
     "ingest:byd": "node src/index.js",
     "remerge:inmetro": "node src/remergeInmetro.js",
@@ -16,19 +25,22 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@mendable/firecrawl-js": "^1.18.0",
     "@supabase/supabase-js": "^2.45.0",
+    "cheerio": "1.2.0",
     "dotenv": "^16.4.5",
+    "parse5-htmlparser2-tree-adapter": "7.1.0",
+    "pdfjs-dist": "6.5.438",
     "pg": "^8.12.0",
     "pino": "^9.5.0",
     "pino-pretty": "^11.3.0",
-    "xlsx": "^0.18.5",
-    "zod": "^3.23.8"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.13.0",
     "globals": "^17.13.0",
+    "supabase": "2.75.0",
     "vitest": "^5.0.5"
   }
 }

@@ -9,6 +9,7 @@ import {
 } from '../controllers/modeloController.js'
 
 const router = Router()
+router.use(['/marcas', '/modelos', '/veiculos'], (_req, res, next) => { res.set('Cache-Control', 'no-store'); next() })
 
 router.get('/marcas', listarMarcas)
 router.get('/modelos', listarModelos)

@@ -1,59 +1,15 @@
-import api from './api.js'
+﻿import { catalogoClient } from './catalogoService.js'
+import { adaptVehicle } from '@/utils/catalogoDomain.js'
 
-/**
- * Lista de elétricos e híbridos no formato flat — Calculadora.
- * Shape: { id, nome, marca, combustivel, consumo, consumoKwh, consumoL }
- */
-export async function listarVeiculosCalculadora() {
-  const { data } = await api.get('/v1/veiculos')
-  return data?.data ?? []
+export async function carregarCatalogo(filters = {}) {
+  const query = Object.fromEntries(Object.entries({ linha: 'history', compra: 'new', ...filters }).filter(([, v]) => v !== ''))
+  const snapshot = await catalogoClient.list(query)
+  return { ...snapshot, vehicles: snapshot.vehicles.map((v) => adaptVehicle(v, snapshot.meta, filters.compra || 'new')) }
 }
-
-/**
- * Lista de elétricos e híbridos com specs aninhadas — Match.
- * Shape: { id, marca, modelo, combustivel, specs: { autonomia_km, preco_base, ... } }
- */
-export async function listarVeiculosMatch() {
-  const { data } = await api.get('/v1/modelos/com-specs')
-  return data?.data ?? []
-}
-
-/**
- * Busca on-demand de veículos a combustão via AutoData.
- * Verifica cache no banco antes de chamar a API externa.
- * Shape retornado: { id, nome, marca, combustivel, consumo, consumo_cidade, consumo_estrada, classificacao_inmetro, ano }
- */
-export async function buscarCombustao(q) {
-  const { data } = await api.get('/v1/combustion/buscar', { params: { q } })
-  return data?.data ?? []
-}
-
-/** Lista marcas de veículos a combustão. Filtro opcional por prefixo. */
-export async function listarMarcasCombustao(q = '') {
-  const { data } = await api.get('/v1/combustion/marcas', { params: q ? { q } : {} })
-  return data?.data ?? []
-}
-
-/** Busca modelos de uma marca pelo texto digitado. fonte: 'banco' | 'autodata' */
-export async function buscarModelosCombustao(marca, modelo) {
-  const { data } = await api.get('/v1/combustion/modelos', { params: { marca, modelo } })
-  return { modelos: data?.data ?? [], fonte: data?.fonte ?? 'banco' }
-}
-
-/**
- * Lista modelos de uma marca apenas do banco (sem chamar AutoData).
- * Usado para pré-popular o dropdown ao escolher a marca.
- */
-export async function listarModelosCombustaoBanco(marca, limit = 50) {
-  const { data } = await api.get('/v1/combustion/modelos-banco', { params: { marca, limit } })
-  return data?.data ?? []
-}
-
-/**
- * Seleciona um veículo pelo autodata_id.
- * Salva no banco se ainda não existir. Retorna registro completo com consumo.
- */
-export async function selecionarVeiculoCombustao(autodataId) {
-  const { data } = await api.post('/v1/combustion/selecionar', { autodata_id: autodataId })
-  return data?.data ?? null
-}
+export async function listarVeiculosCalculadora(filters = {}) { return (await carregarCatalogo(filters)).vehicles }
+export async function listarVeiculosMatch(filters = {}) { return (await carregarCatalogo({ linha: 'current', ...filters })).vehicles }
+export async function buscarCombustao(q) { return (await carregarCatalogo({ nome: q })).vehicles.filter((v) => ['ICE', 'HEV', 'PHEV', 'MHEV'].includes(v.powertrain?.value)) }
+export async function listarMarcasCombustao() { return (await carregarCatalogo()).facets.marcas }
+export async function buscarModelosCombustao(marca, modelo) { return { modelos: (await carregarCatalogo({ marca, nome: modelo })).vehicles, fonte: 'catalogo' } }
+export async function listarModelosCombustaoBanco(marca) { return (await carregarCatalogo({ marca })).vehicles }
+export async function selecionarVeiculoCombustao(id) { const snapshot = await catalogoClient.details([id]); return adaptVehicle(snapshot.vehicles[0], snapshot.meta) }

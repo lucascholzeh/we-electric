@@ -1,0 +1,64 @@
+# Catálogo local isolado. Iniciar somente pelo wrapper scripts/supabase-local.mjs.
+# https://supabase.com/docs/guides/local-development
+project_id = "we-electric-catalogo-local"
+
+[api]
+enabled = true
+port = 15421
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 100
+
+[db]
+port = 15422
+shadow_port = 15420
+major_version = 17
+# Crash recovery after an interrupted Docker session can exceed two minutes.
+# Keep health checks enabled and bounded; do not interrupt progressing fsync.
+health_timeout = "10m"
+
+[db.pooler]
+enabled = false
+
+[db.migrations]
+enabled = true
+schema_paths = []
+
+[db.seed]
+enabled = false
+sql_paths = []
+
+[realtime]
+enabled = false
+
+[studio]
+enabled = false
+
+[inbucket]
+enabled = false
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[storage.s3_protocol]
+enabled = false
+
+[storage.analytics]
+enabled = false
+
+[storage.vector]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:5173"
+additional_redirect_urls = []
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false

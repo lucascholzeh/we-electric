@@ -3,6 +3,8 @@ import { useCondutorStore } from '@/stores/condutorStore.js'
 import { useAuthStore } from '@/stores/authStore.js'
 import { listarVeiculosMatch } from '@/services/veiculosService.js'
 import { rankearVeiculos } from '@/utils/matchScoring.js'
+import { matchEligibility } from '@/utils/catalogoDomain.js'
+import { useSnapshotDeadline } from './useSnapshotDeadline.js'
 
 const CAMPOS_MATCH = [
   'uso_principal',
@@ -45,11 +47,16 @@ export function useMatch() {
   // Lista de veículos disponíveis — carregada da API
   const veiculosDisponiveis = ref([])
   const carregandoVeiculos = ref(false)
+  const filtros = ref({ compra: 'new', linha: 'current', motorizacao: '', combustivel: '' })
+  const exclusoes = ref([])
+  const percentualEletrico = ref(''), precoCombustivel = ref('6.50'), precoEnergia = ref('0.85'), combustivelCalculo = ref('')
+  const resultadoMeta = ref(null)
+  useSnapshotDeadline(resultadoMeta, () => { resultados.value = null; exclusoes.value = []; erro.value = 'Avaliação vencida. Calcule o Match novamente.' })
 
   onMounted(async () => {
     carregandoVeiculos.value = true
     try {
-      veiculosDisponiveis.value = await listarVeiculosMatch()
+      veiculosDisponiveis.value = await listarVeiculosMatch(filtros.value)
     } catch (e) {
       console.error('Erro ao carregar veículos para o match:', e)
       veiculosDisponiveis.value = []
@@ -57,6 +64,7 @@ export function useMatch() {
       carregandoVeiculos.value = false
     }
   })
+  watch([filtros, percentualEletrico, precoCombustivel, precoEnergia, combustivelCalculo], () => { resultados.value = null; exclusoes.value = [] }, { deep: true })
 
   const formularioCompleto = computed(() => {
     const camposBase = CAMPOS_MATCH.every((campo) =>
@@ -125,19 +133,22 @@ export function useMatch() {
 
   const exibirFocoViagem = computed(() => exigeFocoViagem(form.frequencia_viagens_longas))
 
-  function calcularMatch() {
+  async function calcularMatch() {
     if (!validar()) return
-
-    if (veiculosDisponiveis.value.length === 0) {
-      erro.value = 'Nenhum veículo disponível para o match no momento.'
-      return
-    }
 
     carregando.value = true
     erro.value = null
 
     try {
-      const ranking = rankearVeiculos(form, veiculosDisponiveis.value)
+      const signature = JSON.stringify([form, filtros.value, percentualEletrico.value, precoCombustivel.value, precoEnergia.value, combustivelCalculo.value])
+      const vehicles = await listarVeiculosMatch(filtros.value)
+      if (signature !== JSON.stringify([form, filtros.value, percentualEletrico.value, precoCombustivel.value, precoEnergia.value, combustivelCalculo.value])) return
+      const options = { history: filtros.value.linha === 'history', purchase: filtros.value.compra, electricShare: percentualEletrico.value,
+        fuelPrice: Number(precoCombustivel.value.replace(',', '.')), energyPrice: Number(precoEnergia.value.replace(',', '.')), fuel: combustivelCalculo.value || undefined }
+      veiculosDisponiveis.value = vehicles.map((v) => ({ ...v, simulation: options }))
+      resultadoMeta.value = vehicles[0]?.snapshot || null
+      exclusoes.value = vehicles.map((v) => ({ id: v.id, nome: v.nome, ...matchEligibility(v, form, options) })).filter((v) => !v.eligible)
+      const ranking = rankearVeiculos(form, veiculosDisponiveis.value, options)
       resultados.value = ranking
     } catch (e) {
       erro.value = 'Erro ao calcular match. Tente novamente.'
@@ -154,6 +165,7 @@ export function useMatch() {
 
   return {
     form,
+    filtros, exclusoes, percentualEletrico, precoCombustivel, precoEnergia, combustivelCalculo,
     erros,
     resultados,
     carregando,

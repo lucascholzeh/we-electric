@@ -1,4 +1,4 @@
-import * as combustionService from '../services/combustionService.js'
+﻿import * as combustionService from '../services/combustionService.js'
 
 export async function buscarVeiculo(req, res, next) {
   try {
@@ -10,7 +10,7 @@ export async function buscarVeiculo(req, res, next) {
     res.status(200).json({ success: true, data: veiculos })
   } catch (err) {
     if (err.status) {
-      return res.status(err.status).json({ success: false, error: err.message })
+      return res.status(err.status).json({ success: false, error: err.message, code: err.code, restart: err.restart })
     }
     next(err)
   }
@@ -23,7 +23,7 @@ export async function listarMarcas(req, res, next) {
     res.status(200).json({ success: true, data: marcas })
   } catch (err) {
     if (err.status) {
-      return res.status(err.status).json({ success: false, error: err.message })
+      return res.status(err.status).json({ success: false, error: err.message, code: err.code, restart: err.restart })
     }
     next(err)
   }
@@ -43,7 +43,7 @@ export async function listarModelos(req, res, next) {
     res.status(200).json({ success: true, data: result.modelos, fonte: result.fonte })
   } catch (err) {
     if (err.status) {
-      return res.status(err.status).json({ success: false, error: err.message })
+      return res.status(err.status).json({ success: false, error: err.message, code: err.code, restart: err.restart })
     }
     next(err)
   }
@@ -55,12 +55,11 @@ export async function listarModelosBanco(req, res, next) {
     if (!marca) {
       return res.status(400).json({ success: false, error: 'Informe a marca.' })
     }
-    const limit = Math.min(Number(req.query.limit) || 50, 100)
-    const modelos = await combustionService.listarModelosPorMarcaBanco(marca, limit)
+    const modelos = await combustionService.listarModelosPorMarcaBanco(marca)
     res.status(200).json({ success: true, data: modelos })
   } catch (err) {
     if (err.status) {
-      return res.status(err.status).json({ success: false, error: err.message })
+      return res.status(err.status).json({ success: false, error: err.message, code: err.code, restart: err.restart })
     }
     next(err)
   }
@@ -72,7 +71,7 @@ export async function seedMarcas(req, res, next) {
     res.status(200).json({ success: true, data: resultado })
   } catch (err) {
     if (err.status) {
-      return res.status(err.status).json({ success: false, error: err.message })
+      return res.status(err.status).json({ success: false, error: err.message, code: err.code, restart: err.restart })
     }
     next(err)
   }
@@ -88,8 +87,9 @@ export async function selecionarVeiculo(req, res, next) {
     res.status(200).json({ success: true, data: veiculo })
   } catch (err) {
     if (err.status) {
-      return res.status(err.status).json({ success: false, error: err.message })
+      return res.status(err.status).json({ success: false, error: err.message, code: err.code, restart: err.restart })
     }
     next(err)
   }
 }
+

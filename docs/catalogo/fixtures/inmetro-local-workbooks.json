@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "id": "inmetro-local-workbooks-v1",
+  "parser": {
+    "name": "sheetjs",
+    "version": "0.20.3",
+    "imageId": "sha256:607456dc091ea0757713821dedd57d8787a8067c3f4f502a279679a67bf1b9ce"
+  },
+  "layoutFileSha256": "6513b6858dc44e19b3ef7625f66bf2f3c9bcd73a50d374d8f5ebd0e19dd6e797",
+  "layout": {
+    "schemaVersion": 1,
+    "layoutId": "inmetro-local-converted-28-v1",
+    "scope": "row_candidates_only",
+    "headerRow": 1,
+    "headerMatch": "exact_ordered_values",
+    "columns": [
+      {
+        "column": 1,
+        "header": "Categoria",
+        "field": "categoryLabel",
+        "kind": "text"
+      },
+      {
+        "column": 2,
+        "header": "Marca",
+        "field": "brandLabel",
+        "kind": "text"
+      },
+      {
+        "column": 3,
+        "header": "Modelo",
+        "field": "modelLabel",
+        "kind": "text"
+      },
+      {
+        "column": 4,
+        "header": "Versão",
+        "field": "versionLabel",
+        "kind": "text"
+      },
+      {
+        "column": 5,
+        "header": "Motor",
+        "field": "engineLabel",
+        "kind": "text"
+      },
+      {
+        "column": 6,
+        "header": "Tipo Propulsão",
+        "field": "propulsionLabel",
+        "kind": "declared_label"
+      },
+      {
+        "column": 7,
+        "header": "Transmissão",
+        "field": "transmissionLabel",
+        "kind": "declared_code"
+      },
+      {
+        "column": 8,
+        "header": "Ar Cond.",
+        "field": "airConditioningCode",
+        "kind": "declared_code"
+      },
+      {
+        "column": 9,
+        "header": "Direção",
+        "field": "steeringCode",
+        "kind": "declared_code"
+      },
+      {
+        "column": 10,
+        "header": "Combustível",
+        "field": "fuelCode",
+        "kind": "declared_code"
+      },
+      {
+        "column": 11,
+        "header": "NMOG+NOx",
+        "field": "nmogNox",
+        "kind": "number",
+        "unit": null
+      },
+      {
+        "column": 12,
+        "header": "CO",
+        "field": "co",
+        "kind": "number",
+        "unit": null
+      },
+      {
+        "column": 13,
+        "header": "NOx",
+        "field": "nox",
+        "kind": "number",
+        "unit": null
+      },
+      {
+        "column": 14,
+        "header": "Redução Relativa",
+        "field": "relativeReductionLabel",
+        "kind": "text"
+      },
+      {
+        "column": 15,
+        "header": "CO2 fóssil 1",
+        "field": "fossilCo2Slot1",
+        "kind": "number",
+        "unit": null,
+        "fuel": null
+      },
+      {
+        "column": 16,
+        "header": "CO2 fóssil 2",
+        "field": "fossilCo2Slot2",
+        "kind": "number",
+        "unit": null,
+        "fuel": null
+      },
+      {
+        "column": 17,
+        "header": "CO2e fóssil",
+        "field": "fossilCo2e",
+        "kind": "number",
+        "unit": null,
+        "fuel": null
+      },
+      {
+        "column": 18,
+        "header": "Cidade km/l",
+        "field": "consumptionSlot1City",
+        "kind": "number",
+        "unit": "km/l",
+        "scenario": "city",
+        "fuel": null
+      },
+      {
+        "column": 19,
+        "header": "Estrada km/l",
+        "field": "consumptionSlot1Highway",
+        "kind": "number",
+        "unit": "km/l",
+        "scenario": "highway",
+        "fuel": null
+      },
+      {
+        "column": 20,
+        "header": "Cidade km/l 2",
+        "field": "consumptionSlot2City",
+        "kind": "number",
+        "unit": "km/l",
+        "scenario": "city",
+        "fuel": null
+      },
+      {
+        "column": 21,
+        "header": "Estrada km/l 2",
+        "field": "consumptionSlot2Highway",
+        "kind": "number",
+        "unit": "km/l",
+        "scenario": "highway",
+        "fuel": null
+      },
+      {
+        "column": 22,
+        "header": "Cidade km/le",
+        "field": "equivalentConsumptionCity",
+        "kind": "number",
+        "unit": "km/le",
+        "scenario": "city",
+        "fuel": null
+      },
+      {
+        "column": 23,
+        "header": "Estrada km/le",
+        "field": "equivalentConsumptionHighway",
+        "kind": "number",
+        "unit": "km/le",
+        "scenario": "highway",
+        "fuel": null
+      },
+      {
+        "column": 24,
+        "header": "Consumo Energético MJ/km",
+        "field": "energyConsumption",
+        "kind": "number",
+        "unit": "MJ/km",
+        "fuel": null
+      },
+      {
+        "column": 25,
+        "header": "Autonomia Elétrica km",
+        "field": "electricRange",
+        "kind": "number",
+        "unit": "km",
+        "mode": "electric"
+      },
+      {
+        "column": 26,
+        "header": "Classificação Relativa",
+        "field": "relativeClassLabel",
+        "kind": "text"
+      },
+      {
+        "column": 27,
+        "header": "Classificação Geral",
+        "field": "generalClassLabel",
+        "kind": "text"
+      },
+      {
+        "column": 28,
+        "header": "Selo CONPET",
+        "field": "conpetLabel",
+        "kind": "declared_label"
+      }
+    ],
+    "propulsionDeclaredLabels": {
+      "Elétrico": "electric",
+      "ELÉTRICO": "electric",
+      "Combustão": "combustion",
+      "Híbrido": "hybrid_unspecified",
+      "Hibrido": "hybrid_unspecified",
+      "Plug-in": "plug_in_unspecified",
+      "Plug-In": "plug_in_unspecified"
+    },
+    "observedFuelCodes": [
+      "E",
+      "F",
+      "G",
+      "D"
+    ],
+    "observedTransmissionLabels": [
+      "A",
+      "A-",
+      "A-1",
+      "A-2",
+      "A-3",
+      "A-4",
+      "A-5",
+      "A-6",
+      "A-7",
+      "A-8",
+      "A-9",
+      "A-10",
+      "A - 4",
+      "A - 6",
+      "A - 8",
+      "Automática (A)",
+      "AT",
+      "M",
+      "MT",
+      "M-5",
+      "M-6",
+      "M - 5",
+      "CVT",
+      "CVT-7",
+      "eCVT",
+      "DCT",
+      "DCT-6",
+      "DCT-7",
+      "DCT-8",
+      "DCT - 7",
+      "DHT",
+      "DHT-2",
+      "DHT - 2",
+      "N.A.",
+      "--"
+    ],
+    "unresolvedMarkerTokens": [
+      "\\",
+      "ND",
+      "-",
+      "--",
+      "N.A.",
+      "_"
+    ],
+    "numericStringPattern": "^[+-]?[0-9]+(?:[.,][0-9]+)?$",
+    "defaults": {
+      "fuel": null,
+      "cycle": null,
+      "mode": null,
+      "scenario": null,
+      "modelYear": null,
+      "publicationStatus": "pending_review"
+    },
+    "sources": [
+      {
+        "filename": "Tabela_PBEV_2023_convertida.xlsx",
+        "sha256": "584ce92296f5650409dc6225af0d48b11130da7ffcb06a5f3faddee41db8ff3c",
+        "sheetIndex": 0,
+        "sheet": "Sheet1",
+        "dataRows": 952,
+        "presentCells": 26655,
+        "absentCellsWithinRange": 29,
+        "stubCells": 0
+      },
+      {
+        "filename": "Tabela_PBEV_2024_convertida.xlsx",
+        "sha256": "107191f4a2d541be4cf9a1774887b67c646947e8983c286dc68de002ac790a4d",
+        "sheetIndex": 0,
+        "sheet": "Sheet1",
+        "dataRows": 1193,
+        "presentCells": 33432,
+        "absentCellsWithinRange": 0,
+        "stubCells": 54
+      },
+      {
+        "filename": "Tabela_PBEV_2025_convertida.xlsx",
+        "sha256": "7c6c433076fc19ccb0704a89a3cd567e8c469a02a5860b6ab280275b01179164",
+        "sheetIndex": 0,
+        "sheet": "Sheet1",
+        "dataRows": 893,
+        "presentCells": 25032,
+        "absentCellsWithinRange": 0,
+        "stubCells": 41
+      },
+      {
+        "filename": "Tabela_PBEV_2026_convertida.xlsx",
+        "sha256": "ded426f7bebaceec401df20d5e6f24b64769a15dfc31f7524ee92edf3e3d8d7b",
+        "sheetIndex": 0,
+        "sheet": "Tabela",
+        "dataRows": 761,
+        "presentCells": 21313,
+        "absentCellsWithinRange": 23,
+        "stubCells": 0
+      }
+    ]
+  },
+  "entries": [
+    {
+      "manifest": {
+        "originalFilename": "Tabela_PBEV_2023_convertida.xlsx",
+        "sha256": "584ce92296f5650409dc6225af0d48b11130da7ffcb06a5f3faddee41db8ff3c",
+        "byteLength": 106979,
+        "rawFile": "584ce92296f5650409dc6225af0d48b11130da7ffcb06a5f3faddee41db8ff3c-607456dc091ea0757713821dedd57d8787a8067c3f4f502a279679a67bf1b9ce.json",
+        "imageId": "sha256:607456dc091ea0757713821dedd57d8787a8067c3f4f502a279679a67bf1b9ce",
+        "kind": "derived",
+        "provenanceStatus": "incomplete",
+        "parentArtifactId": null,
+        "declaredEditionLabel": "2023",
+        "modelYear": null,
+        "sheets": [
+          {
+            "name": "Sheet1",
+            "cells": 26655
+          }
+        ]
+      },
+      "rawJsonSha256": "91219289fdd717505dbad26fb3baca64779543868e9a9812bda66d378c690c47",
+      "rawJsonBytes": 3779779,
+      "canonicalResultSha256": "a99335b2208cf996e6a52b9d9b8bb716bed3aad2813bbff535d2554e7d4c8156",
+      "adapterOutputSha256": "b9207fea4af8ef3ee6c043cb90b235cab5862e2b89cfc236fb72b01812fd6273",
+      "adapterOutputBytes": 31344263,
+      "canonicalOutputSha256": "e6b99679297fdd4224ea8d189c0ed635e712bf9407dd0ac84777aecbd904adc4",
+      "candidateCount": 952
+    },
+    {
+      "manifest": {
+        "originalFilename": "Tabela_PBEV_2024_convertida.xlsx",
+        "sha256": "107191f4a2d541be4cf9a1774887b67c646947e8983c286dc68de002ac790a4d",
+        "byteLength": 140825,
+        "rawFile": "107191f4a2d541be4cf9a1774887b67c646947e8983c286dc68de002ac790a4d-607456dc091ea0757713821dedd57d8787a8067c3f4f502a279679a67bf1b9ce.json",
+        "imageId": "sha256:607456dc091ea0757713821dedd57d8787a8067c3f4f502a279679a67bf1b9ce",
+        "kind": "derived",
+        "provenanceStatus": "incomplete",
+        "parentArtifactId": null,
+        "declaredEditionLabel": "2024",
+        "modelYear": null,
+        "sheets": [
+          {
+            "name": "Sheet1",
+            "cells": 33432
+          }
+        ]
+      },
+      "rawJsonSha256": "a9b997aea6ebc3f3509edfb0cadc2c930a5fb98ef57704271658c67978bb60af",
+      "rawJsonBytes": 4749921,
+      "canonicalResultSha256": "6c8b4c65db748d48b4900c93cfdce831e7fd17d4c45e77ef0ca75cf764e52ef9",
+      "adapterOutputSha256": "250082aa53e77c4107c38d8ba5b8dac15e25468b77615fee44edc75abf9483af",
+      "adapterOutputBytes": 39310308,
+      "canonicalOutputSha256": "b0c6a158579b10991167b01948a78f7025b81d046d6fb7ed384e3ae304348fc6",
+      "candidateCount": 1193
+    },
+    {
+      "manifest": {
+        "originalFilename": "Tabela_PBEV_2025_convertida.xlsx",
+        "sha256": "7c6c433076fc19ccb0704a89a3cd567e8c469a02a5860b6ab280275b01179164",
+        "byteLength": 107509,
+        "rawFile": "7c6c433076fc19ccb0704a89a3cd567e8c469a02a5860b6ab280275b01179164-607456dc091ea0757713821dedd57d8787a8067c3f4f502a279679a67bf1b9ce.json",
+        "imageId": "sha256:607456dc091ea0757713821dedd57d8787a8067c3f4f502a279679a67bf1b9ce",
+        "kind": "derived",
+        "provenanceStatus": "incomplete",
+        "parentArtifactId": null,
+        "declaredEditionLabel": "2025",
+        "modelYear": null,
+        "sheets": [
+          {
+            "name": "Sheet1",
+            "cells": 25032
+          }
+        ]
+      },
+      "rawJsonSha256": "1c3287e143baf853aa559a05c7646ded9ea6ad69ff5cd6b19ac1c16e7aca50e3",
+      "rawJsonBytes": 3543773,
+      "canonicalResultSha256": "c96391784cc4f5e8bdaad6e31d2b54eb01c7bb968ee056c32b523a64776c6dfe",
+      "adapterOutputSha256": "0b464500327d8b3493ba66f8d2220f20449a1f8777de7bea1d40c3bc054bef21",
+      "adapterOutputBytes": 29409204,
+      "canonicalOutputSha256": "0bacbca3a011345682f021ea3171ee98d44e51c36a1047f2a61d7572c3649b39",
+      "candidateCount": 893
+    },
+    {
+      "manifest": {
+        "originalFilename": "Tabela_PBEV_2026_convertida.xlsx",
+        "sha256": "ded426f7bebaceec401df20d5e6f24b64769a15dfc31f7524ee92edf3e3d8d7b",
+        "byteLength": 107992,
+        "rawFile": "ded426f7bebaceec401df20d5e6f24b64769a15dfc31f7524ee92edf3e3d8d7b-607456dc091ea0757713821dedd57d8787a8067c3f4f502a279679a67bf1b9ce.json",
+        "imageId": "sha256:607456dc091ea0757713821dedd57d8787a8067c3f4f502a279679a67bf1b9ce",
+        "kind": "derived",
+        "provenanceStatus": "incomplete",
+        "parentArtifactId": null,
+        "declaredEditionLabel": "2026",
+        "modelYear": null,
+        "sheets": [
+          {
+            "name": "Tabela",
+            "cells": 21313
+          }
+        ]
+      },
+      "rawJsonSha256": "d09ff7784731c764d794a65844a4916d86323a795beb5a46af9fbc6da1cb2c8b",
+      "rawJsonBytes": 3016468,
+      "canonicalResultSha256": "9d54d811cbf9cabc8978520bbd4c44abc590124e0f06522466c4003a6311baa8",
+      "adapterOutputSha256": "f36bf79203bf74b8ea92a51e7004b5217f7b09f7abdae2adc4bd93e87db07231",
+      "adapterOutputBytes": 25057483,
+      "canonicalOutputSha256": "24439f83e524cd10a4a4ed446163575f44f1c16307ffcbf546a0f3dbe921c719",
+      "candidateCount": 761
+    }
+  ]
+}

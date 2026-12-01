@@ -1,0 +1,7352 @@
+{
+  "schemaVersion": 1,
+  "contractId": "manufacturer-pdf-text-candidates-v1",
+  "status": "implementation_contract",
+  "adapter": {
+    "name": "manufacturer-pdf-candidates",
+    "version": "1"
+  },
+  "policyVersion": "manufacturer-technical-pdf-v1",
+  "layoutId": "chevrolet-trailblazer-2013-6p-v1",
+  "source": {
+    "kind": "manufacturer",
+    "sourceKey": "chevrolet",
+    "sourceId": "aa09de08-90c7-4607-ae52-800e50f085c8",
+    "originalArtifactId": "16916664-27a9-4229-83f5-f1c7e59caa46",
+    "originalSha256": "45128932473ebf1f4d8c232426fd0eae01727f3ce4c33ab9b144c3b2522d3a17",
+    "originalByteLength": 66522,
+    "extractionArtifactId": "e8c15022-b764-4644-b792-ee7f67f15d8e",
+    "extractionSha256": "99a4a84196f413be1274702c9eb11f5e67970dcbd4f92c14917ea40926f32f00",
+    "extractionByteLength": 86908,
+    "canonicalResultSha256": "c8b901a8fd3c2572f1f085ea207076ad8ded3b2979f6c02386eefd1add15deb8"
+  },
+  "edition": {
+    "value": "2013",
+    "meaning": "document_label_not_model_year",
+    "references": [
+      {
+        "pageNumber": 1,
+        "itemIndexes": [
+          6
+        ]
+      },
+      {
+        "pageNumber": 4,
+        "itemIndexes": [
+          6
+        ]
+      }
+    ]
+  },
+  "pageFingerprints": [
+    {
+      "pageNumber": 1,
+      "itemCount": 127,
+      "view": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "sha256": "67382f135f5658b0882b544f20b3902e8320e96010067618074927e6c9811b27",
+      "anchors": [
+        {
+          "itemIndex": 0,
+          "text": "CHEVROLET TRAILBLAZER 2013",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            45.36,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 4,
+          "text": "1",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            557.26,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 6,
+          "text": "NOVA CHEVROLET TRAILBLAZER 2.8 CTDI 2013",
+          "transform": [
+            15.96,
+            0,
+            0,
+            15.96,
+            45.36,
+            717.6
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "itemCount": 99,
+      "view": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "sha256": "0fb55705f8486cf53ab7c0a74485008bc8cab918edbc9030d8e6a0e0c85c2803",
+      "anchors": [
+        {
+          "itemIndex": 0,
+          "text": "CHEVROLET TRAILBLAZER 2013",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            45.36,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 4,
+          "text": "2",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            557.26,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 6,
+          "text": "CHASSIS/SUSPENSÃO",
+          "transform": [
+            12,
+            0,
+            0,
+            12,
+            45.36,
+            711.24
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "itemCount": 41,
+      "view": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "sha256": "6469f257c999119024314ce0173ac9f6fb509b06d7b56bddad0fddd464f4e655",
+      "anchors": [
+        {
+          "itemIndex": 0,
+          "text": "CHEVROLET TRAILBLAZER 2013",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            45.36,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 4,
+          "text": "3",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            557.26,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 6,
+          "text": "(% dianteira/traseira):",
+          "transform": [
+            9.96,
+            0,
+            0,
+            9.96,
+            45.36,
+            737.28
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "itemCount": 127,
+      "view": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "sha256": "686bc3544ecfcc25e4eabd9b2e4baeaab4673f7b47bce962d2d374c8da45698e",
+      "anchors": [
+        {
+          "itemIndex": 0,
+          "text": "CHEVROLET TRAILBLAZER 2013",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            45.36,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 4,
+          "text": "4",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            557.26,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 6,
+          "text": "NOVA CHEVROLET TRAILBLAZER 3.6 V6 2013",
+          "transform": [
+            15.96,
+            0,
+            0,
+            15.96,
+            45.36,
+            731.64
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "itemCount": 103,
+      "view": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "sha256": "d0e35df41373ed2da440d6dd8af6b5cecdc7517d17b78bd810f35fd344e71576",
+      "anchors": [
+        {
+          "itemIndex": 0,
+          "text": "CHEVROLET TRAILBLAZER 2013",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            45.36,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 4,
+          "text": "5",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            557.26,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 6,
+          "text": "CHASSIS/SUSPENSÃO",
+          "transform": [
+            12,
+            0,
+            0,
+            12,
+            45.36,
+            723.36
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "itemCount": 35,
+      "view": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "sha256": "77df9815dcfda37c53c847b090916801082beff93482f58372778e752e7669f8",
+      "anchors": [
+        {
+          "itemIndex": 0,
+          "text": "CHEVROLET TRAILBLAZER 2013",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            45.36,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 4,
+          "text": "6",
+          "transform": [
+            6.96,
+            0,
+            0,
+            6.96,
+            557.26,
+            81.144
+          ]
+        },
+        {
+          "itemIndex": 6,
+          "text": "CAPACIDADES",
+          "transform": [
+            12,
+            0,
+            0,
+            12,
+            45.36,
+            713.76
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "candidates": 2,
+    "fieldsPerCandidate": 64,
+    "proposalBytes": 1048576,
+    "outputBytes": 1048576
+  },
+  "blocks": [
+    {
+      "id": "chevrolet-trailblazer-2013:2.8-ctdi:ltz",
+      "ordinal": 0,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "anchor": {
+        "pageNumber": 1,
+        "itemIndexes": [
+          6
+        ]
+      },
+      "modelYear": null,
+      "canonicalIdentity": null,
+      "canonicalPropulsion": null,
+      "subjectId": null,
+      "identityEvidence": {
+        "brandName": [
+          {
+            "pageNumber": 1,
+            "itemIndexes": [
+              12
+            ]
+          }
+        ],
+        "familyName": [
+          {
+            "pageNumber": 1,
+            "itemIndexes": [
+              12
+            ]
+          }
+        ],
+        "versionName": [
+          {
+            "pageNumber": 1,
+            "itemIndexes": [
+              12
+            ]
+          }
+        ],
+        "engineName": [
+          {
+            "pageNumber": 1,
+            "itemIndexes": [
+              30
+            ]
+          }
+        ],
+        "transmission": [
+          {
+            "pageNumber": 1,
+            "itemIndexes": [
+              92
+            ]
+          }
+        ],
+        "modelYear": [],
+        "market": []
+      },
+      "diagnostics": [
+        "MODEL_YEAR_NOT_EXPLICIT",
+        "MARKET_NOT_EXPLICIT",
+        "TORQUE_AT_MT_COEXIST_WITH_AUTOMATIC_TRANSMISSION"
+      ],
+      "fields": {
+        "documentModelLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "Chevrolet Trailblazer LTZ",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Chevrolet Trailblazer LTZ"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "brandLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "Chevrolet Trailblazer LTZ",
+          "normalization": {
+            "kind": "text_capture",
+            "expectedValue": "Chevrolet",
+            "pattern": "^(Chevrolet) Trailblazer LTZ$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "modelLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "Chevrolet Trailblazer LTZ",
+          "normalization": {
+            "kind": "text_capture",
+            "expectedValue": "Trailblazer",
+            "pattern": "^Chevrolet (Trailblazer) LTZ$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "versionLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "Chevrolet Trailblazer LTZ",
+          "normalization": {
+            "kind": "text_capture",
+            "expectedValue": "LTZ",
+            "pattern": "^Chevrolet Trailblazer (LTZ)$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "bodyLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                14
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                16
+              ]
+            }
+          ],
+          "expectedHeaderText": "Carroceria / motorização:",
+          "expectedText": "Utilitário esportivo, 4 portas, motorização dianteira, tração integral",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Utilitário esportivo, 4 portas, motorização dianteira, tração integral"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "constructionLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "expectedHeaderText": "Construção:",
+          "expectedText": "Carroceria sobre chassi, aço galvanizado nos painéis exteriores",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Carroceria sobre chassi, aço galvanizado nos painéis exteriores"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "manufacturingLocationLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "expectedHeaderText": "Fabricação:",
+          "expectedText": "São José dos Campos, São Paulo, Brasil",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "São José dos Campos, São Paulo, Brasil"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "engineLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                28
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                30
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "Chevrolet 2.8 Turbodiesel CTDI",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Chevrolet 2.8 Turbodiesel CTDI"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "engineLayoutLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                32
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                34
+              ]
+            }
+          ],
+          "expectedHeaderText": "Disposição:",
+          "expectedText": "Longitudinal",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Longitudinal"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "cylindersLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                36
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                38
+              ]
+            }
+          ],
+          "expectedHeaderText": "Número de cilindros:",
+          "expectedText": "4 em linha",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "4 em linha"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "boreStrokeLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                44
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                46
+              ]
+            }
+          ],
+          "expectedHeaderText": "Diâmetro e Curso (mm):",
+          "expectedText": "94 x 100",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "94 x 100"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "valvesLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                48
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                50
+              ]
+            }
+          ],
+          "expectedHeaderText": "Válvulas:",
+          "expectedText": "DOHC, quatro válvulas por cilindro",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "DOHC, quatro válvulas por cilindro"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "injectionLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                52
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                54
+              ]
+            }
+          ],
+          "expectedHeaderText": "Injeção combustível:",
+          "expectedText": "Turboalimentado, intercooler com injeção direta eletrônica",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Turboalimentado, intercooler com injeção direta eletrônica"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "compressionRatioLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                56
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                58
+              ]
+            }
+          ],
+          "expectedHeaderText": "Taxa de compressão:",
+          "expectedText": "16,0:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "16,0:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "recommendedFuelLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                72
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                74
+              ]
+            }
+          ],
+          "expectedHeaderText": "Combustível recomendado:",
+          "expectedText": "Diesel",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Diesel"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "transmissionLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                90
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                92
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "GR6 - Automática de 6 velocidades, com opção de troca sequencial",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "GR6 - Automática de 6 velocidades, com opção de troca sequencial"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "engineDisplacement": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                40
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                42
+              ]
+            }
+          ],
+          "expectedHeaderText": "Cilindrada (cm3):",
+          "expectedText": "2.776",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "2776",
+            "pattern": "^([0-9]{1,3}(?:\\.[0-9]{3})*)$",
+            "capture": 1
+          },
+          "domain": "engine_displacement",
+          "unit": "cm3",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "thermal",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  40
+                ]
+              },
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  42
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  26,
+                  30,
+                  72,
+                  74
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "thermalPower": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                60,
+                62
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                64
+              ]
+            }
+          ],
+          "expectedHeaderText": "Potência máxima líquida\n(ABNT NBR 5484 – ISO 1585):",
+          "expectedText": "180 cv a 3.800 rpm",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "180",
+            "pattern": "^([0-9]+) cv a [0-9.]+ rpm$",
+            "capture": 1
+          },
+          "domain": "thermal_power",
+          "unit": "cv",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "thermal",
+            "measurement": "maximum_net",
+            "engineSpeedRpm": "3800",
+            "protocolLabel": "ABNT NBR 5484 – ISO 1585",
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  60,
+                  62
+                ]
+              },
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  64
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  26,
+                  30,
+                  72,
+                  74
+                ]
+              }
+            ],
+            "measurement": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  60
+                ]
+              }
+            ],
+            "engineSpeedRpm": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  64
+                ]
+              }
+            ],
+            "protocolLabel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  62
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "thermalTorqueAt": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                66,
+                68
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                70
+              ]
+            }
+          ],
+          "expectedHeaderText": "Torque máximo líquido\n(ABNT NBR 5484 – ISO 1585):",
+          "expectedText": "47,9 (AT)/44,9 (MT) kgfm a 2.000 rpm",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "47.9",
+            "pattern": "^([0-9]+,[0-9]+) \\(AT\\)/[0-9]+,[0-9]+ \\(MT\\) kgfm a 2\\.000 rpm$",
+            "capture": 1
+          },
+          "domain": "thermal_torque",
+          "unit": "kgfm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": "thermal",
+            "measurement": "maximum_net",
+            "engineSpeedRpm": "2000",
+            "protocolLabel": "ABNT NBR 5484 – ISO 1585",
+            "transmissionCondition": "AT",
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  66,
+                  68
+                ]
+              },
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  70
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  26,
+                  30,
+                  72,
+                  74
+                ]
+              }
+            ],
+            "measurement": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  66
+                ]
+              }
+            ],
+            "engineSpeedRpm": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  70
+                ]
+              }
+            ],
+            "protocolLabel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  68
+                ]
+              }
+            ],
+            "transmissionCondition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  70
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "DOCUMENT_VARIANT_APPLICABILITY_UNRESOLVED"
+          ],
+          "diagnosticEvidence": {
+            "variantTransmission": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  92
+                ]
+              }
+            ]
+          }
+        },
+        "thermalTorqueMt": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                66,
+                68
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                70
+              ]
+            }
+          ],
+          "expectedHeaderText": "Torque máximo líquido\n(ABNT NBR 5484 – ISO 1585):",
+          "expectedText": "47,9 (AT)/44,9 (MT) kgfm a 2.000 rpm",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "44.9",
+            "pattern": "^[0-9]+,[0-9]+ \\(AT\\)/([0-9]+,[0-9]+) \\(MT\\) kgfm a 2\\.000 rpm$",
+            "capture": 1
+          },
+          "domain": "thermal_torque",
+          "unit": "kgfm",
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": "thermal",
+            "measurement": "maximum_net",
+            "engineSpeedRpm": "2000",
+            "protocolLabel": "ABNT NBR 5484 – ISO 1585",
+            "transmissionCondition": "MT",
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  66,
+                  68
+                ]
+              },
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  70
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  26,
+                  30,
+                  72,
+                  74
+                ]
+              }
+            ],
+            "measurement": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  66
+                ]
+              }
+            ],
+            "engineSpeedRpm": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  70
+                ]
+              }
+            ],
+            "protocolLabel": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  68
+                ]
+              }
+            ],
+            "transmissionCondition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  70
+                ]
+              }
+            ]
+          },
+          "diagnostics": [
+            "DOCUMENT_VARIANT_APPLICABILITY_UNRESOLVED"
+          ],
+          "diagnosticEvidence": {
+            "variantTransmission": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  92
+                ]
+              }
+            ]
+          }
+        },
+        "engineMaxRpm": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                76
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                78
+              ]
+            }
+          ],
+          "expectedHeaderText": "Rotação Max. do motor (rpm):",
+          "expectedText": "4.500",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "4500",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "engine_max_speed",
+          "unit": "rpm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "thermal",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  76
+                ]
+              },
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  78
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  26,
+                  30,
+                  72,
+                  74
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "battery12vVoltage": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                80
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                82
+              ]
+            }
+          ],
+          "expectedHeaderText": "Bateria:",
+          "expectedText": "12V, 70 Ah",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "12",
+            "pattern": "^([0-9]+)V, [0-9]+ Ah$",
+            "capture": 1
+          },
+          "domain": "battery_12v_voltage",
+          "unit": "V",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "battery_12v",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  80
+                ]
+              },
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  82
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  80,
+                  82
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "battery12vCapacity": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                80
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                82
+              ]
+            }
+          ],
+          "expectedHeaderText": "Bateria:",
+          "expectedText": "12V, 70 Ah",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "70",
+            "pattern": "^[0-9]+V, ([0-9]+) Ah$",
+            "capture": 1
+          },
+          "domain": "battery_12v_capacity",
+          "unit": "Ah",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "battery_12v",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  80
+                ]
+              },
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  82
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  80,
+                  82
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "alternatorCurrent": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                84
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                86
+              ]
+            }
+          ],
+          "expectedHeaderText": "Alternador:",
+          "expectedText": "140 A",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "140",
+            "pattern": "^([0-9]+) A$",
+            "capture": 1
+          },
+          "domain": "alternator_current",
+          "unit": "A",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "alternator",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  84
+                ]
+              },
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  86
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  84
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear1RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                94,
+                96
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                98
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nPrimeira:",
+          "expectedText": "4,06:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "4,06:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear2RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                94,
+                100
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                102
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nSegunda:",
+          "expectedText": "2,37:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "2,37:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear3RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                94,
+                104
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                106
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nTerceira:",
+          "expectedText": "1,55:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "1,55:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear4RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                94,
+                108
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                110
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nQuarta:",
+          "expectedText": "1,16:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "1,16:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear5RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                94,
+                112
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                114
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nQuinta:",
+          "expectedText": "0,85:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "0,85:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear6RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                94,
+                116
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                118
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nSexta",
+          "expectedText": "0,67:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "0,67:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "reverseRatioLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                94,
+                120
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                122
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nRé:",
+          "expectedText": "3,20:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "3,20:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "finalDriveRatioLabel": {
+          "header": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                94,
+                124
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 1,
+              "itemIndexes": [
+                126
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nDiferencial:",
+          "expectedText": "3,42:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "3,42:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "frontSuspensionLabel": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                6,
+                8
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                10,
+                11
+              ]
+            }
+          ],
+          "expectedHeaderText": "CHASSIS/SUSPENSÃO\nDianteira:",
+          "expectedText": "Independente com braços articulados, molas helicoidais, barra estabilizadora e\namortecedores telescópicos hidráulicos pressurizados.",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Independente com braços articulados, molas helicoidais, barra estabilizadora e\namortecedores telescópicos hidráulicos pressurizados."
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "rearSuspensionLabel": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                6,
+                13
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                15,
+                16
+              ]
+            }
+          ],
+          "expectedHeaderText": "CHASSIS/SUSPENSÃO\nTraseira:",
+          "expectedText": "Five-link, com molas helicoidais, barra estabilizadora e amortecedores telescópicos\nhidráulicos pressurizados.",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Five-link, com molas helicoidais, barra estabilizadora e amortecedores telescópicos\nhidráulicos pressurizados."
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "steeringLabel": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "expectedHeaderText": "Direção:",
+          "expectedText": "Pinhão e cremalheira, com assistência hidráulica.",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Pinhão e cremalheira, com assistência hidráulica."
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "steeringRatioLabel": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "expectedHeaderText": "Direção redução:",
+          "expectedText": "18,2:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "18,2:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "steeringTurnsLabel": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                26,
+                28
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                30
+              ]
+            }
+          ],
+          "expectedHeaderText": "Direção número de voltas\n(batente a batente):",
+          "expectedText": "3,36",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "3,36"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "brakesLabel": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                36,
+                38
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                40
+              ]
+            }
+          ],
+          "expectedHeaderText": "FREIOS\nTipo:",
+          "expectedText": "Discos ventilados nas quatro rodas com ABS e EBD",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Discos ventilados nas quatro rodas com ABS e EBD"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "brakeDimensionsLabel": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                36,
+                42
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                44
+              ]
+            }
+          ],
+          "expectedHeaderText": "FREIOS\nDiâmetro x espessura (mm):",
+          "expectedText": "Discos: 300 x 27 (D); 318 x 18 (T)",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Discos: 300 x 27 (D); 318 x 18 (T)"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "wheelsLabel": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                46,
+                48
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                50
+              ]
+            }
+          ],
+          "expectedHeaderText": "RODAS/PNEUS\nTamanho e tipo:",
+          "expectedText": "7,5J x 18; liga leve",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "7,5J x 18; liga leve"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "tiresLabel": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                46,
+                52
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                54
+              ]
+            }
+          ],
+          "expectedHeaderText": "RODAS/PNEUS\nPneus:",
+          "expectedText": "265/60 R18",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "265/60 R18"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "trackWidthsLabel": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                78
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                80
+              ]
+            }
+          ],
+          "expectedHeaderText": "Bitola (mm):",
+          "expectedText": "Dianteira: 1.570; traseira: 1.588",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Dianteira: 1.570; traseira: 1.588"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "turningDiameter": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                32
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                34
+              ]
+            }
+          ],
+          "expectedHeaderText": "Diâmetro de giro (m):",
+          "expectedText": "11,80",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "11.80",
+            "pattern": "^([0-9]+,[0-9]+)$",
+            "capture": 1
+          },
+          "domain": "turning_diameter",
+          "unit": "m",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  32
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "wheelbase": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                58
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                60
+              ]
+            }
+          ],
+          "expectedHeaderText": "Distância entre eixos (mm):",
+          "expectedText": "2.845",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "2845",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "wheelbase",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  58
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  60
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "length": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                62
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                64
+              ]
+            }
+          ],
+          "expectedHeaderText": "Comprimento total (mm):",
+          "expectedText": "4.878",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "4878",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "vehicle_length",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  62
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  64
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "bodyWidth": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                66
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                68
+              ]
+            }
+          ],
+          "expectedHeaderText": "Largura carroceria (mm):",
+          "expectedText": "1.902",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "1902",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "body_width",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  66
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  68
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "totalWidth": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                70
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                72
+              ]
+            }
+          ],
+          "expectedHeaderText": "Largura total (mm):",
+          "expectedText": "2.132",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "2132",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "total_width",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  70
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  72
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "height": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                74
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                76
+              ]
+            }
+          ],
+          "expectedHeaderText": "Altura (mm):",
+          "expectedText": "1.841",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "1841",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "vehicle_height",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  74
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  76
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "groundClearance": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                82
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                84
+              ]
+            }
+          ],
+          "expectedHeaderText": "Altura mínima do solo (mm):",
+          "expectedText": "232",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "232",
+            "pattern": "^([0-9]+)$",
+            "capture": 1
+          },
+          "domain": "ground_clearance",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  82
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  84
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "approachAngle": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                86
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                88
+              ]
+            }
+          ],
+          "expectedHeaderText": "Ângulo de ataque:",
+          "expectedText": "32º",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "32",
+            "pattern": "^([0-9]+)º$",
+            "capture": 1
+          },
+          "domain": "approach_angle",
+          "unit": "degree",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  86
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  88
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "departureAngle": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                90
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                92
+              ]
+            }
+          ],
+          "expectedHeaderText": "Ângulo de saída:",
+          "expectedText": "21º",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "21",
+            "pattern": "^([0-9]+)º$",
+            "capture": 1
+          },
+          "domain": "departure_angle",
+          "unit": "degree",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  90
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  92
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "kerbWeight": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                94
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                96
+              ]
+            }
+          ],
+          "expectedHeaderText": "Peso em ordem de marcha (kg):",
+          "expectedText": "2.157",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "2157",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "kerb_weight",
+          "unit": "kg",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  94
+                ]
+              },
+              {
+                "pageNumber": 2,
+                "itemIndexes": [
+                  96
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "weightDistributionLabel": {
+          "header": [
+            {
+              "pageNumber": 2,
+              "itemIndexes": [
+                98
+              ]
+            },
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                6
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                8
+              ]
+            }
+          ],
+          "expectedHeaderText": "Distribuição de peso\n(% dianteira/traseira):",
+          "expectedText": "54/46",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "54/46"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "luggageVolumeRangeLabel": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                14
+              ]
+            }
+          ],
+          "expectedHeaderText": "Porta-malas (litros):",
+          "expectedText": "235 a 1.830",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "235 a 1.830"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "payload": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                16
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "expectedHeaderText": "Capacidade de carga (kg):",
+          "expectedText": "593",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "593",
+            "pattern": "^([0-9]+)$",
+            "capture": 1
+          },
+          "domain": "payload_capacity",
+          "unit": "kg",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  16
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "fuelTankCapacity": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "expectedHeaderText": "Tanque de combustível (litros):",
+          "expectedText": "76",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "76",
+            "pattern": "^([0-9]+)$",
+            "capture": 1
+          },
+          "domain": "fuel_tank_capacity",
+          "unit": "l",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  20
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  22
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "engineOilCapacity": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                26
+              ]
+            }
+          ],
+          "expectedHeaderText": "Óleo do motor (litros):",
+          "expectedText": "5,7 com o filtro",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "5.7",
+            "pattern": "^([0-9]+,[0-9]+) com o filtro$",
+            "capture": 1
+          },
+          "domain": "engine_oil_capacity",
+          "unit": "l",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "thermal",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": "com o filtro",
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  24
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  26
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ],
+            "capacityCondition": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  26
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "coolantCapacity": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                28
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                30
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sistema de refrigeração (litros):",
+          "expectedText": "9,0",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "9.0",
+            "pattern": "^([0-9]+,[0-9]+)$",
+            "capture": 1
+          },
+          "domain": "coolant_capacity",
+          "unit": "l",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  28
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  30
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "topSpeed": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                34
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                36
+              ]
+            }
+          ],
+          "expectedHeaderText": "Velocidade máxima (km/h):",
+          "expectedText": "180",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "180",
+            "pattern": "^([0-9]+)$",
+            "capture": 1
+          },
+          "domain": "maximum_vehicle_speed",
+          "unit": "km/h",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  34
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  36
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "acceleration0To100": {
+          "header": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                38
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 3,
+              "itemIndexes": [
+                40
+              ]
+            }
+          ],
+          "expectedHeaderText": "Aceleração 0 a 100 km/h (s):",
+          "expectedText": "10s8",
+          "normalization": {
+            "kind": "seconds_infix_s",
+            "expectedValue": "10.8",
+            "pattern": "^([0-9]+s[0-9]+)$",
+            "capture": 1
+          },
+          "domain": "acceleration_0_100",
+          "unit": "s",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 1,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  38
+                ]
+              },
+              {
+                "pageNumber": 3,
+                "itemIndexes": [
+                  40
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        }
+      }
+    },
+    {
+      "id": "chevrolet-trailblazer-2013:3.6-v6:ltz",
+      "ordinal": 1,
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "anchor": {
+        "pageNumber": 4,
+        "itemIndexes": [
+          6
+        ]
+      },
+      "modelYear": null,
+      "canonicalIdentity": null,
+      "canonicalPropulsion": null,
+      "subjectId": null,
+      "identityEvidence": {
+        "brandName": [
+          {
+            "pageNumber": 4,
+            "itemIndexes": [
+              12
+            ]
+          }
+        ],
+        "familyName": [
+          {
+            "pageNumber": 4,
+            "itemIndexes": [
+              12
+            ]
+          }
+        ],
+        "versionName": [
+          {
+            "pageNumber": 4,
+            "itemIndexes": [
+              12
+            ]
+          }
+        ],
+        "engineName": [
+          {
+            "pageNumber": 4,
+            "itemIndexes": [
+              30
+            ]
+          }
+        ],
+        "transmission": [
+          {
+            "pageNumber": 4,
+            "itemIndexes": [
+              92
+            ]
+          }
+        ],
+        "modelYear": [],
+        "market": []
+      },
+      "diagnostics": [
+        "MODEL_YEAR_NOT_EXPLICIT",
+        "MARKET_NOT_EXPLICIT"
+      ],
+      "fields": {
+        "documentModelLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "Chevrolet Trailblazer LTZ",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Chevrolet Trailblazer LTZ"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "brandLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "Chevrolet Trailblazer LTZ",
+          "normalization": {
+            "kind": "text_capture",
+            "expectedValue": "Chevrolet",
+            "pattern": "^(Chevrolet) Trailblazer LTZ$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "modelLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "Chevrolet Trailblazer LTZ",
+          "normalization": {
+            "kind": "text_capture",
+            "expectedValue": "Trailblazer",
+            "pattern": "^Chevrolet (Trailblazer) LTZ$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "versionLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "Chevrolet Trailblazer LTZ",
+          "normalization": {
+            "kind": "text_capture",
+            "expectedValue": "LTZ",
+            "pattern": "^Chevrolet Trailblazer (LTZ)$",
+            "capture": 1
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "bodyLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                14
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                16
+              ]
+            }
+          ],
+          "expectedHeaderText": "Carroceria / motorização:",
+          "expectedText": "Utilitário esportivo, 4 portas, motorização dianteira, tração integral",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Utilitário esportivo, 4 portas, motorização dianteira, tração integral"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "constructionLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "expectedHeaderText": "Construção:",
+          "expectedText": "Carroceria sobre chassi, aço galvanizado nos painéis exteriores",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Carroceria sobre chassi, aço galvanizado nos painéis exteriores"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "manufacturingLocationLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "expectedHeaderText": "Fabricação:",
+          "expectedText": "São José dos Campos, São Paulo, Brasil",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "São José dos Campos, São Paulo, Brasil"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "engineLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                28
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                30
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "Chevrolet 3.6 VVT",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Chevrolet 3.6 VVT"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "engineLayoutLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                32
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                34
+              ]
+            }
+          ],
+          "expectedHeaderText": "Disposição:",
+          "expectedText": "Longitudinal",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Longitudinal"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "cylindersLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                36
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                38
+              ]
+            }
+          ],
+          "expectedHeaderText": "Número de cilindros:",
+          "expectedText": "6 em V",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "6 em V"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "boreStrokeLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                44
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                46
+              ]
+            }
+          ],
+          "expectedHeaderText": "Diâmetro e Curso (mm):",
+          "expectedText": "94 x 85,6",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "94 x 85,6"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "valvesLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                48
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                50
+              ]
+            }
+          ],
+          "expectedHeaderText": "Válvulas:",
+          "expectedText": "DOHC, quatro válvulas por cilindro",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "DOHC, quatro válvulas por cilindro"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "injectionLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                52
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                54
+              ]
+            }
+          ],
+          "expectedHeaderText": "Injeção combustível:",
+          "expectedText": "MPFI",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "MPFI"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "compressionRatioLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                56
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                58
+              ]
+            }
+          ],
+          "expectedHeaderText": "Taxa de compressão:",
+          "expectedText": "10,2:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "10,2:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "recommendedFuelLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                72
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                74
+              ]
+            }
+          ],
+          "expectedHeaderText": "Combustível recomendado:",
+          "expectedText": "Gasolina",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Gasolina"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "transmissionLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                90
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                92
+              ]
+            }
+          ],
+          "expectedHeaderText": "Modelo:",
+          "expectedText": "6L50 - Automática de 6 velocidades, com opção de troca sequencial",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "6L50 - Automática de 6 velocidades, com opção de troca sequencial"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "engineDisplacement": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                40
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                42
+              ]
+            }
+          ],
+          "expectedHeaderText": "Cilindrada (cm3):",
+          "expectedText": "3.564",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "3564",
+            "pattern": "^([0-9]{1,3}(?:\\.[0-9]{3})*)$",
+            "capture": 1
+          },
+          "domain": "engine_displacement",
+          "unit": "cm3",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "thermal",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  40
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  42
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  26,
+                  30,
+                  72,
+                  74
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "thermalPower": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                60,
+                62
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                64
+              ]
+            }
+          ],
+          "expectedHeaderText": "Potência máxima líquida\n(ABNT NBR 5484 – ISO 1585):",
+          "expectedText": "239 cv a 6.600 rpm",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "239",
+            "pattern": "^([0-9]+) cv a [0-9.]+ rpm$",
+            "capture": 1
+          },
+          "domain": "thermal_power",
+          "unit": "cv",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "thermal",
+            "measurement": "maximum_net",
+            "engineSpeedRpm": "6600",
+            "protocolLabel": "ABNT NBR 5484 – ISO 1585",
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  60,
+                  62
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  64
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  26,
+                  30,
+                  72,
+                  74
+                ]
+              }
+            ],
+            "measurement": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  60
+                ]
+              }
+            ],
+            "engineSpeedRpm": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  64
+                ]
+              }
+            ],
+            "protocolLabel": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  62
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "thermalTorque": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                66,
+                68
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                70
+              ]
+            }
+          ],
+          "expectedHeaderText": "Torque máximo líquido\n(ABNT NBR 5484 – ISO 1585):",
+          "expectedText": "33,5 kgfm a 3.200 rpm",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "33.5",
+            "pattern": "^([0-9]+,[0-9]+) kgfm a 3\\.200 rpm$",
+            "capture": 1
+          },
+          "domain": "thermal_torque",
+          "unit": "kgfm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "thermal",
+            "measurement": "maximum_net",
+            "engineSpeedRpm": "3200",
+            "protocolLabel": "ABNT NBR 5484 – ISO 1585",
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  66,
+                  68
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  70
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  26,
+                  30,
+                  72,
+                  74
+                ]
+              }
+            ],
+            "measurement": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  66
+                ]
+              }
+            ],
+            "engineSpeedRpm": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  70
+                ]
+              }
+            ],
+            "protocolLabel": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  68
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "engineMaxRpm": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                76
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                78
+              ]
+            }
+          ],
+          "expectedHeaderText": "Rotação Max. do motor (rpm):",
+          "expectedText": "7.000",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "7000",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "engine_max_speed",
+          "unit": "rpm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "thermal",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  76
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  78
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  26,
+                  30,
+                  72,
+                  74
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "battery12vVoltage": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                80
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                82
+              ]
+            }
+          ],
+          "expectedHeaderText": "Bateria:",
+          "expectedText": "12V, 70 Ah",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "12",
+            "pattern": "^([0-9]+)V, [0-9]+ Ah$",
+            "capture": 1
+          },
+          "domain": "battery_12v_voltage",
+          "unit": "V",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "battery_12v",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  80
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  82
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  80,
+                  82
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "battery12vCapacity": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                80
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                82
+              ]
+            }
+          ],
+          "expectedHeaderText": "Bateria:",
+          "expectedText": "12V, 70 Ah",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "70",
+            "pattern": "^[0-9]+V, ([0-9]+) Ah$",
+            "capture": 1
+          },
+          "domain": "battery_12v_capacity",
+          "unit": "Ah",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "battery_12v",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  80
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  82
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  80,
+                  82
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "alternatorCurrent": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                84
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                86
+              ]
+            }
+          ],
+          "expectedHeaderText": "Alternador:",
+          "expectedText": "150 A",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "150",
+            "pattern": "^([0-9]+) A$",
+            "capture": 1
+          },
+          "domain": "alternator_current",
+          "unit": "A",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "alternator",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  84
+                ]
+              },
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  86
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  84
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear1RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                94,
+                96
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                98
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nPrimeira:",
+          "expectedText": "4,06:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "4,06:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear2RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                94,
+                100
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                102
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nSegunda:",
+          "expectedText": "2,37:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "2,37:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear3RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                94,
+                104
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                106
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nTerceira:",
+          "expectedText": "1,55:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "1,55:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear4RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                94,
+                108
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                110
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nQuarta:",
+          "expectedText": "1,16:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "1,16:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear5RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                94,
+                112
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                114
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nQuinta:",
+          "expectedText": "0,85:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "0,85:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "gear6RatioLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                94,
+                116
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                118
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nSexta",
+          "expectedText": "0,67:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "0,67:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "reverseRatioLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                94,
+                120
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                122
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nRé:",
+          "expectedText": "3,20:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "3,20:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "finalDriveRatioLabel": {
+          "header": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                94,
+                124
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 4,
+              "itemIndexes": [
+                126
+              ]
+            }
+          ],
+          "expectedHeaderText": "Relações de marcha\nDiferencial:",
+          "expectedText": "3,73:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "3,73:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "frontSuspensionLabel": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                6,
+                8
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                10,
+                11
+              ]
+            }
+          ],
+          "expectedHeaderText": "CHASSIS/SUSPENSÃO\nDianteira:",
+          "expectedText": "Independente com braços articulados, molas helicoidais, barra estabilizadora e\namortecedores telescópicos hidráulicos pressurizados.",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Independente com braços articulados, molas helicoidais, barra estabilizadora e\namortecedores telescópicos hidráulicos pressurizados."
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "rearSuspensionLabel": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                6,
+                13
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                15,
+                16
+              ]
+            }
+          ],
+          "expectedHeaderText": "CHASSIS/SUSPENSÃO\nTraseira:",
+          "expectedText": "Five-link, com molas helicoidais, barra estabilizadora e amortecedores telescópicos\nhidráulicos pressurizados.",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Five-link, com molas helicoidais, barra estabilizadora e amortecedores telescópicos\nhidráulicos pressurizados."
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "steeringLabel": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "expectedHeaderText": "Direção:",
+          "expectedText": "Pinhão e cremalheira, com assistência hidráulica.",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Pinhão e cremalheira, com assistência hidráulica."
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "steeringRatioLabel": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "expectedHeaderText": "Direção redução:",
+          "expectedText": "18,2:1",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "18,2:1"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "steeringTurnsLabel": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                26,
+                28
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                30
+              ]
+            }
+          ],
+          "expectedHeaderText": "Direção número de voltas\n(batente a batente):",
+          "expectedText": "3,36",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "3,36"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "brakesLabel": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                36,
+                38
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                40
+              ]
+            }
+          ],
+          "expectedHeaderText": "FREIOS\nTipo:",
+          "expectedText": "Discos ventilados nas quatro rodas com ABS e EBD",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Discos ventilados nas quatro rodas com ABS e EBD"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "brakeDimensionsLabel": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                36,
+                42
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                44
+              ]
+            }
+          ],
+          "expectedHeaderText": "FREIOS\nDiâmetro x espessura (mm):",
+          "expectedText": "Discos: 300 x 27 (D); 318 x 18 (T)",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Discos: 300 x 27 (D); 318 x 18 (T)"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "wheelsLabel": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                46,
+                48
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                50
+              ]
+            }
+          ],
+          "expectedHeaderText": "RODAS/PNEUS\nTamanho e tipo:",
+          "expectedText": "7,5J x 18; liga leve",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "7,5J x 18; liga leve"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "tiresLabel": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                46,
+                52
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                54
+              ]
+            }
+          ],
+          "expectedHeaderText": "RODAS/PNEUS\nPneus:",
+          "expectedText": "265/60 R18",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "265/60 R18"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "trackWidthsLabel": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                78
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                80
+              ]
+            }
+          ],
+          "expectedHeaderText": "Bitola (mm):",
+          "expectedText": "Dianteira: 1.570; traseira: 1.588",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "Dianteira: 1.570; traseira: 1.588"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "turningDiameter": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                32
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                34
+              ]
+            }
+          ],
+          "expectedHeaderText": "Diâmetro de giro (m):",
+          "expectedText": "11,80",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "11.80",
+            "pattern": "^([0-9]+,[0-9]+)$",
+            "capture": 1
+          },
+          "domain": "turning_diameter",
+          "unit": "m",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  32
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "wheelbase": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                58
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                60
+              ]
+            }
+          ],
+          "expectedHeaderText": "Distância entre eixos (mm):",
+          "expectedText": "2.845",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "2845",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "wheelbase",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  58
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  60
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "length": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                62
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                64
+              ]
+            }
+          ],
+          "expectedHeaderText": "Comprimento total (mm):",
+          "expectedText": "4.878",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "4878",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "vehicle_length",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  62
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  64
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "bodyWidth": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                66
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                68
+              ]
+            }
+          ],
+          "expectedHeaderText": "Largura carroceria (mm):",
+          "expectedText": "1.902",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "1902",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "body_width",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  66
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  68
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "totalWidth": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                70
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                72
+              ]
+            }
+          ],
+          "expectedHeaderText": "Largura total (mm):",
+          "expectedText": "2.132",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "2132",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "total_width",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  70
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  72
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "height": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                74
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                76
+              ]
+            }
+          ],
+          "expectedHeaderText": "Altura (mm):",
+          "expectedText": "1.841",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "1841",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "vehicle_height",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  74
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  76
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "groundClearance": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                82
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                84
+              ]
+            }
+          ],
+          "expectedHeaderText": "Altura mínima do solo (mm):",
+          "expectedText": "232",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "232",
+            "pattern": "^([0-9]+)$",
+            "capture": 1
+          },
+          "domain": "ground_clearance",
+          "unit": "mm",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  82
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  84
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "approachAngle": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                86
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                88
+              ]
+            }
+          ],
+          "expectedHeaderText": "Ângulo de ataque:",
+          "expectedText": "32º",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "32",
+            "pattern": "^([0-9]+)º$",
+            "capture": 1
+          },
+          "domain": "approach_angle",
+          "unit": "degree",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  86
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  88
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "departureAngle": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                90
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                92
+              ]
+            }
+          ],
+          "expectedHeaderText": "Ângulo de saída:",
+          "expectedText": "21º",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "21",
+            "pattern": "^([0-9]+)º$",
+            "capture": 1
+          },
+          "domain": "departure_angle",
+          "unit": "degree",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  90
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  92
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "kerbWeight": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                94
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                96
+              ]
+            }
+          ],
+          "expectedHeaderText": "Peso em ordem de marcha (kg):",
+          "expectedText": "2.087",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "2087",
+            "pattern": "^([0-9.]+)$",
+            "capture": 1
+          },
+          "domain": "kerb_weight",
+          "unit": "kg",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  94
+                ]
+              },
+              {
+                "pageNumber": 5,
+                "itemIndexes": [
+                  96
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "weightDistributionLabel": {
+          "header": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                98,
+                100
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 5,
+              "itemIndexes": [
+                102
+              ]
+            }
+          ],
+          "expectedHeaderText": "Distribuição de peso\n(% dianteira/traseira):",
+          "expectedText": "53/47",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "53/47"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "luggageVolumeRangeLabel": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                8
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                10
+              ]
+            }
+          ],
+          "expectedHeaderText": "Porta-malas (litros):",
+          "expectedText": "235 a 1.830",
+          "normalization": {
+            "kind": "text",
+            "expectedValue": "235 a 1.830"
+          },
+          "domain": null,
+          "unit": null,
+          "promotion": "defer_only",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "payload": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                12
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                14
+              ]
+            }
+          ],
+          "expectedHeaderText": "Capacidade de carga (kg):",
+          "expectedText": "633",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "633",
+            "pattern": "^([0-9]+)$",
+            "capture": 1
+          },
+          "domain": "payload_capacity",
+          "unit": "kg",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  12
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  14
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "fuelTankCapacity": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                16
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                18
+              ]
+            }
+          ],
+          "expectedHeaderText": "Tanque de combustível (litros):",
+          "expectedText": "76",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "76",
+            "pattern": "^([0-9]+)$",
+            "capture": 1
+          },
+          "domain": "fuel_tank_capacity",
+          "unit": "l",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  16
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  18
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "engineOilCapacity": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                20
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                22
+              ]
+            }
+          ],
+          "expectedHeaderText": "Óleo do motor (litros):",
+          "expectedText": "5,2 com o filtro",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "5.2",
+            "pattern": "^([0-9]+,[0-9]+) com o filtro$",
+            "capture": 1
+          },
+          "domain": "engine_oil_capacity",
+          "unit": "l",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": "thermal",
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": "com o filtro",
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  20
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  22
+                ]
+              }
+            ],
+            "component": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  20
+                ]
+              }
+            ],
+            "capacityCondition": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  22
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "coolantCapacity": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                24
+              ]
+            }
+          ],
+          "expectedHeaderText": "Sistema de refrigeração (litros): 10,5",
+          "expectedText": "Sistema de refrigeração (litros): 10,5",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "10.5",
+            "pattern": "^Sistema de refrigeração \\(litros\\): ([0-9]+,[0-9]+)$",
+            "capture": 1
+          },
+          "domain": "coolant_capacity",
+          "unit": "l",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  24
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "topSpeed": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                28
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                30
+              ]
+            }
+          ],
+          "expectedHeaderText": "Velocidade máxima (km/h):",
+          "expectedText": "180",
+          "normalization": {
+            "kind": "decimal_pt_BR",
+            "expectedValue": "180",
+            "pattern": "^([0-9]+)$",
+            "capture": 1
+          },
+          "domain": "maximum_vehicle_speed",
+          "unit": "km/h",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  28
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  30
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        },
+        "acceleration0To100": {
+          "header": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                32
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "pageNumber": 6,
+              "itemIndexes": [
+                34
+              ]
+            }
+          ],
+          "expectedHeaderText": "Aceleração 0 a 100 km/h (s):",
+          "expectedText": "9s1",
+          "normalization": {
+            "kind": "seconds_infix_s",
+            "expectedValue": "9.1",
+            "pattern": "^([0-9]+s[0-9]+)$",
+            "capture": 1
+          },
+          "domain": "acceleration_0_100",
+          "unit": "s",
+          "promotion": "numeric",
+          "qualifiers": {
+            "component": null,
+            "measurement": null,
+            "engineSpeedRpm": null,
+            "protocolLabel": null,
+            "transmissionCondition": null,
+            "capacityCondition": null,
+            "documentEdition": "2013"
+          },
+          "contextEvidence": {
+            "documentEdition": [
+              {
+                "pageNumber": 4,
+                "itemIndexes": [
+                  6
+                ]
+              }
+            ],
+            "unit": [
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  32
+                ]
+              },
+              {
+                "pageNumber": 6,
+                "itemIndexes": [
+                  34
+                ]
+              }
+            ]
+          },
+          "diagnostics": [],
+          "diagnosticEvidence": {}
+        }
+      }
+    }
+  ]
+}

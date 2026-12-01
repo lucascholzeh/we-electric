@@ -1,5 +1,6 @@
 import * as modeloService from '../services/modeloService.js'
 import { listarModelosQuerySchema } from '../validations/modeloSchemas.js'
+import { vehicleIdSchema } from '../validations/catalogoSchemas.js'
 
 export async function listarMarcas(req, res, next) {
   try {
@@ -46,15 +47,15 @@ export async function listarVeiculos(req, res, next) {
 
 export async function obterModelo(req, res, next) {
   try {
-    const id = Number(req.params.id)
-    if (!Number.isInteger(id) || id <= 0) {
+    const id = req.params.id
+    if (!/^[1-9]\d*$/u.test(id) && !vehicleIdSchema.safeParse(id).success) {
       return res.status(400).json({ success: false, error: 'ID inválido' })
     }
     const modelo = await modeloService.obterModeloPorId(id)
     res.status(200).json({ success: true, data: modelo })
   } catch (err) {
     if (err.status) {
-      return res.status(err.status).json({ success: false, error: err.message })
+      return res.status(err.status).json({ success: false, error: err.message, code: err.code, restart: err.restart })
     }
     next(err)
   }
@@ -62,8 +63,8 @@ export async function obterModelo(req, res, next) {
 
 export async function obterHistoricoPrecos(req, res, next) {
   try {
-    const id = Number(req.params.id)
-    if (!Number.isInteger(id) || id <= 0) {
+    const id = req.params.id
+    if (!/^[1-9]\d*$/u.test(id) && !vehicleIdSchema.safeParse(id).success) {
       return res.status(400).json({ success: false, error: 'ID inválido' })
     }
     const historico = await modeloService.obterHistoricoPrecos(id)

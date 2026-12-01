@@ -1,0 +1,78 @@
+[
+    {
+        "name":  "20261028025147_catalogo_foundation.sql",
+        "sha256":  "82b6d5d54991cf27873a73e84090418a4c2fab15fc4484089dad62def7795269"
+    },
+    {
+        "name":  "20261028140817_catalogo_acquisition_ops.sql",
+        "sha256":  "db5f94a8765d9a95c4b044bc11bd30495613ea3df7d43f4ef810f62ed4f8bb68"
+    },
+    {
+        "name":  "20261028185619_catalogo_acquisition_recovery.sql",
+        "sha256":  "126a3b5bcf9c8a614c0675065c0f5fcd3591c773c808b572a10835c281fe4254"
+    },
+    {
+        "name":  "20261030141958_catalogo_source_authorization.sql",
+        "sha256":  "07dbe05fa1ac1e80d73d0e6050eb9998c53102cf3914aed9029708d5cc953547"
+    },
+    {
+        "name":  "20261107013523_catalogo_silver_candidates.sql",
+        "sha256":  "ef6e1f6c907d37a9d30fbafba4822df43568e6152a5b78138d8e7e79e204d255"
+    },
+    {
+        "name":  "20261112124853_catalogo_numeric_pdf.sql",
+        "sha256":  "24ed3a48e2a21ff2a3f5c4ecd03a8e6c396ccf069df186872df97f071aeb4985"
+    },
+    {
+        "name":  "20261112180117_catalogo_local_workbooks.sql",
+        "sha256":  "47ea34dc56ff1f6699973906ec8374d7e19d3f8293948a6b96443d45e0055f65"
+    },
+    {
+        "name":  "20261116131915_catalogo_firecrawl_responses.sql",
+        "sha256":  "260a51790b7a603d39bb9628132b367c82d5aaf23fc109d9ddfdabead964eb07"
+    },
+    {
+        "name":  "20261116174920_catalogo_paid_coordinator.sql",
+        "sha256":  "4f20d3d89e92e8be11e15ec88d83df151679f286253b8f4e3ea33da3fa83b97d"
+    },
+    {
+        "name":  "20261117124303_catalogo_firecrawl_html.sql",
+        "sha256":  "857a178c65c3ae17f0458349a19728d5b66759b72d0d0b88f15be9494377172d"
+    },
+    {
+        "name":  "20261117184719_catalogo_manufacturer_pdf.sql",
+        "sha256":  "2662cfc5fe96ae31d96b33c9b86d3f51b0497aec2316d0208564ac79fe51cc82"
+    },
+    {
+        "name":  "20261119132343_catalogo_firecrawl_pdf.sql",
+        "sha256":  "152829e13901b07605331fe55b55f43f25b77f2d1f8ede3774060884d2334275"
+    },
+    {
+        "name":  "20261119181715_catalogo_byd_silver.sql",
+        "sha256":  "8e420025a46fb519f431e12e9f8a4272b6811f8471b0baae7592ccd4195dd544"
+    },
+    {
+        "name":  "20261120185411_catalogo_toyota_silver.sql",
+        "sha256":  "2549dac5f6a764e60ff909140bb1b12cd7ddfba750002e5a2a4424f9792a2c58"
+    },
+    {
+        "name":  "20261123122845_catalogo_documentary_manifest.sql",
+        "sha256":  "6794a0c9431d49e4beae5ea3d0c5948bd0331221639b730c573bd5b578e7d74d"
+    },
+    {
+        "name":  "20261123170109_catalogo_native_documentary.sql",
+        "sha256":  "71db984c8f44cdc6f95432c82af14b299c183dc20084c2867d939178f4bc8779"
+    },
+    {
+        "name":  "20261124011051_catalogo_documentary_approval_history.sql",
+        "sha256":  "567560cf547b446ef4b2e68fc043b06be051c547c1f2d2ab9c0b46abf3471ea8"
+    },
+    {
+        "name":  "20261124181254_catalogo_gold_publication.sql",
+        "sha256":  "0e22a5bd127d39b380b09bd1244c3116216bfa9584358626220ffeeb9c5de74a"
+    },
+    {
+        "name":  "20261125121237_catalogo_api_identifiers.sql",
+        "sha256":  "3963df2964771b8e60439219cd92c135b23ea7373a88c460fd4850e73ddea9ae"
+    }
+]

@@ -12,6 +12,18 @@ import {
   consumoEstradaEletrico,
   formatarMoeda,
 } from './custos.js'
+import { consumptionPerKm, confirmed, matchEligibility, operatingCost, powertrainOf, principalPower } from './catalogoDomain.js'
+const declaredPower = (v) => v.catalogo ? Number(principalPower(v)?.value) : v.specs?.potencia_combinada_cv ?? v.specs?.potencia_eletrica_cv ?? null
+
+function efficiencyScore(vehicle, scenario, min, max, liquidMin = min, liquidMax = max) {
+  const pt = powertrainOf(vehicle), simulation = vehicle.simulation || {}
+  const share = pt === 'BEV' ? 1 : pt === 'PHEV' ? Number(simulation.electricShare) / 100 : 0
+  const fuel = simulation.fuel || (confirmed(vehicle.fuel) ? vehicle.fuel.value : null)
+  const electric = share > 0 ? consumptionPerKm(vehicle, true, scenario) : null
+  const liquid = share < 1 ? consumptionPerKm(vehicle, false, scenario, fuel) : null
+  return (electric ? lerp(1 / electric.quantity, min, max) * share : 0)
+    + (liquid ? lerp(1 / liquid.quantity, liquidMin, liquidMax) * (1 - share) : 0)
+}
 
 // ── Mapeamentos ──
 
@@ -80,6 +92,8 @@ function necessidadeAutonomia(perfil) {
 function custoMensalEstimado(perfil, veiculo) {
   const kmMes = perfil.km_mensal_medio || 0
   if (!kmMes) return null
+  if (veiculo.catalogo) return operatingCost(veiculo, { km: kmMes, fuelPrice: veiculo.simulation?.fuelPrice ?? 6.5,
+    energyPrice: veiculo.simulation?.energyPrice ?? 0.85, electricShare: veiculo.simulation?.electricShare, fuel: veiculo.simulation?.fuel }).value
   const custo100 = custoPor100Km(veiculo, 'residencial') ?? custoPor100Km(veiculo, 'gasolina')
   if (!custo100) return null
   return (custo100 * kmMes) / 100
@@ -142,9 +156,12 @@ function scorePrioridade(perfil, veiculo) {
 
   switch (perfil.prioridade) {
     case 'economia': {
+      if (veiculo.catalogo) return efficiencyScore(veiculo, 'misto', 4, 12, 6, 16)
       // Eficiência abstrata (consumo misto). O custo real mensal já entra em
       // `economiaReal` — aqui evitamos dupla contagem.
-      const cMisto =
+      const cMisto = veiculo.catalogo
+        ? (veiculo.combustivel === 'eletrico' ? veiculo.consumoKwh : veiculo.consumoL)
+        :
         specs.consumo_cidade_eletrico && specs.consumo_estrada_eletrico
           ? (specs.consumo_cidade_eletrico + specs.consumo_estrada_eletrico) / 2
           : specs.consumo_cidade && specs.consumo_estrada
@@ -152,7 +169,7 @@ function scorePrioridade(perfil, veiculo) {
             : null
       if (!cMisto) return 50
       // EV: ~6 km/kWh = 50, ~12 km/kWh = 100. Combustão: 8 km/L = 50, 16 km/L = 100.
-      const ehEletrico = veiculo.combustivel === 'eletrico' || specs.consumo_cidade_eletrico
+      const ehEletrico = veiculo.catalogo ? veiculo.combustivel === 'eletrico' : veiculo.combustivel === 'eletrico' || specs.consumo_cidade_eletrico
       return ehEletrico ? lerp(cMisto, 4, 12) : lerp(cMisto, 6, 16)
     }
 
@@ -165,7 +182,7 @@ function scorePrioridade(perfil, veiculo) {
     }
 
     case 'performance': {
-      const potencia = specs.potencia_combinada_cv ?? specs.potencia_eletrica_cv ?? null
+      const potencia = declaredPower(veiculo)
       const tempo = specs.tempo_0_100 || 15
       const scorePot = potencia != null ? lerp(potencia, 60, 400) : 50
       const scoreTempo = lerp(15 - tempo, 0, 10)
@@ -173,6 +190,7 @@ function scorePrioridade(perfil, veiculo) {
     }
 
     case 'sustentabilidade': {
+      if (veiculo.catalogo) return ({ BEV: 100, PHEV: 55, HEV: 37.5, MHEV: 37.5 })[powertrainOf(veiculo)] ?? 20
       if (veiculo.combustivel === 'eletrico') return 100
       if (veiculo.combustivel === 'hibrido') {
         const eletrico = specs.consumo_cidade_eletrico || 0
@@ -220,12 +238,12 @@ function scoreUsoPadrao(perfil, veiculo) {
 
   let score
   if (ehCidade) {
-    score = lerp(consumoC, 4, 10)
+    score = veiculo.catalogo ? efficiencyScore(veiculo, 'cidade', 4, 10) : lerp(consumoC, 4, 10)
     if (veiculo.combustivel === 'eletrico') score += 8
     // Trabalho na cidade: bônus extra para EV (baixa manutenção + paradas curtas)
     if (uso === 'trabalho' && veiculo.combustivel === 'eletrico') score += 4
   } else {
-    const scoreConsumo = lerp(consumoE, 4, 10)
+    const scoreConsumo = veiculo.catalogo ? efficiencyScore(veiculo, 'estrada', 4, 10) : lerp(consumoE, 4, 10)
     const scoreAut = lerp(autonomiaEfetiva(veiculo), 300, 800)
     score = scoreConsumo * 0.6 + scoreAut * 0.4
     if (combustivelExibido(veiculo) === 'hibrido') score += 8
@@ -254,20 +272,20 @@ function scoreFocoViagem(perfil, veiculo) {
   const foco = perfil.foco_viagem
 
   if (foco === 'performance') {
-    const pot = specs.potencia_combinada_cv ?? specs.potencia_eletrica_cv ?? 0
+    const pot = declaredPower(veiculo)
     const tempo = specs.tempo_0_100 || 15
     return clamp(lerp(pot, 100, 350) * 0.5 + lerp(15 - tempo, 0, 10) * 0.5)
   }
   if (foco === 'conforto_economia') {
     const consumoE = consumoEstradaUso(veiculo) || 0
     const aut = autonomiaEfetiva(veiculo)
-    return clamp(lerp(consumoE, 4, 12) * 0.5 + lerp(aut, 400, 800) * 0.5)
+    return clamp((veiculo.catalogo ? efficiencyScore(veiculo, 'estrada', 4, 12) : lerp(consumoE, 4, 12)) * 0.5 + lerp(aut, 400, 800) * 0.5)
   }
   // equilibrado (ou foco_viagem ausente quando frequência exigia — fallback neutro)
   return clamp(
     lerp(autonomiaEfetiva(veiculo), 400, 700) * 0.4 +
-    lerp(consumoEstradaUso(veiculo) || 0, 4, 12) * 0.3 +
-    lerp(specs.potencia_combinada_cv ?? specs.potencia_eletrica_cv ?? 0, 100, 300) * 0.3,
+    (veiculo.catalogo ? efficiencyScore(veiculo, 'estrada', 4, 12) : lerp(consumoEstradaUso(veiculo) || 0, 4, 12)) * 0.3 +
+    lerp(declaredPower(veiculo), 100, 300) * 0.3,
   )
 }
 
@@ -344,14 +362,15 @@ export function calcularMatchScore(perfil, veiculo) {
 // Chave de "família" do modelo: marca + primeira palavra do modelo
 // (ex: BYD Dolphin, BYD Dolphin Diamond e BYD Dolphin EV → "byd|dolphin").
 export function familiaModelo(veiculo) {
+  if (veiculo?.catalogo) return veiculo.familyId || `unknown:${veiculo.id}`
   const marca = (veiculo?.marca || '').trim().toLowerCase()
   const modelo = (veiculo?.modelo || '').trim().toLowerCase()
   const base = modelo.split(/\s+/)[0] || modelo
   return `${marca}|${base}`
 }
 
-export function rankearVeiculos(perfil, veiculos) {
-  const pontuados = veiculos.map((veiculo) => ({
+export function rankearVeiculos(perfil, veiculos, options = {}) {
+  const pontuados = veiculos.filter((v) => !v.catalogo || matchEligibility(v, perfil, options).eligible).map((veiculo) => ({
     veiculo,
     score: calcularMatchScore(perfil, veiculo),
   }))
@@ -595,6 +614,13 @@ const FRASES_POR_DIM = {
 }
 
 function gerarFrase(perfil, veiculo, dim, _dimensoes, ranking = 0) {
+  if (veiculo.catalogo) {
+    const s = veiculo.specs
+    if (dim === 'preco') return `Preço vigente neste contexto: ${formatarMoeda(s.preco_base)}.`
+    if (dim === 'passageiros') return `${s.numero_lugares} lugares confirmados; porta-malas de ${s.porta_malas_l} L.`
+    if (dim === 'economiaReal') return `Hipóteses de tarifa informadas: custo estimado de ${formatarMoeda(custoMensalEstimado(perfil, veiculo))}/mês.`
+    return `Autonomia declarada de ${s.autonomia_km} km; ${s.numero_lugares} lugares confirmados.`
+  }
   const fn = FRASES_POR_DIM[dim]
   if (!fn) return 'Bom encaixe geral com o perfil traçado.'
   const opcoes = fn(perfil, veiculo)

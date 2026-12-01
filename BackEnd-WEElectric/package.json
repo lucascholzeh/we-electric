@@ -6,6 +6,9 @@
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon src/server.js",
+    "dev:local": "node --watch scripts/local.js serve",
+    "start:local": "node scripts/local.js serve",
+    "db:legacy:local": "node scripts/local.js legacy-schema",
     "start": "node src/server.js",
     "test": "vitest run",
     "test:watch": "vitest",

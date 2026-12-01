@@ -6,7 +6,6 @@
  *   BRAND_NAME=mercedes-benz node src/remergeInmetro.js
  */
 
-import 'dotenv/config';
 import { pool } from './db/pool.js';
 import { loadInmetroData } from './inmetro/xlsxLoader.js';
 import { loadAliases } from './inmetro/aliasesLoader.js';

@@ -3,15 +3,7 @@
  * Execute uma única vez: node scripts/seed-supabase.js
  */
 
-import 'dotenv/config'
-import pg from 'pg'
-
-const { Pool } = pg
-
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
-})
+import { pool } from '../src/database/connection.js'
 
 const brands = [
   { id: 1, nome: 'BYD', slug: 'byd' },

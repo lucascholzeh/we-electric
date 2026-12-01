@@ -1,0 +1,5036 @@
+{
+  "schemaVersion": 1,
+  "contractId": "inmetro-pdf-text-candidates-v1",
+  "scope": "private_candidates_only",
+  "status": "closed_with_explicit_pending_domain_fields",
+  "input": {
+    "schemaVersion": 1,
+    "parser": {
+      "name": "pdfjs",
+      "version": "6.5.438"
+    },
+    "hashAllowlistRequired": true,
+    "resultIntegrity": {
+      "algorithm": "SHA-256",
+      "serialization": "UTF-8 canonicalJson(result) from we-electric-data/src/catalogo/extraction/persist.js",
+      "requiredLayoutHashField": "canonicalResultSha256",
+      "acceptedResult": "validated PDF result, including bronze envelope.result after JSON roundtrip",
+      "objectKeyOrder": "ignored by recursive key sorting; arrays preserve order",
+      "historicalRawHashField": "rawSha256",
+      "historicalRawHashPolicy": "original cached raw JSON bytes only; do not require it for a reserialized result",
+      "scope": "entire result including parser, input, page geometry, item strings and all item fields; no pruning or semantic normalization",
+      "sourceAndProvenance": "sourceSha256 and originalArtifactId remain mandatory; canonical result hash does not replace bronze envelope artifact integrity validation",
+      "onMismatch": "reject_result_no_layout_mapping"
+    }
+  },
+  "limits": {
+    "maxInputJsonBytes": 16777216,
+    "maxPages": 500,
+    "maxItems": 1000000,
+    "maxCandidates": 100000,
+    "maxOutputJsonBytes": 134217728,
+    "onExceeded": "reject_entire_result_no_truncation"
+  },
+  "outputContract": {
+    "deterministic": true,
+    "candidateKeyParts": ["sourceSha256", "pageNumber", "brandAnchorItemIndex", "contractId"],
+    "fieldEvidence": ["rawSha256", "canonicalResultSha256", "sourceSha256", "originalArtifactId", "pageNumber", "itemIndexes", "rawItems", "headerItemIndexes", "headerRawItems"],
+    "contextEvidence": "each non-null context attribute must cite its header, note, or row fuel item; absent field locators are not value evidence",
+    "itemDisposition": ["candidate_field", "page_header", "document_metadata", "note_or_footer", "whitespace", "unclassified_body", "unclassified_outside_body"],
+    "reconciliation": "each raw item has exactly one primary disposition; evidence references may be reused without double-counting items",
+    "missingIdentity": "retain row and items as unclassified; do not invent identity or drop other rows",
+    "unknownLayout": "unsupported_layout with retained raw reference and diagnostics; no positional mapping",
+    "domainValidity": "parsed is lexical readability, not an approved measurement or eligibility for calculation",
+    "publicationStatus": "pending_review",
+    "canonicalIdentity": null,
+    "xlsxParentLink": "never infer from edition, filename, row similarity, or matching labels"
+  },
+  "readingStates": ["parsed", "absent_text", "empty_text", "marker_unresolved", "invalid_value"],
+  "coveragePolicy": {
+    "basis": "observed PDF.js text only; no claim of complete visual coverage",
+    "declaredTotalMismatch": "retain demonstrable candidates, emit discrepancy, do not invent missing rows or assert source error",
+    "expectedCounts": "regression observations for these exact hashes, never row-generation instructions"
+  },
+  "coordinateSystem": "PDF item transform[4]=x, transform[5]=baseline_y; origin bottom-left; unrotated userUnit=1",
+  "columnAssignment": "item center x in half-open interval; entire ink span must fit with 0.1 point numerical allowance; whitespace-only items retained as raw evidence but not assigned as values",
+  "geometry": {
+    "floatEpsilonPoints": 0.02,
+    "inkBoundaryAllowancePoints": 0.1,
+    "columnBoundaryInference": "reviewed routing intervals, not recovered PDF ruling lines",
+    "ambiguousAssignment": "unclassified_item_no_nearest_column_fallback"
+  },
+  "rowAssignment": "unique nearest baseline from brandLabel items inside body region; tie within epsilon is unclassified; retain every brand/model row, validate other anchor columns; never require valid metrics",
+  "text": {
+    "retainRawItems": true,
+    "valueOrder": "descending baseline y, ascending x, then itemIndex",
+    "joinSameBaseline": "single_space",
+    "joinDifferentBaselines": "newline",
+    "normalizedLabel": "NFC plus trim and whitespace runs to one space; retain literal reconstructed text separately",
+    "copyPreviousRow": false,
+    "joinAcrossPages": false
+  },
+  "number": {
+    "pattern": "^[+-]?[0-9]+(?:[.,][0-9]+)?$",
+    "representation": "decimal string with dot separator; preserve source fractional precision and explicit sign; no units conversion or binary rounding",
+    "trimOnlyBeforeParse": true,
+    "embeddedWhitespaceAllowed": false,
+    "multipleItems": "invalid_value unless a separately reviewed explicit fragment rule exists",
+    "markers": [
+      "\\",
+      "ND",
+      "-"
+    ],
+    "invalidTokens": [
+      "#####"
+    ],
+    "absence": "absent_text_not_zero",
+    "zeroIsValue": true
+  },
+  "numericDomain": {
+    "negativeMetric": "invalid_value with raw token retained",
+    "zeroConsumptionOrRange": "retain zero; domain diagnostic and unavailable_for_calculation",
+    "plausibilityCorrection": false
+  },
+  "contextDefaults": {
+    "fuel": null,
+    "cycle": null,
+    "mode": null,
+    "scenario": null,
+    "modelYear": null,
+    "canonicalPropulsion": null,
+    "identityStatus": "pending_review",
+    "publicationStatus": "pending_review"
+  },
+  "fuelRules": {
+    "keepRowCodeSeparateFromMeasurementFuel": true,
+    "gasolineOrDieselGroupResolution": {
+      "F": "gasoline",
+      "G": "gasoline",
+      "D": "diesel"
+    },
+    "otherCodesInGasolineOrDieselGroup": "fuel_null_with_declared_group_preserved",
+    "E2026": "ambiguous_between_legend_ethanol_and_electric_rows; preserve_code",
+    "E1002026": "not_expanded_by_captured_legend; preserve_code",
+    "equivalentElectricFields": "mode=electric; fuel=null; applicability and reference fuel labels retained separately, never gasoline as actual consumed fuel solely from header"
+  },
+  "propulsionDeclaredLabels": {
+    "Combustão": "combustion",
+    "Híbrido": "hybrid_unspecified",
+    "Plug-in": "plug_in_unspecified",
+    "Plug-In": "plug_in_unspecified",
+    "Elétrico": "electric"
+  },
+  "pilotRoutingLabels": {
+    "Chevrolet": [
+      "CHEVROLET"
+    ],
+    "Volkswagen": [
+      "VW",
+      "VOLKSWAGEN"
+    ],
+    "Fiat": [
+      "FIAT"
+    ],
+    "BYD": [
+      "BYD"
+    ],
+    "Toyota": [
+      "TOYOTA"
+    ]
+  },
+  "pilotRoutingIsIdentityApproval": false,
+  "layouts": [
+    {
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "sourceSha256": "43e928f89a526f7b59013faca3501b2b0716e5a8cdc2e097b8653638aa688ba0",
+      "rawSha256": "e5a3a9ee7c7915f40e00cc2cd2c423f48e358983abe54183389c948ada2d52ed",
+      "canonicalResultSha256": "e969d983514347a0c4906d67def5a6a4af698516b7d6fb42e07dd2a86babc9c9",
+      "originalArtifactId": "0d320780-3ac9-46ab-baef-617c6197b267",
+      "pageView": [
+        0,
+        0,
+        841.8,
+        595.2
+      ],
+      "edition": {
+        "value": "2026",
+        "page": 1,
+        "itemIndexes": [
+          22,
+          24
+        ]
+      },
+      "internalUpdate": {
+        "value": "14/ago/26",
+        "page": 1,
+        "itemIndexes": [
+          76,
+          78
+        ]
+      },
+      "declaredTotal": {
+        "value": 976,
+        "page": 1,
+        "itemIndexes": [
+          177,
+          179
+        ]
+      },
+      "observedRows": 968,
+      "totalStatus": "declared_total_differs_from_observed_text_rows",
+      "rowAnchorField": "brandLabel",
+      "crossCheckAnchorFields": [
+        "categoryLabel",
+        "modelLabel",
+        "propulsionLabel",
+        "fuelCode"
+      ],
+      "rowTolerancePoints": {
+        "text": 1.4,
+        "singleValue": 0.5
+      },
+      "multilineFields": [
+        "versionLabel",
+        "engineLabel"
+      ],
+      "bodyYBaselineRanges": [
+        [
+          213.71,
+          459.76
+        ],
+        [
+          116.48,
+          522.66
+        ],
+        [
+          156.68,
+          517.62
+        ],
+        [
+          190.19,
+          513.54
+        ],
+        [
+          123.8,
+          517.98
+        ],
+        [
+          151.88,
+          512.46
+        ],
+        [
+          173.15,
+          516.06
+        ],
+        [
+          152.96,
+          504.42
+        ],
+        [
+          108.68,
+          508.74
+        ]
+      ],
+      "expectedRowsPerPage": [
+        76,
+        127,
+        111,
+        99,
+        116,
+        109,
+        104,
+        105,
+        121
+      ],
+      "headerReferencePage": 1,
+      "headerFragmentOverrides": [
+        {
+          "page": 3,
+          "referenceItems": [
+            187,
+            188,
+            189
+          ],
+          "actualItems": [
+            0
+          ],
+          "str": "TransmissãoVelocidades(nº)"
+        },
+        {
+          "page": 3,
+          "referenceItems": [
+            191,
+            192
+          ],
+          "actualItems": [
+            2
+          ],
+          "str": "DireçãoAssistida"
+        },
+        {
+          "page": 3,
+          "referenceItems": [
+            194
+          ],
+          "actualItems": [
+            4
+          ],
+          "str": "Combustível"
+        },
+        {
+          "page": 3,
+          "referenceItems": [
+            265,
+            266
+          ],
+          "actualItems": [
+            75
+          ],
+          "str": "Relativa na"
+        },
+        {
+          "page": 4,
+          "referenceItems": [
+            266,
+            267
+          ],
+          "actualItems": [
+            79
+          ],
+          "str": "na Categoria"
+        },
+        {
+          "page": 5,
+          "referenceItems": [
+            266,
+            267
+          ],
+          "actualItems": [
+            79
+          ],
+          "str": "na Categoria"
+        },
+        {
+          "page": 7,
+          "referenceItems": [
+            266,
+            267
+          ],
+          "actualItems": [
+            79
+          ],
+          "str": "na Categoria"
+        }
+      ],
+      "notes": [
+        {
+          "page": 1,
+          "itemIndexes": [
+            5360,
+            5361,
+            5362
+          ],
+          "meaning": "reference fuels: E22 gasoline and B7 diesel; preserve note, do not substitute retail fuels"
+        }
+      ],
+      "columns": [
+        {
+          "field": "categoryLabel",
+          "kind": "text",
+          "x": [
+            165,
+            204
+          ],
+          "headerItems": [
+            5326
+          ],
+          "headerText": [
+            "Categoria"
+          ],
+          "headerItemsByPage": [
+            [
+              5326
+            ],
+            [
+              8536
+            ],
+            [
+              7490
+            ],
+            [
+              6680
+            ],
+            [
+              7835
+            ],
+            [
+              7362
+            ],
+            [
+              7036
+            ],
+            [
+              7098
+            ],
+            [
+              8162
+            ]
+          ]
+        },
+        {
+          "field": "brandLabel",
+          "kind": "text",
+          "x": [
+            204,
+            233
+          ],
+          "headerItems": [
+            5328
+          ],
+          "headerText": [
+            "Marca"
+          ],
+          "headerItemsByPage": [
+            [
+              5328
+            ],
+            [
+              8538
+            ],
+            [
+              7492
+            ],
+            [
+              6682
+            ],
+            [
+              7837
+            ],
+            [
+              7364
+            ],
+            [
+              7038
+            ],
+            [
+              7100
+            ],
+            [
+              8164
+            ]
+          ]
+        },
+        {
+          "field": "modelLabel",
+          "kind": "text",
+          "x": [
+            233,
+            267
+          ],
+          "headerItems": [
+            5330
+          ],
+          "headerText": [
+            "Modelo"
+          ],
+          "headerItemsByPage": [
+            [
+              5330
+            ],
+            [
+              8540
+            ],
+            [
+              7494
+            ],
+            [
+              6684
+            ],
+            [
+              7839
+            ],
+            [
+              7366
+            ],
+            [
+              7040
+            ],
+            [
+              7102
+            ],
+            [
+              8166
+            ]
+          ]
+        },
+        {
+          "field": "versionLabel",
+          "kind": "text",
+          "x": [
+            267,
+            299
+          ],
+          "headerItems": [
+            5332
+          ],
+          "headerText": [
+            "Versão"
+          ],
+          "headerItemsByPage": [
+            [
+              5332
+            ],
+            [
+              8542
+            ],
+            [
+              7496
+            ],
+            [
+              6686
+            ],
+            [
+              7841
+            ],
+            [
+              7368
+            ],
+            [
+              7042
+            ],
+            [
+              7104
+            ],
+            [
+              8168
+            ]
+          ]
+        },
+        {
+          "field": "engineLabel",
+          "kind": "text",
+          "x": [
+            299,
+            312
+          ],
+          "headerItems": [
+            5334
+          ],
+          "headerText": [
+            "Motor"
+          ],
+          "headerItemsByPage": [
+            [
+              5334
+            ],
+            [
+              8544
+            ],
+            [
+              7498
+            ],
+            [
+              6688
+            ],
+            [
+              7843
+            ],
+            [
+              7370
+            ],
+            [
+              7044
+            ],
+            [
+              7106
+            ],
+            [
+              8170
+            ]
+          ]
+        },
+        {
+          "field": "propulsionLabel",
+          "kind": "declared_label",
+          "x": [
+            312,
+            328
+          ],
+          "headerItems": [
+            5336,
+            5337,
+            5338,
+            5339,
+            5340,
+            5341
+          ],
+          "headerText": [
+            "Tipo de",
+            "Propulsão",
+            "Combustão",
+            "Híbrido",
+            "Plug-in",
+            "Elétrico"
+          ],
+          "headerItemsByPage": [
+            [
+              5336,
+              5337,
+              5338,
+              5339,
+              5340,
+              5341
+            ],
+            [
+              8546,
+              8547,
+              8548,
+              8549,
+              8550,
+              8551
+            ],
+            [
+              7500,
+              7501,
+              7502,
+              7503,
+              7504,
+              7505
+            ],
+            [
+              6690,
+              6691,
+              6692,
+              6693,
+              6694,
+              6695
+            ],
+            [
+              7845,
+              7846,
+              7847,
+              7848,
+              7849,
+              7850
+            ],
+            [
+              7372,
+              7373,
+              7374,
+              7375,
+              7376,
+              7377
+            ],
+            [
+              7046,
+              7047,
+              7048,
+              7049,
+              7050,
+              7051
+            ],
+            [
+              7108,
+              7109,
+              7110,
+              7111,
+              7112,
+              7113
+            ],
+            [
+              8085,
+              8086,
+              8087,
+              8088,
+              8089,
+              8090
+            ]
+          ]
+        },
+        {
+          "field": "transmissionLabel",
+          "kind": "declared_code",
+          "x": [
+            328,
+            345
+          ],
+          "headerItems": [
+            187,
+            188,
+            189,
+            5241,
+            5242,
+            5243,
+            5244,
+            5245,
+            5246,
+            5247,
+            5248,
+            5249,
+            5250
+          ],
+          "headerText": [
+            "Transmissão",
+            "Velocidades",
+            "(nº)",
+            "Manual",
+            "(M)",
+            "Automática",
+            "(A)",
+            "Automática Dupla",
+            "Embreagem (DCT)",
+            "Automatizada",
+            "(MTA)",
+            "Contínua",
+            "(CVT)"
+          ],
+          "headerItemsByPage": [
+            [
+              187,
+              188,
+              189,
+              5241,
+              5242,
+              5243,
+              5244,
+              5245,
+              5246,
+              5247,
+              5248,
+              5249,
+              5250
+            ],
+            [
+              0,
+              1,
+              2,
+              8454,
+              8455,
+              8456,
+              8457,
+              8458,
+              8459,
+              8460,
+              8461,
+              8462,
+              8463
+            ],
+            [
+              0,
+              7454,
+              7455,
+              7456,
+              7457,
+              7458,
+              7459,
+              7460,
+              7461,
+              7462,
+              7463
+            ],
+            [
+              0,
+              1,
+              2,
+              6618,
+              6619,
+              6620,
+              6621,
+              6622,
+              6623,
+              6624,
+              6625,
+              6626,
+              6627
+            ],
+            [
+              0,
+              1,
+              2,
+              7777,
+              7778,
+              7779,
+              7780,
+              7781,
+              7782,
+              7783,
+              7784,
+              7785,
+              7786
+            ],
+            [
+              0,
+              1,
+              2,
+              7299,
+              7300,
+              7301,
+              7302,
+              7303,
+              7304,
+              7305,
+              7306,
+              7307,
+              7308
+            ],
+            [
+              0,
+              1,
+              2,
+              6976,
+              6977,
+              6978,
+              6979,
+              6980,
+              6981,
+              6982,
+              6983,
+              6984,
+              6985
+            ],
+            [
+              0,
+              1,
+              2,
+              7031,
+              7032,
+              7033,
+              7034,
+              7035,
+              7036,
+              7037,
+              7038,
+              7039,
+              7040
+            ],
+            [
+              0,
+              1,
+              2,
+              8101,
+              8102,
+              8103,
+              8104,
+              8105,
+              8106,
+              8107,
+              8108,
+              8109,
+              8110
+            ]
+          ]
+        },
+        {
+          "field": "airConditioningCode",
+          "kind": "declared_code",
+          "x": [
+            345,
+            355
+          ],
+          "headerItems": [
+            5300,
+            5301,
+            198,
+            199,
+            200,
+            201
+          ],
+          "headerText": [
+            "Ar",
+            "Cond.",
+            "Sim",
+            "(S)",
+            "Não",
+            "(N)"
+          ],
+          "headerItemsByPage": [
+            [
+              5300,
+              5301,
+              198,
+              199,
+              200,
+              201
+            ],
+            [
+              8553,
+              8554,
+              11,
+              12,
+              13,
+              14
+            ],
+            [
+              7507,
+              7508,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              6697,
+              6698,
+              11,
+              12,
+              13,
+              14
+            ],
+            [
+              7824,
+              7825,
+              11,
+              12,
+              13,
+              14
+            ],
+            [
+              7379,
+              7380,
+              11,
+              12,
+              13,
+              14
+            ],
+            [
+              7018,
+              7019,
+              11,
+              12,
+              13,
+              14
+            ],
+            [
+              7115,
+              7116,
+              11,
+              12,
+              13,
+              14
+            ],
+            [
+              8092,
+              8093,
+              11,
+              12,
+              13,
+              14
+            ]
+          ]
+        },
+        {
+          "field": "steeringCode",
+          "kind": "declared_code",
+          "x": [
+            355,
+            371
+          ],
+          "headerItems": [
+            191,
+            192,
+            5252,
+            5253,
+            5254,
+            5255,
+            5256,
+            5257,
+            5258,
+            5259
+          ],
+          "headerText": [
+            "Direção",
+            "Assistida",
+            "Hidráulica",
+            "(H)",
+            "Mecânica",
+            "(M)",
+            "Elétrica",
+            "(E)",
+            "Eletro-hidráulica",
+            "(E-H)"
+          ],
+          "headerItemsByPage": [
+            [
+              191,
+              192,
+              5252,
+              5253,
+              5254,
+              5255,
+              5256,
+              5257,
+              5258,
+              5259
+            ],
+            [
+              4,
+              5,
+              8465,
+              8466,
+              8467,
+              8468,
+              8469,
+              8470,
+              8471,
+              8472
+            ],
+            [
+              2,
+              7465,
+              7466,
+              7467,
+              7468,
+              7469,
+              7470,
+              7471,
+              7472
+            ],
+            [
+              4,
+              5,
+              6629,
+              6630,
+              6631,
+              6632,
+              6633,
+              6634,
+              6635,
+              6636
+            ],
+            [
+              4,
+              5,
+              7788,
+              7789,
+              7790,
+              7791,
+              7792,
+              7793,
+              7794,
+              7795
+            ],
+            [
+              4,
+              5,
+              7310,
+              7311,
+              7312,
+              7313,
+              7314,
+              7315,
+              7316,
+              7317
+            ],
+            [
+              4,
+              5,
+              6987,
+              6988,
+              6989,
+              6990,
+              6991,
+              6992,
+              6993,
+              6994
+            ],
+            [
+              4,
+              5,
+              7042,
+              7043,
+              7044,
+              7045,
+              7046,
+              7047,
+              7048,
+              7049
+            ],
+            [
+              4,
+              5,
+              8112,
+              8113,
+              8114,
+              8115,
+              8116,
+              8117,
+              8118,
+              8119
+            ]
+          ]
+        },
+        {
+          "field": "fuelCode",
+          "kind": "declared_code",
+          "x": [
+            371,
+            389
+          ],
+          "headerItems": [
+            194,
+            5261,
+            5262,
+            5263,
+            5264,
+            5265,
+            5266,
+            5267,
+            5268
+          ],
+          "headerText": [
+            "Combustível",
+            "Etanol",
+            "(E)",
+            "Gasolina",
+            "(G)",
+            "Flex",
+            "(F)",
+            "Diesel",
+            "(D)"
+          ],
+          "headerItemsByPage": [
+            [
+              194,
+              5261,
+              5262,
+              5263,
+              5264,
+              5265,
+              5266,
+              5267,
+              5268
+            ],
+            [
+              7,
+              8474,
+              8475,
+              8476,
+              8477,
+              8478,
+              8479,
+              8480,
+              8481
+            ],
+            [
+              4,
+              7474,
+              7475,
+              7476,
+              7477,
+              7478,
+              7479,
+              7480,
+              7481
+            ],
+            [
+              7,
+              6638,
+              6639,
+              6640,
+              6641,
+              6642,
+              6643,
+              6644,
+              6645
+            ],
+            [
+              7,
+              7797,
+              7798,
+              7799,
+              7800,
+              7801,
+              7802,
+              7803,
+              7804
+            ],
+            [
+              7,
+              7319,
+              7320,
+              7321,
+              7322,
+              7323,
+              7324,
+              7325,
+              7326
+            ],
+            [
+              7,
+              6996,
+              6997,
+              6998,
+              6999,
+              7000,
+              7001,
+              7002,
+              7003
+            ],
+            [
+              7,
+              7051,
+              7052,
+              7053,
+              7054,
+              7055,
+              7056,
+              7057,
+              7058
+            ],
+            [
+              7,
+              8121,
+              8122,
+              8123,
+              8124,
+              8125,
+              8126,
+              8127,
+              8128
+            ]
+          ]
+        },
+        {
+          "field": "nmogNox",
+          "kind": "number",
+          "x": [
+            389,
+            403
+          ],
+          "headerItems": [
+            5274,
+            5275
+          ],
+          "unit": "mg/km",
+          "headerText": [
+            "NMOG+NOx",
+            "(mg/km)"
+          ],
+          "headerItemsByPage": [
+            [
+              5274,
+              5275
+            ],
+            [
+              8487,
+              8488
+            ],
+            [
+              7487,
+              7488
+            ],
+            [
+              6651,
+              6652
+            ],
+            [
+              7810,
+              7811
+            ],
+            [
+              7332,
+              7333
+            ],
+            [
+              7009,
+              7010
+            ],
+            [
+              7064,
+              7065
+            ],
+            [
+              8134,
+              8135
+            ]
+          ]
+        },
+        {
+          "field": "co",
+          "kind": "number",
+          "x": [
+            403,
+            414
+          ],
+          "headerItems": [
+            5277,
+            5278
+          ],
+          "unit": "mg/km",
+          "headerText": [
+            "CO",
+            "(mg/km)"
+          ],
+          "headerItemsByPage": [
+            [
+              5277,
+              5278
+            ],
+            [
+              8490,
+              8491
+            ],
+            [
+              7437,
+              7438
+            ],
+            [
+              6654,
+              6655
+            ],
+            [
+              7813,
+              7814
+            ],
+            [
+              7335,
+              7336
+            ],
+            [
+              7012,
+              7013
+            ],
+            [
+              7067,
+              7068
+            ],
+            [
+              8137,
+              8138
+            ]
+          ]
+        },
+        {
+          "field": "nox",
+          "kind": "number",
+          "x": [
+            414,
+            425
+          ],
+          "headerItems": [
+            5280,
+            5281
+          ],
+          "unit": "g/km",
+          "unitPolicy": "literal_header_no_plausibility_correction",
+          "headerText": [
+            "NOx",
+            "(g/km)"
+          ],
+          "headerItemsByPage": [
+            [
+              5280,
+              5281
+            ],
+            [
+              8493,
+              8494
+            ],
+            [
+              7440,
+              7441
+            ],
+            [
+              6598,
+              6599
+            ],
+            [
+              7816,
+              7817
+            ],
+            [
+              7338,
+              7339
+            ],
+            [
+              7015,
+              7016
+            ],
+            [
+              7084,
+              7085
+            ],
+            [
+              8140,
+              8141
+            ]
+          ]
+        },
+        {
+          "field": "relativeReductionLabel",
+          "kind": "text",
+          "x": [
+            425,
+            436
+          ],
+          "headerItems": [
+            5283,
+            5284,
+            5285,
+            5286
+          ],
+          "headerText": [
+            "Redução",
+            "Relativa",
+            "ao",
+            "Limite"
+          ],
+          "headerItemsByPage": [
+            [
+              5283,
+              5284,
+              5285,
+              5286
+            ],
+            [
+              8496,
+              8497,
+              8498,
+              8499
+            ],
+            [
+              7443,
+              7444,
+              7445,
+              7446
+            ],
+            [
+              6601,
+              6602,
+              6603,
+              6604
+            ],
+            [
+              7819,
+              7820,
+              7821,
+              7822
+            ],
+            [
+              7286,
+              7287,
+              7288,
+              7289
+            ],
+            [
+              7023,
+              7024,
+              7025,
+              7026
+            ],
+            [
+              7087,
+              7088,
+              7089,
+              7090
+            ],
+            [
+              8143,
+              8144,
+              8145,
+              8146
+            ]
+          ]
+        },
+        {
+          "field": "fossilCo2Ethanol",
+          "kind": "number",
+          "x": [
+            436,
+            444
+          ],
+          "headerItems": [
+            5314,
+            203,
+            204,
+            206,
+            207
+          ],
+          "unit": "g/km",
+          "fuel": "ethanol",
+          "headerText": [
+            "Etanol",
+            "CO",
+            "2",
+            "fóssil",
+            "(g/km)"
+          ],
+          "headerItemsByPage": [
+            [
+              5314,
+              203,
+              204,
+              206,
+              207
+            ],
+            [
+              8521,
+              16,
+              17,
+              19,
+              20
+            ],
+            [
+              7448,
+              13,
+              14,
+              16,
+              17
+            ],
+            [
+              6606,
+              16,
+              17,
+              19,
+              20
+            ],
+            [
+              7829,
+              16,
+              17,
+              19,
+              20
+            ],
+            [
+              7291,
+              16,
+              17,
+              19,
+              20
+            ],
+            [
+              7028,
+              16,
+              17,
+              19,
+              20
+            ],
+            [
+              7092,
+              16,
+              17,
+              19,
+              20
+            ],
+            [
+              8148,
+              16,
+              17,
+              19,
+              20
+            ]
+          ]
+        },
+        {
+          "field": "totalCo2GasolineOrDiesel",
+          "kind": "number",
+          "x": [
+            444,
+            453
+          ],
+          "headerItems": [
+            5316,
+            5317,
+            5318,
+            209,
+            210,
+            212,
+            213
+          ],
+          "unit": "g/km",
+          "fuelGroup": "gasoline_or_diesel",
+          "headerText": [
+            "Gasolina",
+            "ou",
+            "Diesel",
+            "CO",
+            "2",
+            "total",
+            "(g/km)"
+          ],
+          "headerItemsByPage": [
+            [
+              5316,
+              5317,
+              5318,
+              209,
+              210,
+              212,
+              213
+            ],
+            [
+              8523,
+              8524,
+              8525,
+              22,
+              23,
+              25,
+              26
+            ],
+            [
+              7450,
+              7451,
+              7452,
+              19,
+              20,
+              22,
+              23
+            ],
+            [
+              6608,
+              6609,
+              6610,
+              22,
+              23,
+              25,
+              26
+            ],
+            [
+              7831,
+              7832,
+              7833,
+              22,
+              23,
+              25,
+              26
+            ],
+            [
+              7293,
+              7294,
+              7295,
+              22,
+              23,
+              25,
+              26
+            ],
+            [
+              7030,
+              7031,
+              7032,
+              22,
+              23,
+              25,
+              26
+            ],
+            [
+              7094,
+              7095,
+              7096,
+              22,
+              23,
+              25,
+              26
+            ],
+            [
+              8150,
+              8151,
+              8152,
+              22,
+              23,
+              25,
+              26
+            ]
+          ]
+        },
+        {
+          "field": "fossilCo2GasolineOrDiesel",
+          "kind": "number",
+          "x": [
+            453,
+            463
+          ],
+          "headerItems": [
+            5316,
+            5317,
+            5318,
+            215,
+            216,
+            218,
+            219
+          ],
+          "unit": "g/km",
+          "fuelGroup": "gasoline_or_diesel",
+          "headerText": [
+            "Gasolina",
+            "ou",
+            "Diesel",
+            "CO",
+            "2",
+            "fóssil",
+            "(g/km)"
+          ],
+          "headerItemsByPage": [
+            [
+              5316,
+              5317,
+              5318,
+              215,
+              216,
+              218,
+              219
+            ],
+            [
+              8523,
+              8524,
+              8525,
+              28,
+              29,
+              31,
+              32
+            ],
+            [
+              7450,
+              7451,
+              7452,
+              25,
+              26,
+              28,
+              29
+            ],
+            [
+              6608,
+              6609,
+              6610,
+              28,
+              29,
+              31,
+              32
+            ],
+            [
+              7831,
+              7832,
+              7833,
+              28,
+              29,
+              31,
+              32
+            ],
+            [
+              7293,
+              7294,
+              7295,
+              28,
+              29,
+              31,
+              32
+            ],
+            [
+              7030,
+              7031,
+              7032,
+              28,
+              29,
+              31,
+              32
+            ],
+            [
+              7094,
+              7095,
+              7096,
+              28,
+              29,
+              31,
+              32
+            ],
+            [
+              8150,
+              8151,
+              8152,
+              28,
+              29,
+              31,
+              32
+            ]
+          ]
+        },
+        {
+          "field": "fossilCo2eVehp",
+          "kind": "number",
+          "x": [
+            463,
+            472
+          ],
+          "headerItems": [
+            196,
+            221,
+            222,
+            223
+          ],
+          "unit": "g/km",
+          "applicabilityLabel": "VEHP",
+          "headerText": [
+            "VEHP",
+            "CO2e",
+            "fóssil",
+            "(g/km)"
+          ],
+          "headerItemsByPage": [
+            [
+              196,
+              221,
+              222,
+              223
+            ],
+            [
+              9,
+              34,
+              35,
+              36
+            ],
+            [
+              6,
+              31,
+              32,
+              33
+            ],
+            [
+              9,
+              34,
+              35,
+              36
+            ],
+            [
+              9,
+              34,
+              35,
+              36
+            ],
+            [
+              9,
+              34,
+              35,
+              36
+            ],
+            [
+              9,
+              34,
+              35,
+              36
+            ],
+            [
+              9,
+              34,
+              35,
+              36
+            ],
+            [
+              9,
+              34,
+              35,
+              36
+            ]
+          ]
+        },
+        {
+          "field": "ethanolCity",
+          "kind": "number",
+          "x": [
+            472,
+            482
+          ],
+          "headerItems": [
+            5320,
+            225,
+            226
+          ],
+          "unit": "km/l",
+          "fuel": "ethanol",
+          "scenario": "city",
+          "headerText": [
+            "Etanol",
+            "Cidade",
+            "(km/l)"
+          ],
+          "headerItemsByPage": [
+            [
+              5320,
+              225,
+              226
+            ],
+            [
+              8527,
+              38,
+              39
+            ],
+            [
+              7435,
+              35,
+              36
+            ],
+            [
+              6612,
+              38,
+              39
+            ],
+            [
+              7766,
+              38,
+              39
+            ],
+            [
+              7297,
+              38,
+              39
+            ],
+            [
+              7034,
+              38,
+              39
+            ],
+            [
+              7016,
+              38,
+              39
+            ],
+            [
+              8070,
+              38,
+              39
+            ]
+          ]
+        },
+        {
+          "field": "ethanolHighway",
+          "kind": "number",
+          "x": [
+            482,
+            492
+          ],
+          "headerItems": [
+            5320,
+            228,
+            229
+          ],
+          "unit": "km/l",
+          "fuel": "ethanol",
+          "scenario": "highway",
+          "headerText": [
+            "Etanol",
+            "Estrada",
+            "(km/l)"
+          ],
+          "headerItemsByPage": [
+            [
+              5320,
+              228,
+              229
+            ],
+            [
+              8527,
+              41,
+              42
+            ],
+            [
+              7435,
+              38,
+              39
+            ],
+            [
+              6612,
+              41,
+              42
+            ],
+            [
+              7766,
+              41,
+              42
+            ],
+            [
+              7297,
+              41,
+              42
+            ],
+            [
+              7034,
+              41,
+              42
+            ],
+            [
+              7016,
+              41,
+              42
+            ],
+            [
+              8070,
+              41,
+              42
+            ]
+          ]
+        },
+        {
+          "field": "ethanolCombined",
+          "kind": "number",
+          "x": [
+            492,
+            506
+          ],
+          "headerItems": [
+            5320,
+            231,
+            232
+          ],
+          "unit": "km/l",
+          "fuel": "ethanol",
+          "scenario": "combined",
+          "headerText": [
+            "Etanol",
+            "Combinado",
+            "(km/l)"
+          ],
+          "headerItemsByPage": [
+            [
+              5320,
+              231,
+              232
+            ],
+            [
+              8527,
+              44,
+              45
+            ],
+            [
+              7435,
+              41,
+              42
+            ],
+            [
+              6612,
+              44,
+              45
+            ],
+            [
+              7766,
+              44,
+              45
+            ],
+            [
+              7297,
+              44,
+              45
+            ],
+            [
+              7034,
+              44,
+              45
+            ],
+            [
+              7016,
+              44,
+              45
+            ],
+            [
+              8070,
+              44,
+              45
+            ]
+          ]
+        },
+        {
+          "field": "gasolineOrDieselCity",
+          "kind": "number",
+          "x": [
+            506,
+            516
+          ],
+          "headerItems": [
+            5322,
+            5323,
+            5324,
+            234,
+            235
+          ],
+          "unit": "km/l",
+          "fuelGroup": "gasoline_or_diesel",
+          "scenario": "city",
+          "headerText": [
+            "Gasolina",
+            "ou",
+            "Diesel",
+            "Cidade",
+            "(km/l)"
+          ],
+          "headerItemsByPage": [
+            [
+              5322,
+              5323,
+              5324,
+              234,
+              235
+            ],
+            [
+              8529,
+              8530,
+              8531,
+              47,
+              48
+            ],
+            [
+              7431,
+              7432,
+              7433,
+              44,
+              45
+            ],
+            [
+              6614,
+              6615,
+              6616,
+              47,
+              48
+            ],
+            [
+              7768,
+              7769,
+              7770,
+              47,
+              48
+            ],
+            [
+              7283,
+              7284,
+              7285,
+              47,
+              48
+            ],
+            [
+              6972,
+              6973,
+              6974,
+              47,
+              48
+            ],
+            [
+              7018,
+              7019,
+              7020,
+              47,
+              48
+            ],
+            [
+              8072,
+              8073,
+              8074,
+              47,
+              48
+            ]
+          ]
+        },
+        {
+          "field": "gasolineOrDieselHighway",
+          "kind": "number",
+          "x": [
+            516,
+            526
+          ],
+          "headerItems": [
+            5322,
+            5323,
+            5324,
+            237,
+            238
+          ],
+          "unit": "km/l",
+          "fuelGroup": "gasoline_or_diesel",
+          "scenario": "highway",
+          "headerText": [
+            "Gasolina",
+            "ou",
+            "Diesel",
+            "Estrada",
+            "(km/l)"
+          ],
+          "headerItemsByPage": [
+            [
+              5322,
+              5323,
+              5324,
+              237,
+              238
+            ],
+            [
+              8529,
+              8530,
+              8531,
+              50,
+              51
+            ],
+            [
+              7431,
+              7432,
+              7433,
+              47,
+              48
+            ],
+            [
+              6614,
+              6615,
+              6616,
+              50,
+              51
+            ],
+            [
+              7768,
+              7769,
+              7770,
+              50,
+              51
+            ],
+            [
+              7283,
+              7284,
+              7285,
+              50,
+              51
+            ],
+            [
+              6972,
+              6973,
+              6974,
+              50,
+              51
+            ],
+            [
+              7018,
+              7019,
+              7020,
+              50,
+              51
+            ],
+            [
+              8072,
+              8073,
+              8074,
+              50,
+              51
+            ]
+          ]
+        },
+        {
+          "field": "gasolineOrDieselCombined",
+          "kind": "number",
+          "x": [
+            526,
+            540
+          ],
+          "headerItems": [
+            5322,
+            5323,
+            5324,
+            240,
+            241
+          ],
+          "unit": "km/l",
+          "fuelGroup": "gasoline_or_diesel",
+          "scenario": "combined",
+          "headerText": [
+            "Gasolina",
+            "ou",
+            "Diesel",
+            "Combinado",
+            "(km/l)"
+          ],
+          "headerItemsByPage": [
+            [
+              5322,
+              5323,
+              5324,
+              240,
+              241
+            ],
+            [
+              8529,
+              8530,
+              8531,
+              53,
+              54
+            ],
+            [
+              7431,
+              7432,
+              7433,
+              50,
+              51
+            ],
+            [
+              6614,
+              6615,
+              6616,
+              53,
+              54
+            ],
+            [
+              7768,
+              7769,
+              7770,
+              53,
+              54
+            ],
+            [
+              7283,
+              7284,
+              7285,
+              53,
+              54
+            ],
+            [
+              6972,
+              6973,
+              6974,
+              53,
+              54
+            ],
+            [
+              7018,
+              7019,
+              7020,
+              53,
+              54
+            ],
+            [
+              8072,
+              8073,
+              8074,
+              53,
+              54
+            ]
+          ]
+        },
+        {
+          "field": "equivalentElectricCity",
+          "kind": "number",
+          "x": [
+            540,
+            552
+          ],
+          "headerItems": [
+            5345,
+            243,
+            244,
+            245,
+            246
+          ],
+          "unit": "km/le",
+          "mode": "electric",
+          "scenario": "city",
+          "applicabilityLabel": "VE ou VEHP Gasolina",
+          "headerText": [
+            "Modo Elétrico (km/lequivalente)",
+            "Cidade",
+            "(km/l e)",
+            "VE ou VEHP",
+            "Gasolina"
+          ],
+          "headerItemsByPage": [
+            [
+              5345,
+              243,
+              244,
+              245,
+              246
+            ],
+            [
+              8450,
+              56,
+              57,
+              58,
+              59
+            ],
+            [
+              7512,
+              53,
+              54,
+              55,
+              56
+            ],
+            [
+              6596,
+              56,
+              57,
+              58,
+              59
+            ],
+            [
+              7758,
+              56,
+              57,
+              58,
+              59
+            ],
+            [
+              7279,
+              56,
+              57,
+              58,
+              59
+            ],
+            [
+              6964,
+              56,
+              57,
+              58,
+              59
+            ],
+            [
+              7012,
+              56,
+              57,
+              58,
+              59
+            ],
+            [
+              8066,
+              56,
+              57,
+              58,
+              59
+            ]
+          ]
+        },
+        {
+          "field": "equivalentElectricHighway",
+          "kind": "number",
+          "x": [
+            552,
+            563
+          ],
+          "headerItems": [
+            5345,
+            248,
+            249,
+            250,
+            251,
+            252
+          ],
+          "unit": "km/le",
+          "mode": "electric",
+          "scenario": "highway",
+          "applicabilityLabel": "VE ou VEHP Gasolina",
+          "headerText": [
+            "Modo Elétrico (km/lequivalente)",
+            "Estrada",
+            "(km/l e)",
+            "VE ou",
+            "VEHP",
+            "Gasolina"
+          ],
+          "headerItemsByPage": [
+            [
+              5345,
+              248,
+              249,
+              250,
+              251,
+              252
+            ],
+            [
+              8450,
+              61,
+              62,
+              63,
+              64,
+              65
+            ],
+            [
+              7512,
+              58,
+              59,
+              60,
+              61,
+              62
+            ],
+            [
+              6596,
+              61,
+              62,
+              63,
+              64,
+              65
+            ],
+            [
+              7758,
+              61,
+              62,
+              63,
+              64,
+              65
+            ],
+            [
+              7279,
+              61,
+              62,
+              63,
+              64,
+              65
+            ],
+            [
+              6964,
+              61,
+              62,
+              63,
+              64,
+              65
+            ],
+            [
+              7012,
+              61,
+              62,
+              63,
+              64,
+              65
+            ],
+            [
+              8066,
+              61,
+              62,
+              63,
+              64,
+              65
+            ]
+          ]
+        },
+        {
+          "field": "equivalentElectricFlexEthanolCity",
+          "kind": "number",
+          "x": [
+            563,
+            574
+          ],
+          "headerItems": [
+            5345,
+            254,
+            255,
+            256,
+            257
+          ],
+          "unit": "km/le",
+          "mode": "electric",
+          "scenario": "city",
+          "applicabilityLabel": "VEHP FLEX Etanol",
+          "referenceFuelLabel": "Etanol",
+          "headerText": [
+            "Modo Elétrico (km/lequivalente)",
+            "Cidade",
+            "(km/l e)",
+            "VEHP FLEX",
+            "Etanol"
+          ],
+          "headerItemsByPage": [
+            [
+              5345,
+              254,
+              255,
+              256,
+              257
+            ],
+            [
+              8450,
+              67,
+              68,
+              69,
+              70
+            ],
+            [
+              7512,
+              64,
+              65,
+              66,
+              67
+            ],
+            [
+              6596,
+              67,
+              68,
+              69,
+              70
+            ],
+            [
+              7758,
+              67,
+              68,
+              69,
+              70
+            ],
+            [
+              7279,
+              67,
+              68,
+              69,
+              70
+            ],
+            [
+              6964,
+              67,
+              68,
+              69,
+              70
+            ],
+            [
+              7012,
+              67,
+              68,
+              69,
+              70
+            ],
+            [
+              8066,
+              67,
+              68,
+              69,
+              70
+            ]
+          ]
+        },
+        {
+          "field": "equivalentElectricFlexEthanolHighway",
+          "kind": "number",
+          "x": [
+            574,
+            585
+          ],
+          "headerItems": [
+            5345,
+            259,
+            260,
+            261,
+            262
+          ],
+          "unit": "km/le",
+          "mode": "electric",
+          "scenario": "highway",
+          "applicabilityLabel": "VEHP FLEX Etanol",
+          "referenceFuelLabel": "Etanol",
+          "headerText": [
+            "Modo Elétrico (km/lequivalente)",
+            "Estrada",
+            "(km/l e)",
+            "VEHP FLEX",
+            "Etanol"
+          ],
+          "headerItemsByPage": [
+            [
+              5345,
+              259,
+              260,
+              261,
+              262
+            ],
+            [
+              8450,
+              72,
+              73,
+              74,
+              75
+            ],
+            [
+              7512,
+              69,
+              70,
+              71,
+              72
+            ],
+            [
+              6596,
+              72,
+              73,
+              74,
+              75
+            ],
+            [
+              7758,
+              72,
+              73,
+              74,
+              75
+            ],
+            [
+              7279,
+              72,
+              73,
+              74,
+              75
+            ],
+            [
+              6964,
+              72,
+              73,
+              74,
+              75
+            ],
+            [
+              7012,
+              72,
+              73,
+              74,
+              75
+            ],
+            [
+              8066,
+              72,
+              73,
+              74,
+              75
+            ]
+          ]
+        },
+        {
+          "field": "energyConsumption",
+          "kind": "number",
+          "x": [
+            585,
+            602
+          ],
+          "headerItems": [
+            5305,
+            5306,
+            5307
+          ],
+          "unit": "MJ/km",
+          "headerText": [
+            "Consumo",
+            "Energético",
+            "(MJ/km)"
+          ],
+          "headerItemsByPage": [
+            [
+              5305,
+              5306,
+              5307
+            ],
+            [
+              8503,
+              8504,
+              8505
+            ],
+            [
+              7427,
+              7428,
+              7429
+            ],
+            [
+              6659,
+              6660,
+              6661
+            ],
+            [
+              7762,
+              7763,
+              7764
+            ],
+            [
+              7341,
+              7342,
+              7343
+            ],
+            [
+              6968,
+              6969,
+              6970
+            ],
+            [
+              7072,
+              7073,
+              7074
+            ],
+            [
+              8097,
+              8098,
+              8099
+            ]
+          ]
+        },
+        {
+          "field": "electricRange",
+          "kind": "number",
+          "x": [
+            602,
+            619
+          ],
+          "headerItems": [
+            5309,
+            5310,
+            5311,
+            5312
+          ],
+          "unit": "km",
+          "mode": "electric",
+          "headerText": [
+            "Autonomia",
+            "no modo",
+            "Elétrico",
+            "(km)"
+          ],
+          "headerItemsByPage": [
+            [
+              5309,
+              5310,
+              5311,
+              5312
+            ],
+            [
+              8507,
+              8508,
+              8509,
+              8510
+            ],
+            [
+              7408,
+              7409,
+              7410,
+              7411
+            ],
+            [
+              6663,
+              6664,
+              6665,
+              6666
+            ],
+            [
+              7772,
+              7773,
+              7774,
+              7775
+            ],
+            [
+              7345,
+              7346,
+              7347,
+              7348
+            ],
+            [
+              6947,
+              6948,
+              6949,
+              6950
+            ],
+            [
+              7076,
+              7077,
+              7078,
+              7079
+            ],
+            [
+              8154,
+              8155,
+              8156,
+              8157
+            ]
+          ]
+        },
+        {
+          "field": "relativeClassLabel",
+          "kind": "text",
+          "x": [
+            619,
+            639
+          ],
+          "headerItems": [
+            5288,
+            5289,
+            264,
+            265,
+            266,
+            267
+          ],
+          "headerText": [
+            "Classificação",
+            "PBE",
+            "Comparação",
+            "Relativa",
+            "na",
+            "Categoria"
+          ],
+          "headerItemsByPage": [
+            [
+              5288,
+              5289,
+              264,
+              265,
+              266,
+              267
+            ],
+            [
+              8533,
+              8534,
+              77,
+              78,
+              79,
+              80
+            ],
+            [
+              7413,
+              7414,
+              74,
+              75,
+              76
+            ],
+            [
+              6668,
+              6669,
+              77,
+              78,
+              79
+            ],
+            [
+              7746,
+              7747,
+              77,
+              78,
+              79
+            ],
+            [
+              7350,
+              7351,
+              77,
+              78,
+              79,
+              80
+            ],
+            [
+              6952,
+              6953,
+              77,
+              78,
+              79
+            ],
+            [
+              7081,
+              7082,
+              77,
+              78,
+              79,
+              80
+            ],
+            [
+              8159,
+              8160,
+              77,
+              78,
+              79,
+              80
+            ]
+          ]
+        },
+        {
+          "field": "generalClassLabel",
+          "kind": "text",
+          "x": [
+            639,
+            654
+          ],
+          "headerItems": [
+            5288,
+            5289,
+            269,
+            270,
+            271
+          ],
+          "headerText": [
+            "Classificação",
+            "PBE",
+            "Comparação",
+            "Absoluta",
+            "Geral"
+          ],
+          "headerItemsByPage": [
+            [
+              5288,
+              5289,
+              269,
+              270,
+              271
+            ],
+            [
+              8533,
+              8534,
+              82,
+              83,
+              84
+            ],
+            [
+              7413,
+              7414,
+              78,
+              79,
+              80
+            ],
+            [
+              6668,
+              6669,
+              81,
+              82,
+              83
+            ],
+            [
+              7746,
+              7747,
+              81,
+              82,
+              83
+            ],
+            [
+              7350,
+              7351,
+              82,
+              83,
+              84
+            ],
+            [
+              6952,
+              6953,
+              81,
+              82,
+              83
+            ],
+            [
+              7081,
+              7082,
+              82,
+              83,
+              84
+            ],
+            [
+              8159,
+              8160,
+              82,
+              83,
+              84
+            ]
+          ]
+        },
+        {
+          "field": "conpetLabel",
+          "kind": "declared_label",
+          "x": [
+            660,
+            678
+          ],
+          "headerItems": [
+            5291,
+            5292,
+            5293,
+            5294,
+            5295,
+            5296,
+            5297,
+            5298
+          ],
+          "headerText": [
+            "Selo",
+            "CONPET",
+            "de",
+            "Eficiência",
+            "Energética",
+            "((A+B).A)",
+            ".",
+            "(A.(A+B))"
+          ],
+          "headerItemsByPage": [
+            [
+              5291,
+              5292,
+              5293,
+              5294,
+              5295,
+              5296,
+              5297,
+              5298
+            ],
+            [
+              8512,
+              8513,
+              8514,
+              8515,
+              8516,
+              8517,
+              8518,
+              8519
+            ],
+            [
+              7416,
+              7417,
+              7418,
+              7419,
+              7420,
+              7421,
+              7422,
+              7423
+            ],
+            [
+              6671,
+              6672,
+              6673,
+              6674,
+              6675,
+              6676,
+              6677,
+              6678
+            ],
+            [
+              7749,
+              7750,
+              7751,
+              7752,
+              7753,
+              7754,
+              7755,
+              7756
+            ],
+            [
+              7353,
+              7354,
+              7355,
+              7356,
+              7357,
+              7358,
+              7359,
+              7360
+            ],
+            [
+              6955,
+              6956,
+              6957,
+              6958,
+              6959,
+              6960,
+              6961,
+              6962
+            ],
+            [
+              7022,
+              7023,
+              7024,
+              7025,
+              7026,
+              7027,
+              7028,
+              7029
+            ],
+            [
+              8076,
+              8077,
+              8078,
+              8079,
+              8080,
+              8081,
+              8082,
+              8083
+            ]
+          ]
+        }
+      ],
+      "unassignedColumnGaps": [
+        [
+          654,
+          660
+        ]
+      ],
+      "expectedUnclassifiedBodyItems": [
+        {
+          "page": 9,
+          "itemIndex": 7140,
+          "str": "-",
+          "reason": "between_general_class_and_seal; do_not_force_into_either_column"
+        }
+      ],
+      "expectedMissingTextCounts": {
+        "versionLabel": 18,
+        "gasolineOrDieselCity": 11,
+        "gasolineOrDieselHighway": 11,
+        "gasolineOrDieselCombined": 11,
+        "conpetLabel": 3
+      },
+      "expectedMultilineRowCounts": {
+        "versionLabel": 6,
+        "engineLabel": 3
+      },
+      "pilotObservedRows": {
+        "BYD": 29,
+        "CHEVROLET": 67,
+        "FIAT": 53,
+        "TOYOTA": 40,
+        "VW": 39
+      }
+    },
+    {
+      "layoutId": "inmetro-pdf-2013-23-v1",
+      "sourceSha256": "40e6bae5e3ef1b26b67e9c5d8c26afad526104602739769a78aa1bec15411620",
+      "rawSha256": "b2695edf4d31972fcd29fb5c6609bfec1a0507b7a041c78d0a9ea6f87aefc166",
+      "canonicalResultSha256": "d1bed7dee67689d65b615dfc68f5a6212675c116e985560afd62e85d1a9bff79",
+      "originalArtifactId": "7c14530c-a8e0-459e-8b0f-6a0769c6423f",
+      "pageView": [
+        0,
+        0,
+        842,
+        595
+      ],
+      "edition": {
+        "value": "2013",
+        "page": 1,
+        "itemIndexes": [
+          384,
+          408
+        ]
+      },
+      "internalUpdate": {
+        "value": "12/12/2013",
+        "page": 1,
+        "itemIndexes": [
+          388,
+          393
+        ]
+      },
+      "declaredTotal": {
+        "value": 448,
+        "page": 1,
+        "itemIndexes": [
+          410,
+          411,
+          412
+        ]
+      },
+      "observedRows": 448,
+      "totalStatus": "observed_text_rows_match_declared_versions",
+      "rowAnchorField": "brandLabel",
+      "crossCheckAnchorFields": [
+        "modelLabel",
+        "fuelCode",
+        "transmissionLabel"
+      ],
+      "rowTolerancePoints": {
+        "text": 7.5,
+        "singleValue": 0.1
+      },
+      "multilineFields": [
+        "categoryLabel",
+        "versionLabel"
+      ],
+      "bodyYBaselineRanges": [
+        [
+          40,
+          200
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          40,
+          420
+        ],
+        [
+          197,
+          420
+        ]
+      ],
+      "expectedRowsPerPage": [
+        6,
+        20,
+        25,
+        33,
+        29,
+        30,
+        31,
+        31,
+        33,
+        32,
+        30,
+        19,
+        20,
+        19,
+        20,
+        27,
+        24,
+        19
+      ],
+      "headerReferencePage": 1,
+      "headerItemIndexRangeInclusiveEveryPage": [
+        0,
+        110
+      ],
+      "firstPageMetadataItemIndexRangeInclusive": [
+        384,
+        428
+      ],
+      "lastPageFooterItems": [
+        920,
+        922
+      ],
+      "paginationPattern": "^Página [0-9]+ / 18$",
+      "notes": [
+        {
+          "page": 1,
+          "itemIndexes": [
+            425,
+            426,
+            427,
+            428
+          ],
+          "testProtocolLabel": "NBR7024",
+          "adjustmentLabel": "ajustados para simular condições mais comuns de utilização",
+          "cycle": null
+        }
+      ],
+      "columns": [
+        {
+          "field": "categoryLabel",
+          "kind": "text",
+          "x": [
+            21,
+            70
+          ],
+          "headerItems": [
+            0
+          ],
+          "headerText": [
+            "Categoria"
+          ]
+        },
+        {
+          "field": "brandLabel",
+          "kind": "text",
+          "x": [
+            70,
+            124
+          ],
+          "headerItems": [
+            2
+          ],
+          "headerText": [
+            "Marca"
+          ]
+        },
+        {
+          "field": "modelLabel",
+          "kind": "text",
+          "x": [
+            124,
+            179
+          ],
+          "headerItems": [
+            4
+          ],
+          "headerText": [
+            "Modelo"
+          ]
+        },
+        {
+          "field": "engineLabel",
+          "kind": "text",
+          "x": [
+            179,
+            208
+          ],
+          "headerItems": [
+            6
+          ],
+          "headerText": [
+            "Motor"
+          ]
+        },
+        {
+          "field": "versionLabel",
+          "kind": "text",
+          "x": [
+            208,
+            262
+          ],
+          "headerItems": [
+            8
+          ],
+          "headerText": [
+            "Versão"
+          ]
+        },
+        {
+          "field": "transmissionLabel",
+          "kind": "declared_code",
+          "x": [
+            262,
+            306
+          ],
+          "headerItems": [
+            9,
+            10,
+            11,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "headerText": [
+            "Transmissão",
+            "Velocidades",
+            "(nº)",
+            "Manual",
+            "(M)",
+            "Automática",
+            "(A)",
+            "Automática",
+            "Dupla",
+            "Embreagem",
+            "(DCT)",
+            "Automatizada",
+            "(MTA)",
+            "Contínua",
+            "(CVT)"
+          ]
+        },
+        {
+          "field": "airConditioningCode",
+          "kind": "declared_code",
+          "x": [
+            306,
+            329
+          ],
+          "headerItems": [
+            12,
+            13,
+            46,
+            47,
+            48,
+            49
+          ],
+          "headerText": [
+            "Ar",
+            "Cond.",
+            "Sim",
+            "(S)",
+            "Não",
+            "(N)"
+          ]
+        },
+        {
+          "field": "steeringCode",
+          "kind": "declared_code",
+          "x": [
+            329,
+            360
+          ],
+          "headerItems": [
+            14,
+            15,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
+          ],
+          "headerText": [
+            "Direção",
+            "Assistida",
+            "Hidráulica",
+            "(H)",
+            "Mecânica",
+            "(M)",
+            "Elétrica",
+            "(E)",
+            "Eletro",
+            "hidráulica",
+            "(E H)"
+          ]
+        },
+        {
+          "field": "fuelCode",
+          "kind": "declared_code",
+          "x": [
+            360,
+            401
+          ],
+          "headerItems": [
+            17,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "declaredCodeMap": {
+            "E": "ethanol",
+            "G": "gasoline",
+            "F": "flex"
+          },
+          "headerText": [
+            "Combustível",
+            "Etanol",
+            "(E)",
+            "Gasolina",
+            "(G)",
+            "Flex",
+            "(F)"
+          ]
+        },
+        {
+          "field": "nmhc",
+          "kind": "number",
+          "x": [
+            401,
+            426
+          ],
+          "headerItems": [
+            74,
+            75
+          ],
+          "unit": "g/km",
+          "headerText": [
+            "NMHC",
+            "(g/km)"
+          ]
+        },
+        {
+          "field": "co",
+          "kind": "number",
+          "x": [
+            426,
+            451
+          ],
+          "headerItems": [
+            76,
+            77
+          ],
+          "unit": "g/km",
+          "headerText": [
+            "CO",
+            "(g/km)"
+          ]
+        },
+        {
+          "field": "nox",
+          "kind": "number",
+          "x": [
+            451,
+            477
+          ],
+          "headerItems": [
+            78,
+            79
+          ],
+          "unit": "g/km",
+          "headerText": [
+            "NOx",
+            "(g/km)"
+          ]
+        },
+        {
+          "field": "relativeReductionLabel",
+          "kind": "text",
+          "x": [
+            477,
+            508
+          ],
+          "headerItems": [
+            80,
+            81,
+            82,
+            83
+          ],
+          "preserveTokens": [
+            "*",
+            "**",
+            "***",
+            "ND"
+          ],
+          "headerText": [
+            "Redução",
+            "Relativa",
+            "ao",
+            "Limite"
+          ]
+        },
+        {
+          "field": "fossilCo2Ethanol",
+          "kind": "number",
+          "x": [
+            508,
+            539
+          ],
+          "headerItems": [
+            84,
+            101,
+            102,
+            104,
+            105
+          ],
+          "unit": "g/km",
+          "fuel": "ethanol",
+          "headerText": [
+            "Etanol",
+            "CO",
+            "2",
+            "fóssil",
+            "(g/km)"
+          ]
+        },
+        {
+          "field": "fossilCo2Gasoline",
+          "kind": "number",
+          "x": [
+            539,
+            570
+          ],
+          "headerItems": [
+            86,
+            106,
+            107,
+            109,
+            110
+          ],
+          "unit": "g/km",
+          "fuel": "gasoline",
+          "headerText": [
+            "Gasolina",
+            "CO",
+            "2",
+            "fóssil",
+            "(g/km)"
+          ]
+        },
+        {
+          "field": "ethanolCity",
+          "kind": "number",
+          "x": [
+            570,
+            595
+          ],
+          "headerItems": [
+            71,
+            87,
+            88
+          ],
+          "unit": "km/l",
+          "fuel": "ethanol",
+          "scenario": "city",
+          "headerText": [
+            "Etanol",
+            "Cidade",
+            "(km/l)"
+          ]
+        },
+        {
+          "field": "ethanolHighway",
+          "kind": "number",
+          "x": [
+            595,
+            620
+          ],
+          "headerItems": [
+            71,
+            89,
+            90
+          ],
+          "unit": "km/l",
+          "fuel": "ethanol",
+          "scenario": "highway",
+          "headerText": [
+            "Etanol",
+            "Estrada",
+            "(km/l)"
+          ]
+        },
+        {
+          "field": "gasolineCity",
+          "kind": "number",
+          "x": [
+            620,
+            645
+          ],
+          "headerItems": [
+            73,
+            91,
+            92
+          ],
+          "unit": "km/l",
+          "fuel": "gasoline",
+          "scenario": "city",
+          "headerText": [
+            "Gasolina",
+            "Cidade",
+            "(km/l)"
+          ]
+        },
+        {
+          "field": "gasolineHighway",
+          "kind": "number",
+          "x": [
+            645,
+            671
+          ],
+          "headerItems": [
+            73,
+            93,
+            94
+          ],
+          "unit": "km/l",
+          "fuel": "gasoline",
+          "scenario": "highway",
+          "headerText": [
+            "Gasolina",
+            "Estrada",
+            "(km/l)"
+          ]
+        },
+        {
+          "field": "energyConsumption",
+          "kind": "number",
+          "x": [
+            671,
+            707
+          ],
+          "headerItems": [
+            24,
+            25,
+            26
+          ],
+          "unit": "MJ/km",
+          "headerText": [
+            "Consumo",
+            "Energético",
+            "(MJ/km)"
+          ]
+        },
+        {
+          "field": "relativeClassLabel",
+          "kind": "text",
+          "x": [
+            707,
+            747
+          ],
+          "headerItems": [
+            27,
+            95,
+            96,
+            97
+          ],
+          "headerText": [
+            "Classificação PBE 2013",
+            "Comparação",
+            "Relativa na",
+            "Categoria"
+          ]
+        },
+        {
+          "field": "generalClassLabel",
+          "kind": "text",
+          "x": [
+            747,
+            787
+          ],
+          "headerItems": [
+            27,
+            98,
+            99,
+            100
+          ],
+          "headerText": [
+            "Classificação PBE 2013",
+            "Comparação",
+            "Absoluta",
+            "Geral"
+          ]
+        },
+        {
+          "field": "conpetLabel",
+          "kind": "declared_label",
+          "x": [
+            787,
+            822
+          ],
+          "headerItems": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "headerText": [
+            "Selo",
+            "CONPET",
+            "de",
+            "Eficiência",
+            "Energética",
+            "2013"
+          ]
+        }
+      ],
+      "expectedUnclassifiedBodyItems": [],
+      "expectedMissingTextCounts": {
+        "versionLabel": 17,
+        "conpetLabel": 337
+      },
+      "expectedMultilineRowCounts": {
+        "categoryLabel": 135,
+        "versionLabel": 57
+      },
+      "pilotObservedRows": {
+        "FIAT": 41,
+        "TOYOTA": 12,
+        "VOLKSWAGEN": 43,
+        "CHEVROLET": 0,
+        "BYD": 0
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "2026_bev_not_ethanol",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 1,
+      "items": [
+        {
+          "itemIndex": 275,
+          "str": "BYD",
+          "x": 216.5,
+          "y": 458.26
+        },
+        {
+          "itemIndex": 277,
+          "str": "DOLPHIN MINI",
+          "x": 242.81,
+          "y": 458.26
+        },
+        {
+          "itemIndex": 279,
+          "str": "GS EV",
+          "x": 279.89,
+          "y": 458.26
+        },
+        {
+          "itemIndex": 281,
+          "str": "Elétrico",
+          "x": 301.73,
+          "y": 458.26
+        },
+        {
+          "itemIndex": 283,
+          "str": "Elétrico",
+          "x": 316.37,
+          "y": 458.26
+        },
+        {
+          "itemIndex": 291,
+          "str": "E",
+          "x": 379.75,
+          "y": 458.26
+        },
+        {
+          "itemIndex": 293,
+          "str": "ND",
+          "x": 394.99,
+          "y": 458.26
+        },
+        {
+          "itemIndex": 303,
+          "str": "0",
+          "x": 447.79,
+          "y": 458.26
+        },
+        {
+          "itemIndex": 321,
+          "str": "58,59",
+          "x": 543.94,
+          "y": 458.26
+        },
+        {
+          "itemIndex": 323,
+          "str": "41,9",
+          "x": 555.7,
+          "y": 458.26
+        },
+        {
+          "itemIndex": 329,
+          "str": "0,41",
+          "x": 591.7,
+          "y": 458.26
+        },
+        {
+          "itemIndex": 331,
+          "str": "280",
+          "x": 608.62,
+          "y": 458.26
+        }
+      ],
+      "expected": {
+        "fuelCode": "E",
+        "fuel": null,
+        "equivalentElectricCity": "58.59",
+        "equivalentElectricHighway": "41.9",
+        "energyConsumption": "0.41",
+        "electricRange": "280",
+        "canonicalPropulsion": null
+      }
+    },
+    {
+      "id": "2026_onix_e100_absent_gasoline",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 1,
+      "items": [
+        {
+          "itemIndex": 3377,
+          "str": "CHEVROLET",
+          "x": 212.42,
+          "y": 305.95
+        },
+        {
+          "itemIndex": 3379,
+          "str": "ONIX",
+          "x": 247.13,
+          "y": 305.95
+        },
+        {
+          "itemIndex": 3381,
+          "str": "10TAT HB ALC",
+          "x": 276.17,
+          "y": 305.95
+        },
+        {
+          "itemIndex": 3393,
+          "str": "E100",
+          "x": 378.07,
+          "y": 305.95
+        },
+        {
+          "itemIndex": 3399,
+          "str": "4",
+          "x": 419.83,
+          "y": 305.95
+        },
+        {
+          "itemIndex": 3411,
+          "str": "9,1",
+          "x": 475.27,
+          "y": 305.95
+        },
+        {
+          "itemIndex": 3413,
+          "str": "11,0",
+          "x": 484.63,
+          "y": 305.95
+        },
+        {
+          "itemIndex": 3415,
+          "str": "9,9",
+          "x": 497.83,
+          "y": 305.95
+        },
+        {
+          "itemIndex": 3417,
+          "str": "\\",
+          "x": 546.1,
+          "y": 305.95
+        },
+        {
+          "itemIndex": 3425,
+          "str": "1,55",
+          "x": 591.7,
+          "y": 305.95
+        }
+      ],
+      "expected": {
+        "fuelCode": "E100",
+        "rowFuel": null,
+        "ethanolCity": "9.1",
+        "ethanolHighway": "11.0",
+        "ethanolCombined": "9.9",
+        "gasolineOrDieselCity": "absent_text",
+        "gasolineOrDieselHighway": "absent_text",
+        "gasolineOrDieselCombined": "absent_text",
+        "noxUnit": "g/km"
+      }
+    },
+    {
+      "id": "2026_plug_in_flex_four_electric_slots",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 2,
+      "items": [
+        {
+          "itemIndex": 6544,
+          "str": "BYD",
+          "x": 216.5,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6546,
+          "str": "ATTO 2",
+          "x": 246.05,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6548,
+          "str": "GS DM FLEX",
+          "x": 276.89,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6552,
+          "str": "Plug-in",
+          "x": 316.61,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6560,
+          "str": "F",
+          "x": 379.75,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6576,
+          "str": "10",
+          "x": 466.63,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6578,
+          "str": "11,8",
+          "x": 474.79,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6584,
+          "str": "15,5",
+          "x": 509.23,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6590,
+          "str": "43,4",
+          "x": 544.42,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6592,
+          "str": "34,9",
+          "x": 555.7,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6594,
+          "str": "32,2",
+          "x": 566.74,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6596,
+          "str": "24,8",
+          "x": 577.78,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6598,
+          "str": "0,51",
+          "x": 591.7,
+          "y": 208.37
+        },
+        {
+          "itemIndex": 6600,
+          "str": "75",
+          "x": 609.22,
+          "y": 208.37
+        }
+      ],
+      "expected": {
+        "propulsion": "plug_in_unspecified",
+        "equivalentElectricCity": "43.4",
+        "equivalentElectricHighway": "34.9",
+        "equivalentElectricFlexEthanolCity": "32.2",
+        "equivalentElectricFlexEthanolHighway": "24.8",
+        "unit": "km/le",
+        "mode": "electric",
+        "fuel": null,
+        "cycle": null
+      }
+    },
+    {
+      "id": "2026_toyota_hybrid_unresolved",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 3,
+      "items": [
+        {
+          "itemIndex": 546,
+          "str": "TOYOTA",
+          "x": 214.46,
+          "y": 493.42
+        },
+        {
+          "itemIndex": 548,
+          "str": "COROLLA",
+          "x": 244.73,
+          "y": 493.42
+        },
+        {
+          "itemIndex": 550,
+          "str": "ALTIS HV",
+          "x": 278.57,
+          "y": 493.42
+        },
+        {
+          "itemIndex": 552,
+          "str": "1.8 16V",
+          "x": 301.61,
+          "y": 493.42
+        },
+        {
+          "itemIndex": 554,
+          "str": "Híbrido",
+          "x": 316.49,
+          "y": 493.42
+        },
+        {
+          "itemIndex": 562,
+          "str": "F",
+          "x": 379.75,
+          "y": 493.42
+        },
+        {
+          "itemIndex": 580,
+          "str": "12,5",
+          "x": 474.79,
+          "y": 493.42
+        },
+        {
+          "itemIndex": 586,
+          "str": "17,5",
+          "x": 509.23,
+          "y": 493.42
+        },
+        {
+          "itemIndex": 600,
+          "str": "1,26",
+          "x": 591.7,
+          "y": 493.42
+        }
+      ],
+      "expected": {
+        "propulsion": "hybrid_unspecified",
+        "canonicalPropulsion": null,
+        "modelYear": null
+      }
+    },
+    {
+      "id": "2026_engine_multiline_reev",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 4,
+      "items": [
+        {
+          "itemIndex": 87,
+          "str": "LEAPMOTOR",
+          "x": 212.3,
+          "y": 512.04
+        },
+        {
+          "itemIndex": 89,
+          "str": "C10",
+          "x": 247.73,
+          "y": 512.04
+        },
+        {
+          "itemIndex": 91,
+          "str": "REEV",
+          "x": 280.25,
+          "y": 512.04
+        },
+        {
+          "itemIndex": 93,
+          "str": "1.5L - 16V/",
+          "x": 300.17,
+          "y": 513.36
+        },
+        {
+          "itemIndex": 94,
+          "str": "Eletrico",
+          "x": 301.85,
+          "y": 510.84
+        },
+        {
+          "itemIndex": 96,
+          "str": "Plug-In",
+          "x": 316.61,
+          "y": 512.04
+        },
+        {
+          "itemIndex": 104,
+          "str": "G",
+          "x": 379.63,
+          "y": 512.04
+        }
+      ],
+      "expected": {
+        "engineLabel": "1.5L - 16V/ Eletrico",
+        "propulsion": "plug_in_unspecified",
+        "versionLabel": "REEV"
+      }
+    },
+    {
+      "id": "2026_invalid_metric_is_not_parser_failure",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 5,
+      "items": [
+        {
+          "itemIndex": 87,
+          "str": "FIAT",
+          "x": 216.38,
+          "y": 516.48
+        },
+        {
+          "itemIndex": 89,
+          "str": "FASTBACK",
+          "x": 244.25,
+          "y": 516.48
+        },
+        {
+          "itemIndex": 91,
+          "str": "TURBO 200",
+          "x": 277.73,
+          "y": 516.48
+        },
+        {
+          "itemIndex": 103,
+          "str": "F",
+          "x": 379.75,
+          "y": 516.48
+        },
+        {
+          "itemIndex": 113,
+          "str": "0",
+          "x": 439.75,
+          "y": 516.48
+        },
+        {
+          "itemIndex": 115,
+          "str": "#####",
+          "x": 445.63,
+          "y": 516.48
+        },
+        {
+          "itemIndex": 117,
+          "str": "102",
+          "x": 456.07,
+          "y": 516.48
+        },
+        {
+          "itemIndex": 141,
+          "str": "1,65",
+          "x": 591.7,
+          "y": 516.48
+        }
+      ],
+      "expected": {
+        "field": "totalCo2GasolineOrDiesel",
+        "state": "invalid_value",
+        "raw": "#####",
+        "value": null
+      }
+    },
+    {
+      "id": "2026_fiat_hybrid_unresolved",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 5,
+      "items": [
+        {
+          "itemIndex": 153,
+          "str": "FIAT",
+          "x": 216.38,
+          "y": 513.24
+        },
+        {
+          "itemIndex": 155,
+          "str": "FASTBACK",
+          "x": 244.25,
+          "y": 513.24
+        },
+        {
+          "itemIndex": 157,
+          "str": "AUDACE HYB",
+          "x": 276.53,
+          "y": 513.24
+        },
+        {
+          "itemIndex": 159,
+          "str": "1.0T-12V",
+          "x": 301.01,
+          "y": 513.24
+        },
+        {
+          "itemIndex": 161,
+          "str": "Híbrido",
+          "x": 316.49,
+          "y": 513.24
+        },
+        {
+          "itemIndex": 169,
+          "str": "F",
+          "x": 379.75,
+          "y": 513.24
+        },
+        {
+          "itemIndex": 187,
+          "str": "8,9",
+          "x": 475.27,
+          "y": 513.24
+        },
+        {
+          "itemIndex": 193,
+          "str": "12,6",
+          "x": 509.23,
+          "y": 513.24
+        },
+        {
+          "itemIndex": 207,
+          "str": "1,62",
+          "x": 591.7,
+          "y": 513.24
+        }
+      ],
+      "expected": {
+        "propulsion": "hybrid_unspecified",
+        "canonicalPropulsion": null
+      }
+    },
+    {
+      "id": "2026_vw_multiline_separate_rows",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 5,
+      "items": [
+        {
+          "itemIndex": 4377,
+          "str": "VW",
+          "x": 216.86,
+          "y": 306.19
+        },
+        {
+          "itemIndex": 4379,
+          "str": "T CROSS",
+          "x": 245.09,
+          "y": 306.19
+        },
+        {
+          "itemIndex": 4381,
+          "str": "COMFORTLINE 200TSI",
+          "x": 272.57,
+          "y": 307.51
+        },
+        {
+          "itemIndex": 4382,
+          "str": "AUTOMATICO",
+          "x": 276.65,
+          "y": 304.99
+        },
+        {
+          "itemIndex": 4384,
+          "str": "1.0-12V",
+          "x": 301.61,
+          "y": 306.19
+        },
+        {
+          "itemIndex": 4388,
+          "str": "A - 6",
+          "x": 334.37,
+          "y": 306.19
+        },
+        {
+          "itemIndex": 4394,
+          "str": "F",
+          "x": 379.75,
+          "y": 306.19
+        },
+        {
+          "itemIndex": 4448,
+          "str": "COMFORTLINE 200TSI",
+          "x": 272.57,
+          "y": 302.11
+        },
+        {
+          "itemIndex": 4449,
+          "str": "AUTOMATICO",
+          "x": 276.65,
+          "y": 299.59
+        }
+      ],
+      "expected": {
+        "versionLabel": "COMFORTLINE 200TSI AUTOMATICO",
+        "route": "Volkswagen",
+        "identityStatus": "pending_review",
+        "doNotMergeAdjacentRows": true
+      }
+    },
+    {
+      "id": "2026_diesel_group_resolution",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 9,
+      "items": [
+        {
+          "itemIndex": 286,
+          "str": "FOTON",
+          "x": 215.06,
+          "y": 497.5
+        },
+        {
+          "itemIndex": 288,
+          "str": "TUNLAND",
+          "x": 244.85,
+          "y": 497.5
+        },
+        {
+          "itemIndex": 290,
+          "str": "V7",
+          "x": 281.69,
+          "y": 497.5
+        },
+        {
+          "itemIndex": 294,
+          "str": "Híbrido",
+          "x": 316.49,
+          "y": 497.5
+        },
+        {
+          "itemIndex": 302,
+          "str": "D",
+          "x": 379.63,
+          "y": 497.5
+        },
+        {
+          "itemIndex": 308,
+          "str": "ND",
+          "x": 418.99,
+          "y": 497.5
+        },
+        {
+          "itemIndex": 314,
+          "str": "218",
+          "x": 446.71,
+          "y": 497.5
+        },
+        {
+          "itemIndex": 326,
+          "str": "8,7",
+          "x": 509.71,
+          "y": 497.5
+        },
+        {
+          "itemIndex": 328,
+          "str": "9,9",
+          "x": 519.43,
+          "y": 497.5
+        },
+        {
+          "itemIndex": 330,
+          "str": "9,2",
+          "x": 531.94,
+          "y": 497.5
+        },
+        {
+          "itemIndex": 340,
+          "str": "2,95",
+          "x": 591.7,
+          "y": 497.5
+        }
+      ],
+      "expected": {
+        "fuelCode": "D",
+        "gasolineOrDieselCityFuel": "diesel",
+        "gasolineOrDieselCity": "8.7",
+        "propulsion": "hybrid_unspecified"
+      }
+    },
+    {
+      "id": "2026_misaligned_seal_retained",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 9,
+      "items": [
+        {
+          "itemIndex": 7078,
+          "str": "PORSCHE",
+          "x": 213.62,
+          "y": 161.18
+        },
+        {
+          "itemIndex": 7080,
+          "str": "911",
+          "x": 247.97,
+          "y": 161.18
+        },
+        {
+          "itemIndex": 7082,
+          "str": "GT3 SC",
+          "x": 279.41,
+          "y": 161.18
+        },
+        {
+          "itemIndex": 7094,
+          "str": "G",
+          "x": 379.63,
+          "y": 161.18
+        },
+        {
+          "itemIndex": 7136,
+          "str": "E",
+          "x": 628.18,
+          "y": 161.54
+        },
+        {
+          "itemIndex": 7138,
+          "str": "E",
+          "x": 648.1,
+          "y": 161.54
+        },
+        {
+          "itemIndex": 7140,
+          "str": "-",
+          "x": 659.14,
+          "y": 160.94
+        }
+      ],
+      "expected": {
+        "generalClassLabel": "E",
+        "conpetLabel": "absent_text",
+        "unclassifiedItem": 7140,
+        "noForcedAssignment": true
+      }
+    },
+    {
+      "id": "2026_header_fragments",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 3,
+      "items": [
+        {
+          "itemIndex": 0,
+          "str": "TransmissãoVelocidades(nº)",
+          "x": 324.77,
+          "y": 548.04
+        },
+        {
+          "itemIndex": 2,
+          "str": "DireçãoAssistida",
+          "x": 356.81,
+          "y": 548.04
+        },
+        {
+          "itemIndex": 4,
+          "str": "Combustível",
+          "x": 375.43,
+          "y": 548.04
+        },
+        {
+          "itemIndex": 75,
+          "str": "Relativa na",
+          "x": 622.42,
+          "y": 523.08
+        },
+        {
+          "itemIndex": 76,
+          "str": "Categoria",
+          "x": 623.14,
+          "y": 520.08
+        }
+      ],
+      "expected": {
+        "classification": "page_header",
+        "noCandidates": true
+      }
+    },
+    {
+      "id": "2026_declared_total_mismatch",
+      "layoutId": "inmetro-pdf-2026-33-v1",
+      "page": 1,
+      "items": [
+        {
+          "itemIndex": 177,
+          "str": "976",
+          "x": 226.01,
+          "y": 506.64
+        },
+        {
+          "itemIndex": 179,
+          "str": "Modelos/Versões",
+          "x": 232.49,
+          "y": 506.64
+        }
+      ],
+      "expected": {
+        "declared": 976,
+        "observed": 968,
+        "doNotInventMissingRows": true
+      }
+    },
+    {
+      "id": "2013_uno_multiline",
+      "layoutId": "inmetro-pdf-2013-23-v1",
+      "page": 1,
+      "items": [
+        {
+          "itemIndex": 202,
+          "str": "FIAT",
+          "x": 88.33464,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 204,
+          "str": "Uno",
+          "x": 146.108472,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 206,
+          "str": "1.0 8V",
+          "x": 184.62436,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 207,
+          "str": "Mille Fire",
+          "x": 221.276576,
+          "y": 157.5993439999993
+        },
+        {
+          "itemIndex": 208,
+          "str": "Economy 2",
+          "x": 218.79167999999999,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 209,
+          "str": "Portas",
+          "x": 225.00392,
+          "y": 142.68996799999968
+        },
+        {
+          "itemIndex": 216,
+          "str": "F",
+          "x": 379.067472,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 218,
+          "str": "0,025",
+          "x": 405.780104,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 224,
+          "str": "***",
+          "x": 486.539224,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 226,
+          "str": "0",
+          "x": 520.706544,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 228,
+          "str": "95",
+          "x": 551.14652,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 230,
+          "str": "8,9",
+          "x": 578.480376,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 232,
+          "str": "10,7",
+          "x": 601.465664,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 234,
+          "str": "12,7",
+          "x": 626.314624,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 236,
+          "str": "15,6",
+          "x": 651.163584,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 238,
+          "str": "1,55",
+          "x": 682.224784,
+          "y": 150.1446559999995
+        },
+        {
+          "itemIndex": 244,
+          "str": "SIM",
+          "x": 797.772448,
+          "y": 150.1446559999995
+        }
+      ],
+      "expected": {
+        "engineLabel": "1.0 8V",
+        "versionLabel": "Mille Fire Economy 2 Portas",
+        "ethanolCity": "8.9",
+        "ethanolHighway": "10.7",
+        "gasolineCity": "12.7",
+        "gasolineHighway": "15.6",
+        "nmhc": "0.025",
+        "nmhcUnit": "g/km",
+        "relativeReductionLabel": "***",
+        "fossilCo2Ethanol": "0"
+      }
+    },
+    {
+      "id": "2013_adjacent_version_does_not_merge",
+      "layoutId": "inmetro-pdf-2013-23-v1",
+      "page": 1,
+      "items": [
+        {
+          "itemIndex": 248,
+          "str": "FIAT",
+          "x": 88.33464,
+          "y": 124.05324799999926
+        },
+        {
+          "itemIndex": 250,
+          "str": "Uno",
+          "x": 146.108472,
+          "y": 124.05324799999926
+        },
+        {
+          "itemIndex": 252,
+          "str": "1.0 8V",
+          "x": 184.62436,
+          "y": 124.05324799999926
+        },
+        {
+          "itemIndex": 253,
+          "str": "Mille Fire",
+          "x": 221.276576,
+          "y": 131.50793599999997
+        },
+        {
+          "itemIndex": 254,
+          "str": "Economy 4",
+          "x": 218.79167999999999,
+          "y": 124.05324799999926
+        },
+        {
+          "itemIndex": 255,
+          "str": "Portas",
+          "x": 225.00392,
+          "y": 116.59855999999945
+        },
+        {
+          "itemIndex": 262,
+          "str": "F",
+          "x": 379.067472,
+          "y": 124.05324799999926
+        }
+      ],
+      "expected": {
+        "versionLabel": "Mille Fire Economy 4 Portas",
+        "separateFrom": "2013_uno_multiline"
+      }
+    },
+    {
+      "id": "2013_metadata_and_usage_note",
+      "layoutId": "inmetro-pdf-2013-23-v1",
+      "page": 1,
+      "items": [
+        {
+          "itemIndex": 384,
+          "str": "Ano:2013",
+          "x": 21.863672,
+          "y": 575.6830959999998
+        },
+        {
+          "itemIndex": 388,
+          "str": "Data: 12/12/2013",
+          "x": 599.601992,
+          "y": 575.6830959999998
+        },
+        {
+          "itemIndex": 393,
+          "str": "Última Atualização: 12/12/2013",
+          "x": 599.601992,
+          "y": 563.8798399999996
+        },
+        {
+          "itemIndex": 410,
+          "str": "448 ",
+          "x": 98.895448,
+          "y": 400.4979279999998
+        },
+        {
+          "itemIndex": 411,
+          "str": "Versões de 142",
+          "x": 112.562376,
+          "y": 404.8464959999992
+        },
+        {
+          "itemIndex": 412,
+          "str": "Modelos",
+          "x": 112.562376,
+          "y": 396.14935999999943
+        },
+        {
+          "itemIndex": 425,
+          "str": "Valores em km/l medidos em condições padrão de laboratório (NBR7024) e ajustados para",
+          "x": 559.222432,
+          "y": 401.74037599999974
+        },
+        {
+          "itemIndex": 426,
+          "str": "simular condições mais comuns de utilização. O consumo percebido pelo motorista poderá",
+          "x": 559.222432,
+          "y": 394.28568799999994
+        },
+        {
+          "itemIndex": 427,
+          "str": "variar para mais ou para menos, dependendo das condições de uso. Para saber por que,",
+          "x": 559.222432,
+          "y": 386.8309999999992
+        },
+        {
+          "itemIndex": 428,
+          "str": "consulte: www.inmetro.gov.br e www.conpet.gov.br",
+          "x": 559.222432,
+          "y": 379.3763119999994
+        },
+        {
+          "itemIndex": 429,
+          "str": "Página 1 / 18",
+          "x": 770.032,
+          "y": 27.87109
+        }
+      ],
+      "expected": {
+        "modelYear": null,
+        "testProtocolLabel": "NBR7024",
+        "cycle": null,
+        "paginationNotCandidate": true
+      }
+    },
+    {
+      "id": "2013_last_page_missing_version",
+      "layoutId": "inmetro-pdf-2013-23-v1",
+      "page": 18,
+      "items": [
+        {
+          "itemIndex": 113,
+          "str": "LAMBORGHINI",
+          "x": 72.80404,
+          "y": 414.16281200000003
+        },
+        {
+          "itemIndex": 115,
+          "str": "Aventador",
+          "x": 135.547664,
+          "y": 414.16281200000003
+        },
+        {
+          "itemIndex": 117,
+          "str": "6.5 48V",
+          "x": 182.760688,
+          "y": 414.16281200000003
+        },
+        {
+          "itemIndex": 119,
+          "str": "A 7",
+          "x": 279.671632,
+          "y": 414.16281200000003
+        },
+        {
+          "itemIndex": 125,
+          "str": "G",
+          "x": 379.067472,
+          "y": 414.16281200000003
+        },
+        {
+          "itemIndex": 127,
+          "str": "ND",
+          "x": 409.507448,
+          "y": 414.16281200000003
+        }
+      ],
+      "expected": {
+        "versionLabel": "absent_text",
+        "candidate": true,
+        "doNotCopyPreviousPage": true
+      }
+    },
+    {
+      "id": "2013_final_row_and_footer",
+      "layoutId": "inmetro-pdf-2013-23-v1",
+      "page": 18,
+      "items": [
+        {
+          "itemIndex": 878,
+          "str": "PORSCHE",
+          "x": 81.501176,
+          "y": 205.43154800000002
+        },
+        {
+          "itemIndex": 880,
+          "str": "Panamera",
+          "x": 136.790112,
+          "y": 205.43154800000002
+        },
+        {
+          "itemIndex": 882,
+          "str": "4.8 32V",
+          "x": 182.760688,
+          "y": 205.43154800000002
+        },
+        {
+          "itemIndex": 884,
+          "str": "Turbo",
+          "x": 226.246368,
+          "y": 205.43154800000002
+        },
+        {
+          "itemIndex": 892,
+          "str": "G",
+          "x": 379.067472,
+          "y": 205.43154800000002
+        },
+        {
+          "itemIndex": 910,
+          "str": "5,3",
+          "x": 628.178296,
+          "y": 205.43154800000002
+        },
+        {
+          "itemIndex": 912,
+          "str": "8,1",
+          "x": 653.027256,
+          "y": 205.43154800000002
+        },
+        {
+          "itemIndex": 914,
+          "str": "3,62",
+          "x": 682.224784,
+          "y": 205.43154800000002
+        },
+        {
+          "itemIndex": 918,
+          "str": "E",
+          "x": 764.226352,
+          "y": 205.43154800000002
+        },
+        {
+          "itemIndex": 920,
+          "str": "CONPET",
+          "x": 262.27736,
+          "y": 186.79482800000002
+        },
+        {
+          "itemIndex": 922,
+          "str": "Programa do Governo Federal, vinculado ao MME e executado pela PETROBRAS.",
+          "x": 297.36588685736,
+          "y": 186.79482800000002
+        },
+        {
+          "itemIndex": 923,
+          "str": "Página 18 / 18",
+          "x": 766.032,
+          "y": 27.87109
+        }
+      ],
+      "expected": {
+        "versionLabel": "Turbo",
+        "gasolineCity": "5.3",
+        "gasolineHighway": "8.1",
+        "energyConsumption": "3.62",
+        "conpetLabel": "absent_text",
+        "finalRowIsCandidate": true,
+        "footerIsNotCandidate": true
+      }
+    }
+  ],
+  "requiredSyntheticCases": [
+    "recursive_object_key_reordering_preserves_canonical_result_hash",
+    "bronze_envelope_result_roundtrip_preserves_canonical_result_hash",
+    "any_result_value_change_rejects_canonical_result_hash",
+    "array_reordering_or_field_removal_rejects_canonical_result_hash",
+    "unsupported_hash_or_layout",
+    "changed_header_or_extra_column",
+    "nonzero_rotation_or_user_unit",
+    "geometry_boundary_tie",
+    "ambiguous_row_tie",
+    "unassigned_body_text",
+    "missing_brand_or_model_retained_unclassified",
+    "missing_fuel_no_cross_row_fill",
+    "header_after_body_in_item_order",
+    "continuation_without_identity_not_joined_across_pages",
+    "empty_vs_whitespace_vs_marker_vs_zero",
+    "invalid_number_and_embedded_units",
+    "no_electric_unit_conversion",
+    "model_year_stays_null",
+    "hybrid_subtype_stays_null",
+    "candidate_and_item_reconciliation",
+    "input_and_output_limits_fail_without_truncation"
+  ]
+}

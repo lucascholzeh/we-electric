@@ -27,10 +27,52 @@ Lint: ESLint 10 flat config focado em corretude; erros pré-existentes congelado
 
 ## Fatos de ambiente (críticos)
 
-- **Não existe banco local em uso.** `.env`, `BackEnd-WEElectric/.env` e `we-electric-data/.env` apontam para o
-  **Supabase de produção** (pooler). Qualquer escrita via script/shell atinge produção (KI-001).
-- `npm run dev` / `npm start` do backend executa `init.sql` no boot — é idempotente (`CREATE TABLE IF NOT EXISTS`),
-  mas qualquer DDL novo nele roda em produção no próximo start.
+- **Há Supabase local isolado em uso**, via `we-electric-data/scripts/supabase-local.mjs`,
+  API/Storage15421 e DB15422 somente loopback. Estado mais recente em `docs/catalogo/retomada.md`;
+  em23/11 há dezesseis migrations instaladas,37 artefatos/objetosStorage e5.229 candidatos documentais privados. Toyota silver fechado:4veículos canônicos/32observações, gold ainda vazio. BYD fechado3candidatos/310decisõesdefer; Fiat4/268; VW1/64. Registro compartilhado nativo/Firecrawl, papéis reais, reuso e preservação PASS. Próximo: lacunas Etapa4 contra critérios, sem repetir gates/coletores/parsers fechados.
+- Etapa6 API aceita25/11:19migrations,APIv2/v1readonly/loginrestrito;5gates+39HTTP
+  PASS,full1468/8skip,94/56+build/243.75tabelas e credenciais antigas preservadas.
+  Etapa7 aceita26/11:full1468/8skip,94,111+build,243 e browser14/14 em375/1280.
+  Reviews fechados; próximaEtapa8 piloto50+transferência. Cabeçalho
+  `docs/catalogo/retomada.md` é vigente. Não repetir gates/coletas fechados.
+- Etapa5 Gold aceita25/11:18migrations,4veículos/32valores publicados localmente;
+ 66tabelas e papéis/senhas antigos preservados. Ensaio20PASS/full1458/8skip,
+ 81/56+build/243. PróximaEtapa6APIv2; `docs/catalogo/retomada.md` cabeçalho vigente.
+- Etapa4 aceita tecnicamente em24/11: `docs/catalogo/etapa4-aceite-integrado.md`.
+  PróximaEtapa5Gold;18observaçõesToyota opcionais NÃO bloqueiam avanço. Sem repetir
+  coleta/parsers/gates. OCR condicional não acionado, não implementado.
+- Aprovações versionadas fechadas:17migrations locais, três raízes/vínculos;
+ 44tabelas antigas e papéis preservados. Full24/11T01:25:24.350Z PASS1442/8skip,
+ 81/56/243. `docs/catalogo/retomada.md` é o ponto vigente; não repetir17/gates.
+- Firecrawl hospedado foi autorizado pelo usuário para páginas públicas oficiais,
+  com navegação remota controlada pelo fornecedor e teto total1.000, sem compras/recargas.
+  Blocos B/C aprovados; INMETRO,Toyota,FiatPulse eFiatFastback reconciliaram1crédito cada, restam996 no teto.
+  Estado/evidência: `docs/catalogo/etapa3-canario-operacao.md`. Não repetir o canário
+  ou pedir novamente autorização de hospedado/limite. Permissões de cada alvo permanecem próprias.
+- Ponte offline HTML concluída em17/11, full/reviews PASS e operação real com
+  repetição reused; `docs/catalogo/etapa4-firecrawl-html-implementacao.md`.
+  Não repetir aquisição/implementação. As16migrations atualmente instaladas são imutáveis.
+- Chevrolet silver real concluído em18/11 após full/reviews de código,segurança
+  e qualidade:2candidatos deferred60/59campos,119decisões,nenhuma identidade ou
+  observação confirmada. `docs/catalogo/etapa4-fabricante-silver.md` e retomada.
+- Em17/11 usuário informou confirmação presencial e autorizou utilizar todas
+  as fichas obtidas para criar a base. Registro fiel:
+  `docs/catalogo/autorizacao-fichas-usuario-20261117.md`. Retomar aquisição e
+  extração dos fabricantes; não reabrir pedido de confirmação/licença. Registrar
+  como declaração do usuário, não como licença pública/escrita verificada.
+- Eficiência na retomada do catálogo: os mapas documentais podem superar300KB.
+  Conferir por script hashes/cobertura e imprimir somente resumos ou divergências;
+  não despejar fixtures inteiras no contexto. Reutilizar gates fechados e provas
+  operacionais. O incremento Fiat usa registro privado de manifestos aprovados
+  aplicado localmente (15+16), para evitar copiar SQL a cada nova ficha.
+- Coordenação: `send_message` não reativa agente concluído. Correções para estado
+  `completed` exigem `followup_task`. Conferir responsável ativo antes de aguardar;
+  não gastar turnos esperando trabalho que não foi iniciado.
+- Os ambientes legados `.env`, `BackEnd-WEElectric/.env` e `we-electric-data/.env` continuam apontando
+  para **produção** (pooler): não carregar nem executar pipeline legado. Usar `WE_ENV=local`, helpers
+  e arquivos locais dedicados; credenciais não devem ser impressas ou copiadas para relatórios.
+- DDL foi retirado do boot da API no gate1; migrations são explícitas pelo wrapper local.
+  Não presumir ambiente local em comandos genéricos `npm start/dev` sem os runners/guards locais.
 - O pipeline `we-electric-data` grava em produção e consome créditos do Firecrawl. Nunca rodar sem pedido explícito.
 - Windows 11 + Git Bash/PowerShell. Node 24. Não há CI configurado.
 

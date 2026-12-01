@@ -1,0 +1,14 @@
+# Fiat Pulse e Fastback T200 Hybrid — fichas técnicas da linha 2026
+
+Verificação em 20/11/2026. A Fiat publica uma ficha por modelo e identifica duas versões na página 2 de cada PDF. O índice oficial vincula as fichas à linha MY26. São quatro combinações documentais propostas; o ano-modelo canônico permanece pendente de preservação dos índices e revisão conjunta de identidade. O inventário conserva MY26 como rótulo da referência, sem confirmar ano-modelo ou edição declarada pelo PDF.
+
+| Modelo | Versões identificadas no PDF | Referência MY26 para revisão posterior | Documento aberto |
+|---|---|---|---|
+| Pulse | Audace e Impetus. A tabela distingue as duas nas linhas de rodas e de peso em ordem de marcha. | [Fiat Pulse MY26, seção Fichas técnicas](https://www.media.stellantis.com/br-pt/fiat/fiat-pulse-my26) | [Ficha Técnica Pulse T200 Hybrid](https://www.media.stellantis.com/br-pt/download-model-document/378?v=1787144627) |
+| Fastback | Audace e Impetus. A tabela distingue as duas nas linhas de rodas e de peso em ordem de marcha. | [Fiat Fastback MY26, seção Fichas técnicas](https://www.media.stellantis.com/br-pt/fiat/fiat-fastback-my26) | [Ficha Técnica Fastback T200 Hybrid](https://www.media.stellantis.com/br-pt/download-model-document/393?v=1787580031) |
+
+As duas respostas documentais apresentaram `application/pdf` e duas páginas. Os índices apresentaram `text/html`. Para rastrear o ano, conservar o vínculo entre cada URL de documento e seu índice MY26. A marca também publicou comunicados sobre as duas linhas. [Pulse 2026](https://www.media.stellantis.com/br-pt/fiat/press/fiat-pulse-2026-chega-com-diversas-novidades-se-consolidando-como-a-opcao-mais-tecnologica-versatil-e-acessivel-entre-os-suvs) · [Fastback 2026](https://www.media.stellantis.com/br-pt/fiat/press/fiat-fastback-aprimora-design-conforto-e-tecnologia-na-linha-2026)
+
+**Quinta combinação pendente.** O comunicado já registrado identifica o Pulse Audace T200 Hybrid AT na linha 2025. Para contá-lo, localizar o anexo técnico do lançamento ou do índice Fiat Pulse MY25 e verificar o vínculo com esse ano-modelo. [Lançamento dos híbridos Fiat](https://www.media.stellantis.com/br-pt/fiat/press/fiat-apresenta-fastback-e-pulse-hibridos-para-combinar-performance-eficiencia-e-custo-beneficio-e-se-consolidar-como-protagonista-no-futuro-da-mobilidade)
+
+**Estado em 23/11.** Aquisição hospedada e ponte offline das duas fichas concluídas, com hashes, tamanhos, localizadores e reuso conferidos em [operação Fiat](etapa4-fiat-firecrawl.md). São PDFs derivados das respostas privadas; equivalência aos bytes nativos desconhecida e proveniência incompleta preservada. [Contrato de leitura](etapa4-fiat-silver-contrato.md) e [qualidade independente](etapa4-fiat-silver-qualidade.md) aprovados para quatro candidatos documentais, sem confirmação de identidade canônica.
